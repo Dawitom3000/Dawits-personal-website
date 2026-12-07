@@ -126,7 +126,7 @@ function journey(root) {
   const bars = Array.from(root.querySelectorAll(".g-screen-bar i"));
   const ripple = root.querySelector(".g-ripple");
   const sparks = Array.from(root.querySelectorAll(".g-sparks circle"));
-  const screen = { step: root.querySelector(".g-screen-step"), title: root.querySelector(".g-screen-title"), text: root.querySelector(".g-screen-text") };
+  const screen = { step: root.querySelector(".g-screen-step"), title: root.querySelector(".g-screen-title") };
   const total = ghost.getTotalLength();
   const points = stops.map((stop) => {
     const [x, y] = stop.parentNode.getAttribute("transform").match(/[\d.]+/g).map(Number);
@@ -162,7 +162,6 @@ function journey(root) {
   const show = (i, delay) => {
     swapText(screen.step, `Step ${i + 1} of ${steps.length}`, { delay });
     swapText(screen.title, steps[i].title, { delay });
-    swapText(screen.text, steps[i].text, { delay });
   };
   const burst = () => sparks.forEach((spark, k) => {
     const angle = (k / sparks.length) * Math.PI * 2;
@@ -190,7 +189,6 @@ function journey(root) {
   mark(0, 0);
   screen.step.textContent = `Step 1 of ${steps.length}`;
   screen.title.textContent = steps[0].title;
-  screen.text.textContent = steps[0].text;
 
   onBeats(root, { interval: 2600, first: 1000, beat: () => {
     if (index === last) {
@@ -289,9 +287,8 @@ function ledger(root) {
     const before = new Map(items.map((li) => [li, li.getBoundingClientRect()]));
     const li = document.createElement("li");
     li.style.animation = "none";
-    li.innerHTML = "<i></i><span></span><small></small>";
+    li.innerHTML = "<i></i><span></span>";
     li.querySelector("span").textContent = entry.text;
-    li.querySelector("small").textContent = entry.module;
     log.prepend(li);
     items.forEach((item) => {
       const dy = before.get(item).top - item.getBoundingClientRect().top;
@@ -897,7 +894,6 @@ function record(root) {
   const covers = Array.from(player.querySelectorAll(".g-np-cover"));
   const art = player.querySelector(".g-np-art");
   const title = player.querySelector(".g-np-title");
-  const detail = player.querySelector(".g-np-detail");
   const count = player.querySelector(".g-np-count");
   const meters = Array.from(player.querySelectorAll(".g-np-eq i"));
   const wave = player.querySelector(".g-np-wave");
@@ -941,7 +937,6 @@ function record(root) {
         .then(() => old.classList.remove("is-on")).catch(() => {});
     }
     swapText(title, track.title);
-    swapText(detail, track.detail, { delay: 40 });
     swapText(count, `${k + 1} / ${tracks.length}`);
     player.style.setProperty("--tint", track.tint);
     // The waveform reshapes to the new song in a quick left-to-right ripple.
