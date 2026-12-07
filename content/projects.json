@@ -1,0 +1,416 @@
+[
+  {
+    "slug": "future-quest",
+    "title": "Future Quest",
+    "organization": "Future Quest / Headway Travel Firm",
+    "category": "Product planning and launch",
+    "status": "Live web application",
+    "role": "Product Project Lead; co-development and testing",
+    "period": "2022–2024 development and launch; current live site reviewed October 2026",
+    "summary": "Turning an office-based education service into remote discovery, resources, and consultation journeys for students.",
+    "contribution": "I led the product from early development through its 2024 launch, contributing to planning, user journeys, team coordination, co-development, and testing. My experience operating Headway helped connect student service needs to the platform’s structure.",
+    "stack": [
+      "Next.js / React · observed on live site"
+    ],
+    "image": "future-quest",
+    "image_alt": "Future Quest homepage with opportunity browsing and consultation entry points",
+    "caption": "Homepage screenshot preserved from the existing portfolio. The live platform continues to evolve.",
+    "sections": [
+      {
+        "title": "The user problem",
+        "paragraphs": [
+          "Headway’s scholarship, study, and visa services depended on students visiting an office. That limited access for people outside Addis Ababa. Future Quest brought opportunity discovery, study resources, and consultation paths into a remote journey."
+        ]
+      },
+      {
+        "title": "My role and the team",
+        "bullets": [
+          "Led product planning, workflow definition, team coordination, and launch delivery.",
+          "Co-developed and tested the platform with team members.",
+          "Helped organize destinations, resources, and consultation paths around the student journey."
+        ]
+      },
+      {
+        "title": "The product decision",
+        "paragraphs": [
+          "The central challenge was preserving access to guidance while reducing dependence on office visits. I helped connect discovery and application journeys with opportunities, resources, and consultation paths. This decision drew on operating the underlying education service; it is not presented as a formal research study."
+        ]
+      },
+      {
+        "title": "Delivery and outcomes",
+        "paragraphs": [
+          "Development began in 2022 and the existing case study records a 2024 launch. The current platform is publicly accessible. The earlier website case study reports 2,000+ students served across 30+ countries; these are historical platform/service figures, without an independently audited measurement period.",
+          "The live platform has continued to evolve. My contribution covers the documented development and launch period; later integrations are not attributed to me."
+        ]
+      },
+      {
+        "title": "What I would validate next",
+        "paragraphs": [
+          "A next iteration would observe how new visitors find an opportunity, understand eligibility, and request guidance. I would compare consultation starts and completions, then use interviews to explain where the journey becomes confusing. This is a proposed next step, not research already conducted."
+        ]
+      }
+    ],
+    "gallery": [
+      {
+        "image": "future-quest-opportunities",
+        "alt": "Future Quest opportunity search interface",
+        "caption": "Opportunity discovery screenshot from the prior portfolio."
+      }
+    ],
+    "links": [
+      {
+        "label": "Visit live application",
+        "url": "https://quest-future.com/"
+      }
+    ],
+    "evidence_note": "Co-development and testing confirmed by Dawit. Product role and historical results come from the prior case study and CV. The current live frontend and journeys are visible publicly; backend details and individual feature ownership have not been provided."
+  },
+  {
+    "slug": "akilla",
+    "title": "Aquila workflow monitoring",
+    "organization": "Eagle Point AI",
+    "category": "Internal product and AI operations",
+    "status": "Deployed internally · reported in CV",
+    "role": "Project Manager; code and product-design contributor",
+    "period": "January 2024–June 2026",
+    "summary": "Translating AI delivery requirements into a shared workflow for tasks, quality review, and team visibility.",
+    "contribution": "As Project Manager, I translated operational and client requirements into workflows, contributed code and product design with the team, and supported Aquila’s internal deployment and adoption across operations that grew to around 40 people.",
+    "stack": [
+      "Implementation stack not yet documented"
+    ],
+    "sections": [
+      {
+        "title": "The user problem",
+        "paragraphs": [
+          "AI training-data operations needed a shared way to see tasks, project progress, and quality review. Staff needed workable delivery flows, while managers needed visibility into performance."
+        ]
+      },
+      {
+        "title": "My contribution",
+        "bullets": [
+          "Analyzed incoming client requirements to clarify scope and delivery needs.",
+          "Translated operational requirements into workflows and contributed product design and code with the team.",
+          "Supported deployment and internal adoption for project and performance visibility."
+        ]
+      },
+      {
+        "title": "A workflow people could follow",
+        "paragraphs": [
+          "Aquila connected delivery requirements to daily operational work. The supplied interface shows task navigation, a review queue, messages, team statistics, and administration. These demonstrate the product’s scope without implying that I independently owned every module."
+        ]
+      },
+      {
+        "title": "Delivery and outcomes",
+        "paragraphs": [
+          "Aquila was deployed internally to support project and performance visibility. The operations team grew to around 40 employees during this period. This describes team scale; no quantified productivity or retention improvement is claimed."
+        ]
+      },
+      {
+        "title": "What I would validate next",
+        "paragraphs": [
+          "I would observe first-time task completion and ask staff to explain task status and review feedback in their own words. Completion, rework, and repeat use would help distinguish a working process from an interface people merely have access to. This is a proposed validation approach."
+        ]
+      }
+    ],
+    "links": [],
+    "evidence_note": "Code and product-design contribution, internal deployment, and team context come from the existing CV and Dawit’s account. The interface screenshot was supplied by Dawit. The implementation stack and individual module ownership have not been provided.",
+    "image": "aquila",
+    "image_alt": "Aquila interface with Mindflow Tasks, Review Queue, System Messages, and Team Stats navigation",
+    "caption": "Aquila interface screenshot supplied by Dawit."
+  },
+  {
+    "slug": "pinnacle-ai",
+    "title": "CRM & inventory platform",
+    "organization": "Pinnacle AI",
+    "category": "Enterprise workflows and MVP delivery",
+    "status": "Local MVP · in development",
+    "role": "Co-owner & Project Manager; co-development and testing",
+    "period": "Pinnacle AI: May 2024–April 2026; current CRM source reviewed October 2026",
+    "summary": "Connecting purchasing, warehouse stock, shop sales, and controlled transfers in a shared workspace for importers and distributors.",
+    "contribution": "I co-developed and tested inventory and stock management systems with the Pinnacle AI team. The CRM platform is one example of that work. Alongside development, I helped translate business requirements into scope and coordinated design and engineering.",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Supabase / PostgreSQL",
+      "Tailwind CSS",
+      "Zod"
+    ],
+    "image": "crm-stock",
+    "image_alt": "CRM stock board showing balances, low-stock indicators, transfers, and counts",
+    "caption": "Stock workspace from the project’s user guide, using seeded demonstration data. Pureline is the demonstration configuration.",
+    "sections": [
+      {
+        "title": "The problem & the people",
+        "paragraphs": [
+          "Import and trading businesses need to follow goods from purchasing into warehouse stock, through transfers to shops, and into sales. Owners need a cross-branch picture; warehouse and shop staff need a focused workspace for their own responsibilities.",
+          "The CRM brings those workflows into a configurable multi-branch application. Organization settings control branches, currency, product options, and approval rules instead of tying the product to a single company."
+        ]
+      },
+      {
+        "title": "My product contribution",
+        "paragraphs": [
+          "Alongside co-development and testing, I translated business requirements into scope and coordinated design and engineering. The work involved three concurrent client engagements and a team reaching 20 members. These are delivery responsibilities; individual ownership of every CRM feature is not claimed."
+        ]
+      },
+      {
+        "title": "The user roles and product tradeoff",
+        "paragraphs": [
+          "Owners need a cross-branch view, while warehouse and shop staff need focused workflows. The team’s implementation separates these workspaces and uses controlled document flows for receiving and transfers. This makes business responsibility explicit while adding permission and approval complexity."
+        ]
+      },
+      {
+        "title": "What the team implemented",
+        "bullets": [
+          "An owner/admin workspace and branch-restricted employee operations, with dedicated warehouse and shop surfaces.",
+          "Product catalogs with option groups and stock-tracked variants; stock balances, movement history, low-stock views, and counts.",
+          "Purchase orders and receiving, warehouse-to-shop transfers, discrepancy review, and approval decisions.",
+          "Sales posting, customer records, expenses, and operational reporting.",
+          "In-app receipt and transfer alerts, with an optional Telegram notification outbox."
+        ]
+      },
+      {
+        "title": "Frontend, API & database",
+        "paragraphs": [
+          "Next.js App Router pages use React and TypeScript with Tailwind and shared UI components. Forms use React Hook Form and Zod; same-origin Route Handlers connect browser actions to domain logic and PostgreSQL RPCs.",
+          "Supabase Auth verifies users on the server. Organization membership, branch grants, and permissions are checked beyond the navigation layer. PostgreSQL row-level security scopes business records, while private storage uses signed uploads.",
+          "Stock changes are posted through transactional document workflows rather than direct edits to displayed balances. An immutable ledger retains movement history; corrections use linked reversals. Realtime subscriptions refresh operational views."
+        ]
+      },
+      {
+        "title": "Technical challenge: reliable stock writes",
+        "paragraphs": [
+          "Receiving, transferring, and selling can affect the same stock at the same time. Retrying a request must not post the movement twice. The source addresses this with PostgreSQL transactions, balance-row locks, and idempotency keys that return the prior result for a replay.",
+          "This keeps critical stock rules close to the database, at the cost of maintaining SQL workflows alongside TypeScript. It is the team’s documented system approach."
+        ]
+      },
+      {
+        "title": "Technical challenge: branch visibility",
+        "paragraphs": [
+          "A documented RLS correction requires access to every non-null endpoint of a stock movement. Checking either end alone could expose warehouse information to a shop user after a transfer. A migration tightens the policy, and a regression test checks the rule.",
+          "The tradeoff is stricter visibility for cross-branch movements. The system must provide each user with the information needed for their job without exposing another branch’s restricted records."
+        ]
+      },
+      {
+        "title": "Testing, deployment & current limits",
+        "paragraphs": [
+          "I contributed to development and testing. The repository contains Vitest domain and validation tests, schema and API-contract checks, and Playwright workflows for owner, warehouse, and shop workspaces. These are documented test assets, not a claim that the entire CRM suite was rerun for this portfolio review.",
+          "The current source describes a local wired MVP, with Vercel and Supabase configuration and Sentry instrumentation. Production provisioning and operational checks remain pending. Offline device sync and several advanced inventory features are deferred; this version is a web application, with no verified native mobile companion.",
+          "My earlier CV records co-development and deployment of 2–3 inventory systems at Pinnacle. That historical experience is separate from the deployment status of this current CRM version."
+        ]
+      }
+    ],
+    "gallery": [
+      {
+        "image": "crm-dashboard",
+        "alt": "CRM owner dashboard with stock, revenue, and operational attention views",
+        "caption": "Owner workspace, seeded demonstration data."
+      },
+      {
+        "image": "crm-shop",
+        "alt": "Shop sales workspace at a mobile screen width",
+        "caption": "Responsive shop workspace from existing QA evidence. This is a mobile web layout."
+      }
+    ],
+    "links": [
+      {
+        "label": "Pinnacle AI website",
+        "url": "https://www.pinnxai.com/"
+      }
+    ],
+    "evidence_note": "Implementation verified in the locally supplied CRM source, README, migrations, tests, and user guide. Source is maintained under PinnXAI/crm-platform; no public source or system demo is confirmed. The agency link is company context, not an inventory-system demo."
+  },
+  {
+    "slug": "hr-management",
+    "title": "HR management API",
+    "organization": "Team application project",
+    "category": "Backend application",
+    "status": "Source available · deployment unverified",
+    "role": "Co-developer",
+    "period": "Project dates not confirmed",
+    "summary": "A backend for employee records, departments, roles, leave requests, and organization workflows.",
+    "contribution": "I co-developed this application with team members. The public repository makes the backend available for review; the descriptions below refer to the team’s implementation, with individual module ownership still to be specified.",
+    "stack": [
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Sequelize",
+      "Joi"
+    ],
+    "sections": [
+      {
+        "title": "Users & workflows",
+        "paragraphs": [
+          "The backend supports HR and administrative work around employees, departments, roles, and leave. Its source also includes student, teaching, project, and training records."
+        ]
+      },
+      {
+        "title": "API & data model",
+        "bullets": [
+          "Express routes, controllers, and services separate HTTP handling from application operations.",
+          "Sequelize associations connect employees to departments, users to roles, and roles to permissions.",
+          "JWT authentication loads the user and permissions; password-change gating limits access when a reset is required.",
+          "Leave services support filtering, pagination, employee lookup, balance checks, and status updates.",
+          "Joi validators and error responses are present in the API; Swagger dependencies and Docker configuration are included."
+        ]
+      },
+      {
+        "title": "Implementation decision: permissions as data",
+        "paragraphs": [
+          "The source represents roles and permissions through a many-to-many relationship rather than only hard-coded role names. Authentication loads that permission set for downstream authorization. This supports granular access, while introducing additional policy and data-maintenance work.",
+          "This is an observed implementation choice, not a claim that I independently designed the authorization layer."
+        ]
+      },
+      {
+        "title": "Testing & delivery evidence",
+        "paragraphs": [
+          "The repository includes API and database verification scripts plus Docker configuration. No public production deployment, reliability metric, or completed test run is claimed here. This is a backend application; an associated mobile client has not been verified."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Review repository",
+        "url": "https://github.com/Dawitom3000/HR-managment-system-Backtend"
+      },
+      {
+        "label": "Authentication implementation",
+        "url": "https://github.com/Dawitom3000/HR-managment-system-Backtend/blob/main/src/middleware/auth.js?plain=1"
+      }
+    ],
+    "evidence_note": "Co-development confirmed by Dawit. Stack and features verified in package.json, routes, models, middleware, validators, and services. Individual ownership and deployment dates remain unconfirmed."
+  },
+  {
+    "slug": "frame-by-frame",
+    "title": "Frame by Frame",
+    "organization": "Frame by Frame media production",
+    "category": "Website development",
+    "status": "Live responsive website",
+    "role": "Independent Web Designer & Developer",
+    "period": "2026",
+    "summary": "Independent delivery of a media production company website, from information architecture to frontend implementation and launch.",
+    "contribution": "I designed, developed, checked, and launched this website independently. I translated the company’s services and production identity into a clear browsing and contact experience.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Vite",
+      "Three.js",
+      "Web3Forms"
+    ],
+    "image": "frame-by-frame",
+    "image_alt": "Frame by Frame media production website homepage",
+    "caption": "Website screenshot from the existing portfolio; public source and the current live website are linked below.",
+    "sections": [
+      {
+        "title": "Purpose & personal contribution",
+        "paragraphs": [
+          "Potential clients needed to understand the production services, see the company’s identity, and make a project inquiry. I owned the structure, visual design, frontend development, and deployment."
+        ]
+      },
+      {
+        "title": "Frontend & interaction work",
+        "bullets": [
+          "Service, process, pricing, and contact sections with responsive navigation.",
+          "JavaScript interaction and animation behavior with reduced-motion detection.",
+          "A contact form handler that checks validity, disables duplicate submission, and surfaces success or failure; direct email options provide another contact path.",
+          "A Three.js camera interaction loaded for the final call to action.",
+          "Vite build configuration with a GitHub Pages base path."
+        ]
+      },
+      {
+        "title": "Challenge: visual media on mobile",
+        "paragraphs": [
+          "The repository’s latest recorded change improves mobile hero performance. The site balances a media-led presentation with responsive layouts and user preferences for reduced motion.",
+          "The served site is a static HTML/CSS/JavaScript entry built through Vite. React packages and alternate React components also exist in the repository; they are not evidence that the current live entry is a React application. Keeping that distinction avoids overstating the architecture."
+        ]
+      },
+      {
+        "title": "Checks, launch & outcomes",
+        "paragraphs": [
+          "The existing case study records end-to-end checking and launch; the GitHub Pages site was reachable during this review. A specific automated test suite is not documented. The current JavaScript implements Web3Forms handling, but this review did not submit a real inquiry to verify delivery.",
+          "The prior portfolio reports 40–80 monthly visits and positive feedback on navigation. These are reported results without a current analytics export. The site is responsive web, not a native mobile app."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Visit live website",
+        "url": "https://dawitom3000.github.io/frame-by-frame-agency-website/"
+      },
+      {
+        "label": "Review repository",
+        "url": "https://github.com/Dawitom3000/frame-by-frame-agency-website"
+      },
+      {
+        "label": "Company Instagram",
+        "url": "https://www.instagram.com/fxf.creatives/"
+      }
+    ],
+    "evidence_note": "Independent delivery documented in the prior case study. Implementation inspected in the active HTML entry, JavaScript, Vite configuration, and public site."
+  },
+  {
+    "slug": "next-level-marketing",
+    "title": "Next Level website",
+    "organization": "Next Level Marketing and Communications",
+    "category": "Website development",
+    "status": "Live responsive website",
+    "role": "Head of Marketing and Communications; website developer",
+    "period": "February 2026–Present",
+    "summary": "A multi-page company website that turns a campaign archive into navigable project stories, services, and contact routes.",
+    "contribution": "I developed and launched the company website while serving as Head of Marketing and Communications, coordinating content, structure, and public delivery. My management responsibilities supported the website’s product and content decisions.",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Vinext",
+      "Vite"
+    ],
+    "sections": [
+      {
+        "title": "Purpose & user journeys",
+        "paragraphs": [
+          "Visitors need to understand the agency’s services, assess past campaign work, and reach the team. The application organizes the company archive into project stories, capability pages, experience, and direct contact options."
+        ]
+      },
+      {
+        "title": "Website implementation",
+        "bullets": [
+          "Next.js/React pages written in TypeScript, with Vinext/Vite build tooling.",
+          "Responsive navigation, campaign photography, gallery interactions, and reduced-motion support.",
+          "Per-page metadata, sitemap, robots instructions, structured data, and branded error routes.",
+          "Email, phone, and WhatsApp contact paths; the current implementation uses direct contact rather than a message-delivery backend."
+        ]
+      },
+      {
+        "title": "Challenge: a large archive, a clear path",
+        "paragraphs": [
+          "A substantial archive can make a company site difficult to scan. The implementation separates campaign stories, capabilities, and experience while keeping shared navigation and reusable content data.",
+          "Direct email links keep contact simple, but rely on the visitor’s email handler. This is the current source behavior; an earlier README line about form delivery does not describe the final contact implementation."
+        ]
+      },
+      {
+        "title": "Testing & delivery evidence",
+        "paragraphs": [
+          "The repository includes rendered-HTML tests for public routes, metadata, local media, navigation destinations, health responses, and direct contact links. Build configurations target Cloudflare-compatible output and Vercel; the company’s linked live site was reachable during review.",
+          "The production host and individual infrastructure responsibilities are not inferred from build options. This is a responsive company website with no verified native mobile companion."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Visit live website",
+        "url": "https://nlmarketing.net/"
+      },
+      {
+        "label": "Review repository",
+        "url": "https://github.com/Dawitom3000/next-level-marketing-website"
+      }
+    ],
+    "evidence_note": "Website development and launch documented in the prior CV. Stack, route structure, tests, and contact behavior verified in public source.",
+    "image": "next-level-marketing",
+    "image_alt": "Next Level Marketing and Communications homepage at nlmarketing.net",
+    "caption": "Homepage captured from nlmarketing.net."
+  }
+]

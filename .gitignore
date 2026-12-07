@@ -11,3 +11,8 @@ Thumbs.db
 
 # Gemini
 .gemini/
+
+# Local build environments
+.venv/
+__pycache__/
+*.pyc

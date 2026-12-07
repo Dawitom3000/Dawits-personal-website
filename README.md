@@ -1,90 +1,59 @@
-# Personal Portfolio Website
+# Dawit A. Feleke portfolio
 
-A modern editorial personal portfolio for Dawit A. Feleke, built with:
+Content baseline updated on 1 December 2026 from the current Product Manager CV and portfolio documents. The portfolio now leads with product planning, user workflows, AI operations, and software delivery. Future Quest, Aquila, and Pinnacle CRM are the three leading projects in the live site’s six-row work layout; all six product and technical projects and the earlier archive remain available.
 
-- HTML
-- Tailwind CSS via CDN
-- Vanilla JavaScript
+This is a content update in the local repository. It has not been committed, pushed, or deployed. The current live homepage layout and exact live-site CSS and JavaScript were restored as the visual baseline. Product content and health outreach remain applied. Historical publication evidence in older docs describes the previous release.
 
-## What Changed
+## Content sources
 
-- Light, premium editorial layout instead of a dark cyber style
-- Large typography and spacious visual hierarchy
-- More image-rich case studies across all categories
-- Carlos Thornton documentary featured in a modal video viewer
-- Headway Travel Firm represented with a custom HTF brand mark
-- Smooth reveal animations, subtle parallax, and scroll progress
-- Sticky glass navigation with a mobile menu
-- Filterable project section
-- Animated skill bars
-- Modern contact form shell
+- content/site.json: hero, shared positioning, About summary, Contact copy, and footer.
+- content/resume.json: identity, experience, studies, skills, and shared CV content.
+- content/projects.json: six project case studies with contribution, delivery status, imagery, and evidence.
+- content/archive.json: earlier business, media, and community work.
+- content/templates/: existing HTML shells and detailed archive pages.
+- scripts/build_product_exercise.py: the independent proposed discovery exercise.
+- scripts/build_site.py: page generation, navigation labels, capabilities, and other presentation copy.
 
-## Folder Structure
+## Front-end structure
 
-```text
-.
-├── index.html
-├── README.md
-├── assets
-│   ├── Dawit-A-Feleke-Portfolio.pdf
-│   ├── images
-│   │   ├── afar
-│   │   ├── bana
-│   │   ├── carlos
-│   │   ├── community-outreach
-│   │   └── headway
-│   └── js
-│       └── main.js
-└── previews
-```
+- style.css: site-wide styles, including the career timeline on the homepage (the "Career ledger" section).
+- assets/css/experience.css: role chapters and their signature graphics. assets/css/board.css: the split-flap boards (Headway pass and results board).
+- assets/js/main.js: page behaviour (header, reveals, career timeline playback, hero thread, zoom dialog). assets/js/pager.js: the homepage role chapters as pages (one swipe, one chapter). assets/js/graphics.js: the role graphics.
+- scripts/experience_graphics.py renders the graphics' markup; docs/*-plan.md hold the design notes (chapter pager, boarding pass, motion rules).
+- Motion is optional: everything is complete without JavaScript or with reduced motion, and `scripts/check_site.py` enforces that.
 
-## How To Run Locally
+The CV source matches the current Product Manager version. Completed studies remain Software Engineering and management-related subjects at WSG University, 2018-2021, without unconfirmed degree titles. Team projects retain shared attribution.
 
-This is a static site, so you can open it in either of these ways:
+## Build and verify
 
-### Option 1: Open directly
+Use a Python virtual environment and install scripts/requirements.txt, then run:
 
-Open `index.html` in your browser.
+    python scripts/build_cv.py
+    python scripts/build_site.py
+    python scripts/check_site.py
 
-### Option 2: Use a local server
+The existing workstation environment at /Users/dawitfeleke/Desktop/Product_Manager_Application_2026/.venv/bin/python can run these scripts.
 
-If you want a nicer local workflow:
+The CV builder creates a two-page PDF in output/pdf/, copies it to assets/Dawit_Feleke_CV.pdf, and renders its exact pages into assets/cv/. The website CV uses the same shared content. The portfolio document is assets/Dawit_Feleke_Product_Portfolio.pdf.
 
-```bash
-cd "/Users/Apple/Desktop/web development"
-python3 -m http.server 8000
-```
+The site has no application runtime dependencies. Serve the repository root using a static HTTP server or host the generated HTML and linked assets. Source files and build scripts are not required by the browser.
 
-Then open:
+## Redesign handoff
 
-```text
-http://localhost:8000
-```
+The handoff document, content export, current source, assets, and portable website package are in:
 
-## Easy Content Replacements
+/Users/dawitfeleke/Desktop/Portfolio_Content_Update_2026-12-01/handoff
 
-Update these areas first:
+The pre-update working files are backed up in:
 
-- `index.html`
-  - Hero title and typing phrases
-  - About section biography
-  - Project descriptions and links
-  - Experience timeline entries
-  - Contact details and socials
-  - LinkedIn URL placeholder block
+/Users/dawitfeleke/Desktop/Portfolio_Content_Update_2026-12-01/Website_Before_Content_Update.zip
 
-- `assets/images`
-  - Replace or add photos for any project case study
-  - Add a different Headway brand visual if you want a new style
+See docs/content-update-2026-12-01.json for the change record and verification limits.
 
-- `assets/js/main.js`
-  - Adjust typing text
-  - Change animation timing
-  - Connect the contact form to email delivery if you change the provider
-  - Update the Carlos documentary video URL if it changes
+The next phase can redesign the UI and UX while preserving the factual content, routes, working downloads, and clear distinction between delivered work and the independent proposed exercise. The current checker asserts an unchanged interaction-script hash; replace that design freeze with behavior checks when redesigning interactions.
 
-## Notes
+## Routes and publication
 
-- Tailwind is loaded through the CDN, so internet access is needed for the page styles to load in the browser.
-- The contact form now uses Web3Forms. Replace `YOUR_ACCESS_KEY_HERE` in `index.html` with your real access key.
-- The Carlos documentary opens in a modal using the Google Drive preview URL.
+Preserve /, /work/, /about/, /cv/, /contact/, /notes/, all existing case study routes, and /work/stress-support-discovery/. Aquila retains /work/akilla/ for URL compatibility.
+
+The public domain metadata remains https://dawitfeleke.com. Historical hosting uses GitHub Pages on gh-pages; verify current settings before release. Publish generated HTML, linked assets, style.css, robots.txt, sitemap.xml, and 404.html together. Browser layout and interaction checks remain required for a redesigned release.

@@ -1,0 +1,32 @@
+/* Split-flap boards (Solari style), shared by the Headway pass, its results board and
+   the Headway archive cards. Motion lives in assets/js/graphics.js (flapBoard). */
+.g-board { display: flex; gap: 2px; }
+.g-flap { --h: calc(var(--cw) * 1.48); position: relative; flex: none; width: var(--cw); height: var(--h); border-radius: 3px; color: #f6f1e7; font: 700 calc(var(--cw) * 1.02) var(--x-mono, var(--font-mono, monospace)); letter-spacing: 0; text-align: center; white-space: pre; perspective: calc(var(--h) * 5); box-shadow: 0 1px 0 #0b254766; }
+.g-flap > * { position: absolute; left: 0; right: 0; display: block; height: 50%; overflow: hidden; font-style: normal; font-weight: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.g-flap-t, .g-flap-ft { top: 0; border-radius: 3px 3px 0 0; line-height: var(--h); background: #1b4479; }
+.g-flap-b, .g-flap-fb { bottom: 0; border-radius: 0 0 3px 3px; line-height: 0; background: #133a6b; }
+.g-flap-ft { z-index: 2; transform-origin: 50% 100%; visibility: hidden; }
+.g-flap-fb { z-index: 2; transform-origin: 50% 0; visibility: hidden; }
+.g-flap::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; z-index: 3; height: 1px; margin-top: -.5px; background: #0a2242; }
+
+/* Results board: the archive's results on a split-flap departures board. Sizes follow
+   the board's own width (container units), so it works on a card and as a page hero. */
+.xp-board { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; background: radial-gradient(120% 90% at 0 0, #1a4a85, #0b2547 70%); color: #f6f1e7; text-align: left; container-type: inline-size; }
+.xp-board::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 4px); }
+.xp-board-in { --pad: clamp(16px, 5cqi, 56px); --mono: var(--x-mono, 'Courier Prime', var(--font-mono, monospace)); display: flex; flex-direction: column; justify-content: space-between; gap: clamp(10px, 2.4cqi, 28px); height: 100%; box-sizing: border-box; padding: var(--pad) calc(var(--pad) + 2px) calc(var(--pad) - 1px); }
+.xp-board-head { display: flex; justify-content: space-between; font: 700 clamp(11px, 1.6cqi, 15px)/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #c3d0e3; }
+.xp-board-count { font-variant-numeric: tabular-nums; }
+.xp-board-figure { --cw: min(150px, calc((100cqi - 2 * var(--pad)) / 5)); gap: clamp(3px, .7cqi, 8px); }
+.xp-board-figure .g-flap { --r: clamp(5px, 1cqi, 10px); border-radius: var(--r); font-family: var(--mono); box-shadow: 0 2px 0 #06162c, 0 8px 18px -8px #000a; }
+.xp-board-figure .g-flap-t, .xp-board-figure .g-flap-ft { border-radius: var(--r) var(--r) 0 0; background: #24518c; }
+.xp-board-figure .g-flap-b, .xp-board-figure .g-flap-fb { border-radius: 0 0 var(--r) var(--r); background: #1b4479; }
+.xp-board-caption { display: block; min-height: 1.4em; font: 700 clamp(13px, 3.2cqi, 30px)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ffb3a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xp-board-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(5px, .8cqi, 10px); }
+.xp-board-bars i { position: relative; height: clamp(3px, .45cqi, 5px); border-radius: 3px; overflow: hidden; background: #f6f1e72e; }
+.xp-board-bars i::after { content: ''; position: absolute; inset: 0; background: #f6f1e7; transform-origin: 0 50%; transform: scaleX(0); }
+.xp-board-bars i.is-on::after { transform: scaleX(1); }
+.xp-evidence:hover .xp-board-figure .g-flap, .project-card a:hover .xp-board-figure .g-flap { box-shadow: 0 2px 0 #06162c, 0 10px 22px -8px #000c; }
+/* Where it stands in for the Headway photo: project cards and the archive page hero. */
+.project-media .xp-board { position: absolute; inset: 0; }
+.project-media .project-index { z-index: 2; }
+.case-hero > .xp-board { aspect-ratio: 2 / 1; height: auto; max-height: 640px; border-radius: 10px; }

@@ -1,0 +1,77 @@
+DAWIT A. FELEKE | PRODUCT MANAGEMENT & DELIVERY
+1
+DAWIT A. FELEKE
+Product Management | User Workflows & Delivery
+Felekedawit11@icloud.com | +251 970 437 830 | Addis Ababa, Ethiopia
+dawitfeleke.com | github.com/Dawitom3000 | LinkedIn: dawit-feleke-991b0a288
+SUMMARY
+Product and project lead with experience taking an education platform from early development to launch, translating
+client needs into business software, and supporting internal tool adoption in AI operations. Combines direct
+client-facing experience with product planning, workflow definition, testing, and hands-on software contribution.
+Based in Addis Ababa, with completed studies in Software Engineering and management-related subjects. Brings
+practical experience coordinating teams, understanding service journeys, and working across technical and
+non-technical roles.
+PRODUCT AND TECHNICAL SKILLS
+Product and delivery: Product planning, requirements analysis, user journey mapping, scope definition, cross-functional
+coordination, launch delivery
+Users and operations: Client consultations, stakeholder communication, workflow analysis, application testing, internal
+tool adoption
+Technical fluency: Next.js, React, TypeScript, JavaScript, Supabase, PostgreSQL; co-development of web applications
+and internal tools
+Working tools: Notion, Trello, Slack, Git/GitHub, Google Workspace; AI dataset collection and project intake analysis
+RELEVANT EXPERIENCE
+Project Manager
+Eagle Point AI | January 2024 - June 2026
+- Translated operational and client requirements into workflows for Aquila, an internal tool for task, quality, and delivery
+visibility.
+- Contributed code and product design with the development team and supported internal deployment and adoption
+across operations that grew to around 40 employees.
+- Directed AI dataset collection operations and analyzed incoming client projects to clarify scope and delivery
+requirements.
+Product Project Lead
+Future Quest | 2022 - 2024 | Addis Ababa
+- Led the education opportunity platform from early development through its 2024 launch, contributing to product
+planning, co-development, testing, and team coordination.
+- Helped translate an office-based education service into remote journeys for opportunity discovery, study resources,
+consultations, and application support.
+- Connected practical student needs to workflow definition and content structure, drawing on experience operating
+Headway’s education consultancy.
+
+DAWIT A. FELEKE | PRODUCT MANAGEMENT & DELIVERY
+2
+RELEVANT EXPERIENCE - CONTINUED
+Co-owner & Project Manager
+Pinnacle AI | May 2024 - April 2026 | Remote
+- Translated business requirements into delivery scope and coordinated design, engineering, and strategy across three
+concurrent client engagements, with a team reaching 20 members.
+- Co-developed, tested, and helped deploy 2-3 inventory and stock management systems for importers and distributors.
+- Contributed to a multi-branch CRM covering purchasing, stock, transfers, sales, and customer records; the reviewed
+current version is a local MVP awaiting production setup.
+Founder & Managing Director
+Headway Travel Firm | July 2021 - Present | Addis Ababa
+- Built and operated an education consultancy, working directly with student and institutional client journeys and scaling
+service delivery to a seven-person team.
+- Connected day-to-day service needs to the development of Future Quest, extending access beyond in-person office
+visits.
+Head of Marketing and Communications
+Next Level Marketing and Communications | February 2026 - Present | Addis Ababa
+- Lead marketing managers and stakeholder communication; developed and launched the company website,
+coordinating content, information structure, and delivery.
+SELECTED WORK
+Product delivery portfolio
+Future Quest, Aquila, and Pinnacle CRM
+Case studies cover user problems, personal contributions, team delivery, and current outcomes. Includes a
+proposed discovery approach for a workplace stress-support MVP.
+dawitfeleke.com/
+Independent website delivery
+Frame by Frame and Next Level Marketing | 2026
+Delivered responsive company websites from information structure through development and launch.
+nlmarketing.net/
+EDUCATION
+WSG University, Bydgoszcz, Poland | 2018 - 2021
+Completed studies in Software Engineering and management-related subjects
+LANGUAGES & ADDITIONAL EXPERIENCE
+Amharic (native), English (proficient)
+Community health outreach, WSG University (2019-2021): led an eight-person team from six countries, planned
+workshops, and coordinated with clinics. Earlier roles include Special Project Manager, Carlos Thornten Sports
+Enrichment Center (2022-2024), and Head of Content & Communications, Bana Records (2023-2024).

@@ -1,0 +1,161 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 21165,
+    "matches_reviewed_file": true,
+    "name": "Dawit A. Feleke",
+    "positioning": "Web \u00d7 Systems"
+  },
+  {
+    "path": "/work/",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 11391,
+    "matches_reviewed_file": true,
+    "name": "Dawit A. Feleke",
+    "positioning": "Web \u00d7 Systems"
+  },
+  {
+    "path": "/about/",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 14536,
+    "matches_reviewed_file": true,
+    "name": "Dawit A. Feleke",
+    "positioning": "Web \u00d7 Systems"
+  },
+  {
+    "path": "/contact/",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 5331,
+    "matches_reviewed_file": true,
+    "name": "Dawit A. Feleke",
+    "positioning": "Web \u00d7 Systems"
+  },
+  {
+    "path": "/cv/",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 10933,
+    "matches_reviewed_file": true,
+    "name": "Dawit A. Feleke",
+    "positioning": "Web \u00d7 Systems"
+  },
+  {
+    "path": "/notes/",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 12500,
+    "matches_reviewed_file": true,
+    "name": "Dawit A. Feleke",
+    "positioning": "Web \u00d7 Systems"
+  },
+  {
+    "path": "/work/pinnacle-ai/",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 11825,
+    "matches_reviewed_file": true,
+    "name": "Dawit A. Feleke",
+    "positioning": "Web \u00d7 Systems"
+  },
+  {
+    "path": "/work/akilla/",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 8145,
+    "matches_reviewed_file": true,
+    "name": "Dawit A. Feleke",
+    "positioning": "Web \u00d7 Systems"
+  },
+  {
+    "path": "/work/future-quest/",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 9555,
+    "matches_reviewed_file": true,
+    "name": "Dawit A. Feleke",
+    "positioning": "Web \u00d7 Systems"
+  },
+  {
+    "path": "/work/hr-management/",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 8450,
+    "matches_reviewed_file": true,
+    "name": "Dawit A. Feleke",
+    "positioning": "Web \u00d7 Systems"
+  },
+  {
+    "path": "/work/frame-by-frame/",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 9001,
+    "matches_reviewed_file": true,
+    "name": "Dawit A. Feleke",
+    "positioning": "Web \u00d7 Systems"
+  },
+  {
+    "path": "/work/next-level-marketing/",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 8725,
+    "matches_reviewed_file": true,
+    "name": "Dawit A. Feleke",
+    "positioning": "Web \u00d7 Systems"
+  },
+  {
+    "path": "/assets/images/projects/aquila.webp",
+    "status": 200,
+    "type": "image/webp",
+    "bytes": 51082,
+    "matches_reviewed_file": true
+  },
+  {
+    "path": "/assets/images/projects/next-level-marketing.webp",
+    "status": 200,
+    "type": "image/webp",
+    "bytes": 95674,
+    "matches_reviewed_file": true
+  },
+  {
+    "path": "/assets/cv/page-1.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 246475,
+    "matches_reviewed_file": true
+  },
+  {
+    "path": "/assets/cv/page-2.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 245475,
+    "matches_reviewed_file": true
+  },
+  {
+    "path": "/style.css",
+    "status": 200,
+    "type": "text/css; charset=utf-8",
+    "bytes": 32034,
+    "matches_reviewed_file": true
+  },
+  {
+    "path": "/assets/js/main.js",
+    "status": 200,
+    "type": "application/javascript; charset=utf-8",
+    "bytes": 6460,
+    "matches_reviewed_file": true
+  },
+  {
+    "path": "/assets/Dawit_Feleke_CV.pdf",
+    "status": 200,
+    "type": "application/pdf",
+    "bytes": 7871,
+    "matches_reviewed_file": true,
+    "pages": 2,
+    "sha256": "5901e40e0b6c06ff1645505828e1275795254ee04863a6eefbf712f095974b8a"
+  }
+]

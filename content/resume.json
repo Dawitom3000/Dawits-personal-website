@@ -1,0 +1,106 @@
+{
+  "name": "Dawit A. Feleke",
+  "headline": "Product Management | User Workflows & Delivery",
+  "email": "Felekedawit11@icloud.com",
+  "phone": "+251 970 437 830",
+  "location": "Addis Ababa, Ethiopia",
+  "website": "https://dawitfeleke.com",
+  "github": "https://github.com/Dawitom3000",
+  "linkedin": "https://www.linkedin.com/in/dawit-feleke-991b0a288",
+  "summary": "Product and project lead with experience taking an education platform from early development to launch, translating client needs into business software, and supporting internal tool adoption in AI operations. Combines direct client-facing experience with product planning, workflow definition, testing, and hands-on software contribution. Based in Addis Ababa, with completed studies in Software Engineering and management-related subjects. Brings practical experience coordinating teams, understanding service journeys, and working across technical and non-technical roles.",
+  "skills": [
+    {
+      "category": "Product and delivery",
+      "items": "Product planning, requirements analysis, user journey mapping, scope definition, cross-functional coordination, launch delivery"
+    },
+    {
+      "category": "Users and operations",
+      "items": "Client consultations, stakeholder communication, workflow analysis, application testing, internal tool adoption"
+    },
+    {
+      "category": "Technical fluency",
+      "items": "Next.js, React, TypeScript, JavaScript, Supabase, PostgreSQL; co-development of web applications and internal tools"
+    },
+    {
+      "category": "Working tools",
+      "items": "Notion, Trello, Slack, Git/GitHub, Google Workspace; AI dataset collection and project intake analysis"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Eagle Point AI",
+      "title": "Project Manager",
+      "dates": "January 2024 - June 2026",
+      "location": "",
+      "bullets": [
+        "Translated operational and client requirements into workflows for Aquila, an internal tool for task, quality, and delivery visibility.",
+        "Contributed code and product design with the development team and supported internal deployment and adoption across operations that grew to around 40 employees.",
+        "Directed AI dataset collection operations and analyzed incoming client projects to clarify scope and delivery requirements."
+      ]
+    },
+    {
+      "company": "Future Quest",
+      "title": "Product Project Lead",
+      "dates": "2022 - 2024",
+      "location": "Addis Ababa",
+      "bullets": [
+        "Led the education opportunity platform from early development through its 2024 launch, contributing to product planning, co-development, testing, and team coordination.",
+        "Helped translate an office-based education service into remote journeys for opportunity discovery, study resources, consultations, and application support.",
+        "Connected practical student needs to workflow definition and content structure, drawing on experience operating Headway’s education consultancy."
+      ]
+    },
+    {
+      "company": "Pinnacle AI",
+      "title": "Co-owner & Project Manager",
+      "dates": "May 2024 - April 2026",
+      "location": "Remote",
+      "bullets": [
+        "Translated business requirements into delivery scope and coordinated design, engineering, and strategy across three concurrent client engagements, with a team reaching 20 members.",
+        "Co-developed, tested, and helped deploy 2-3 inventory and stock management systems for importers and distributors.",
+        "Contributed to a multi-branch CRM covering purchasing, stock, transfers, sales, and customer records; the reviewed current version is a local MVP awaiting production setup."
+      ]
+    },
+    {
+      "company": "Headway Travel Firm",
+      "title": "Founder & Managing Director",
+      "dates": "July 2021 - Present",
+      "location": "Addis Ababa",
+      "bullets": [
+        "Built and operated an education consultancy, working directly with student and institutional client journeys and scaling service delivery to a seven-person team.",
+        "Connected day-to-day service needs to the development of Future Quest, extending access beyond in-person office visits."
+      ]
+    },
+    {
+      "company": "Next Level Marketing and Communications",
+      "title": "Head of Marketing and Communications",
+      "dates": "February 2026 - Present",
+      "location": "Addis Ababa",
+      "bullets": [
+        "Lead marketing managers and stakeholder communication; developed and launched the company website, coordinating content, information structure, and delivery."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Product delivery portfolio",
+      "role": "Future Quest, Aquila, and Pinnacle CRM",
+      "text": "Case studies cover user problems, personal contributions, team delivery, and current outcomes. Includes a proposed discovery approach for a workplace stress-support MVP.",
+      "url": "https://dawitfeleke.com/"
+    },
+    {
+      "name": "Independent website delivery",
+      "role": "Frame by Frame and Next Level Marketing | 2026",
+      "text": "Delivered responsive company websites from information structure through development and launch.",
+      "url": "https://nlmarketing.net/"
+    }
+  ],
+  "education": {
+    "institution": "WSG University, Bydgoszcz, Poland",
+    "studies": "Completed studies in Software Engineering and management-related subjects",
+    "dates": "2018 - 2021",
+    "note": ""
+  },
+  "languages": "Amharic (native), English (proficient)",
+  "additional": "Community health outreach, WSG University (2019-2021): led an eight-person team from six countries, planned workshops, and coordinated with clinics. Earlier roles include Special Project Manager, Carlos Thornten Sports Enrichment Center (2022-2024), and Head of Content & Communications, Bana Records (2023-2024).",
+  "full_name": "Dawit Abebe Feleke"
+}
