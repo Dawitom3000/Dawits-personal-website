@@ -92,7 +92,7 @@ if 'window.__motion = true' not in js:errors.append('main.js must confirm motion
 for path,s in soups.items():
     boot=s.select_one('head script[data-motion-boot]')
     if not boot or 'prefers-reduced-motion' not in boot.get_text() or '__motion' not in boot.get_text():errors.append(f'{path.relative_to(ROOT)}: missing motion bootstrap with fallback')
-    if not s.select_one('link[href*="family=Geist"]'):errors.append(f'{path.relative_to(ROOT)}: missing type system fonts')
+    if not s.select_one('link[href*="/fonts/base.css"]') or s.select_one('link[href*="fonts.googleapis.com"]'):errors.append(f'{path.relative_to(ROOT)}: missing type system fonts')
 # Experience pages: one per role, every theme readable (WCAG AA 4.5:1 for text colours).
 def lum(h):
     h=h.lstrip('#');c=[int(h[i:i+2],16)/255 for i in (0,2,4)]
@@ -105,7 +105,7 @@ for x in experience:
     page=ROOT/'experience'/x['slug']/'index.html'
     if not page.exists():errors.append(f'missing experience page {x["slug"]}');continue
     xs=BeautifulSoup(page.read_text(),'html.parser')
-    if not xs.select_one(f'link[data-theme-font][href*="family={x["font"]["query"].split(":")[0].split("&")[0]}"]'):errors.append(f'{x["slug"]}: theme display font not loaded')
+    if not xs.select_one(f'link[data-theme-font][href*="chapter-{x["slug"]}.css"]'):errors.append(f'{x["slug"]}: theme display font not loaded')
     t=x['theme']
     for fg in ['ink','muted','accent_text']:
         for bg in ['bg','surface']:

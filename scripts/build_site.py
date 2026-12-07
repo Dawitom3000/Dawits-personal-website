@@ -17,7 +17,9 @@ COPY=json.loads((ROOT/'content/site.json').read_text())
 EXPERIENCE=json.loads((ROOT/'content/experience.json').read_text())
 XP_BY_COMPANY={x['company']:x for x in EXPERIENCE}
 e=html.escape
-FONTS='https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap'
+VERSION='20261204-motion38'  # cache-bust token: bump it (with assets/js) when styles or scripts change
+# Fonts are served from our own domain (assets/fonts, made by scripts/fetch_fonts.py): no third-party connection before first paint.
+FONT_PRELOAD=['geist-300-700-normal','geist-mono-400-normal']
 # Runs before first paint: html.motion enables the hidden "before" states of
 # animations. If main.js has not confirmed within 3s, motion is switched off so
 # content can never stay hidden.
@@ -67,7 +69,7 @@ def swap_headway_photo(s):
   board=frag(results_board().replace('aria-hidden="true"',f'role="img" aria-label="Headway results: {e(label)}"',1))
   img.replace_with(board)
  if s.select_one('.g-flap') and not s.select_one('link[href^="/assets/css/board.css"]'):
-  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261204-motion37">'))
+  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261204-motion38">'))
 
 def finalize(s,path,title,description,active=''):
  swap_headway_photo(s)
@@ -106,7 +108,10 @@ def finalize(s,path,title,description,active=''):
   replace_html(block.select_one('.kicker'),'<span class="status-dot" aria-hidden="true"></span> Open to product management opportunities')
   replace_html(block.select_one('h2'),"Let’s improve<br><em>the product experience.</em>")
  for main in s.select('main'):main['tabindex']='-1'
- for node in s.select('link[href*="fonts.googleapis.com/css2"]:not([data-theme-font])'):node['href']=FONTS
+ for node in s.select('link[rel=preconnect][href*="fonts."]'):node.decompose()
+ for node in s.select('link[href*="fonts.googleapis.com/css2"]:not([data-theme-font])'):
+  node['href']=f'/assets/fonts/base.css?v={VERSION}'
+  for name in reversed(FONT_PRELOAD):node.insert_before(frag(f'<link rel="preload" href="/assets/fonts/{name}.woff2" as="font" type="font/woff2" crossorigin>'))
  if not s.select_one('script[data-motion-boot]'):
   boot=s.new_tag('script',attrs={'data-motion-boot':''});boot.string=MOTION_BOOT;s.head.insert(0,boot)
  if not s.select_one('script[type=speculationrules]'):
@@ -114,7 +119,11 @@ def finalize(s,path,title,description,active=''):
  # Refresh locally cached assets after a design revision.
  for node in s.select('link[href],script[src]'):
   attr='href' if node.name=='link' else 'src'
-  if node.get(attr,'').startswith(('/style.css','/assets/js/main.js')):node[attr]=node[attr].split('?')[0]+'?v=20261204-motion37'
+  if node.get(attr,'').startswith(('/style.css','/assets/js/main.js')):node[attr]=node[attr].split('?')[0]+f'?v={VERSION}'
+ if s.select_one('script[src*="/assets/js/main.js"]'):
+  # The module chain (main -> graphics, pager) is fetched in parallel instead of one hop at a time.
+  for name in ['graphics']+(['pager'] if path=='index.html' else []):
+   s.head.append(frag(f'<link rel="modulepreload" href="/assets/js/{name}.js?v={VERSION}">'))
  prefix='../'*len(Path(path).parent.parts)
  for node in s.select('[href],[src],[srcset]'):
   for attr in ['href','src','srcset']:
@@ -244,8 +253,8 @@ def home():
  s.select_one('.selected-work').decompose()
  chapters,fonts=xp_chapters()
  s.select_one('.company-strip').insert_after(frag(chapters))
- s.head.append(frag(f'<link rel="stylesheet" data-theme-font href="https://fonts.googleapis.com/css2?family={fonts}&amp;display=swap">'))
- s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion37">'))
+ for img in s.select('.xp-chapter img'):img.attrs.setdefault('loading','lazy')  # chapters sit far below the fold
+ s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion38">'))
  set_text(s,'.notes-preview .kicker','/ beyond product delivery');replace_html(s.select_one('.notes-preview h2'),'Other chapters <em>of the work.</em>')
  set_text(s,'.notes-preview .section-head > p','Community outreach, documentary, and media work as supporting background.')
  finalize(s,'index.html','Product Management & Delivery','Dawit Feleke: product planning, user workflows, AI operations, and software delivery in Addis Ababa.')
@@ -454,8 +463,8 @@ def experience():
   body+=(f'<a class="xp-next" href="/experience/{nx["slug"]}/" style="--n-bg:{nt["bg"]};--n-ink:{nt["ink"]};--n-accent:{nt["accent"]};--n-display:{nx["font"]["display"]}">'
          f'<span class="shell"><small>{e(x["labels"][2])}</small><strong>{e(njob["title"])}</strong><span class="xp-next-org">{e(nx.get("short",nx["company"]))}</span>{NEXT}</span></a>')
   s.main.append(frag(f'<article class="xp xp-{x["slug"]} xp-tier-{x["tier"]}" style="{style}">{hero}{body}</article>'))
-  s.head.append(frag(f'<link rel="stylesheet" data-theme-font href="https://fonts.googleapis.com/css2?family={x["font"]["query"]}&amp;display=swap">'))
-  s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion37">'))
+  s.head.append(frag(f'<link rel="stylesheet" data-theme-font href="/assets/fonts/chapter-{x["slug"]}.css?v={VERSION}">'))
+  s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion38">'))
   s.body['class']=s.body.get('class',[])+['xp-page']
   finalize(s,f'experience/{x["slug"]}/index.html',f'{job["title"]}, {short}',f'{job["title"]} at {x["company"]} ({job["dates"]}): {job["bullets"][0]}','/about/')
 
@@ -469,6 +478,51 @@ def main():
  paths=['','work/','about/','cv/','contact/','notes/','work/stress-support-discovery/']+['work/'+p['slug']+'/' for p in PROJECTS+ARCHIVE]+['experience/'+x['slug']+'/' for x in EXPERIENCE]
  (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://dawitfeleke.com/'+p+'</loc></url>' for p in paths)+'</urlset>')
  (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://dawitfeleke.com/sitemap.xml\n')
- print(f'Built {len(paths)+1} HTML pages including 404, plus indexing files')
+ write_sw()
+ print(f'Built {len(paths)+1} HTML pages including 404, plus indexing files and sw.js')
+
+SW_TEMPLATE = """// Caching for a static site on a host with short cache headers (generated by scripts/build_site.py).
+// Pages: the network when it answers promptly, otherwise the last copy. Assets: versioned files never
+// change, so they come straight from the cache; the rest refresh in the background.
+const CACHE = "dawit-%(stamp)s";
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (event) => event.waitUntil((async () => {
+  for (const key of await caches.keys()) if (key !== CACHE) await caches.delete(key);
+  await self.clients.claim();
+})()));
+const timeout = (ms) => new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms));
+const put = async (request, response) => {
+  if (response.ok && response.type === "basic") (await caches.open(CACHE)).put(request, response.clone());
+  return response;
+};
+self.addEventListener("fetch", (event) => {
+  const request = event.request, url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== location.origin || request.headers.has("range") || url.pathname.endsWith(".pdf") || url.pathname === "/sw.js") return;
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      const cached = await caches.match(request);
+      const network = fetch(request).then((response) => put(request, response));
+      network.catch(() => {});
+      try { return await Promise.race([network, timeout(cached ? 3500 : 30000)]); }
+      catch (error) { return cached || network; }
+    })());
+    return;
+  }
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) {
+      if (!url.search.includes("v=")) event.waitUntil(fetch(request).then((response) => put(request, response)).catch(() => {}));
+      return cached;
+    }
+    return put(request, await fetch(request));
+  })());
+});
+"""
+
+
+def write_sw():
+    from datetime import datetime
+    (ROOT/'sw.js').write_text(SW_TEMPLATE % {'stamp': f"{VERSION}-{datetime.now().strftime('%Y%m%d%H%M')}"})
+
 
 if __name__=='__main__':main()

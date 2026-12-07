@@ -1,5 +1,5 @@
-import { initGraphics, spring, follow as springStep } from "./graphics.js?v=20261204-motion37";
-import { initPager } from "./pager.js?v=20261204-motion37";
+import { initGraphics, spring, follow as springStep } from "./graphics.js?v=20261204-motion38";
+import { initPager } from "./pager.js?v=20261204-motion38";
 
 document.documentElement.classList.add("js");
 
@@ -476,6 +476,38 @@ if (chapters.length) {
   const rail = document.querySelector(".xp-rail");
   if (rail) rail.hidden = false; // the index needs JavaScript, so it only appears with it
   pager = initPager({ chapters, section: document.querySelector(".xp-chapters"), rail, motion, reducedMotion, cardTop });
+  loadChapterFonts(chapters, document.querySelector("[data-company-strip] .wh-chart"));
+}
+
+// Each role's typefaces are separate files on our own domain; they load only as that chapter nears the
+// viewport, so the first screen never waits for (or competes with) fonts that are thousands of pixels away.
+function loadChapterFonts(chapters, timeline) {
+  const version = new URL(import.meta.url).searchParams.get("v") || "";
+  const loaded = new Set();
+  const load = (slug) => {
+    if (loaded.has(slug)) return;
+    loaded.add(slug);
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = `/assets/fonts/chapter-${slug}.css?v=${version}`;
+    document.head.append(link);
+  };
+  if (!("IntersectionObserver" in window)) { chapters.forEach((chapter) => load(chapter.id.replace("xp-", ""))); return; }
+  const near = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    load(entry.target.id.replace("xp-", ""));
+    near.unobserve(entry.target);
+  }), { rootMargin: "150% 0px" });
+  chapters.forEach((chapter) => near.observe(chapter));
+  // The timeline's monograms for Headway and Carlos use those chapters' lettering.
+  if (timeline) {
+    const seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      ["headway", "carlos-thornten"].forEach(load);
+      seen.disconnect();
+    }, { rootMargin: "150% 0px" });
+    seen.observe(timeline);
+  }
 }
 
 // Links to role cards land exactly where the card settles (cards are sticky, so anchors alone overshoot).
@@ -501,3 +533,8 @@ document.querySelectorAll('a[href^="#xp-"]').forEach((link) => link.addEventList
 }));
 
 initGraphics(motion);
+
+// Cache the site on this device: repeat visits skip the network (GitHub Pages only allows 10 minutes of caching).
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {}));
+}
