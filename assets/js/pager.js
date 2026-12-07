@@ -3,7 +3,7 @@
 // keyboard, scrollbar and anchors keep working. A trackpad swipe moves S 1:1 with the fingers from the first
 // wheel event; on release a critically damped spring carries on at the finger's velocity. A page transition is
 // only a function of S, so it reverses perfectly.
-import { follow } from "./graphics.js?v=20261204-motion38";
+import { follow } from "./graphics.js?v=20261204-motion41";
 
 const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
 
@@ -40,7 +40,9 @@ export function initPager({ chapters, section, rail, motion, reducedMotion, card
         const y = (1 - arrived) * 0.06 * vh - covered * 0.07 * vh;
         heroes[j].style.transform = covered === 0 && arrived === 1 ? "" : `translate3d(0, ${y.toFixed(1)}px, 0) scale(${(1 - covered * 0.05).toFixed(4)})`;
         veils[j].style.opacity = String(Math.max(0.001, covered * 0.5).toFixed(3));
-        chapters[j].classList.toggle("is-moving", (covered > 0 && covered < 1) || (arrived > 0 && arrived < 1));
+        chapters[j].classList.toggle("is-moving", (covered > 0.001 && covered < 0.999) || (arrived > 0.001 && arrived < 0.999));
+        // A page buried under the next one is not painted at all (stops it bleeding through and saves rendering work).
+        chapters[j].classList.toggle("is-covered", covered >= 0.999);
       }
       if (!revealed[j] && S >= j - 0.45) { revealed[j] = true; chapters[j].classList.add("is-revealed"); }
     }
@@ -63,6 +65,7 @@ export function initPager({ chapters, section, rail, motion, reducedMotion, card
     const vh = window.innerHeight;
     let current = -1;
     chapters.forEach((chapter, j) => { if (chapter.getBoundingClientRect().top <= vh * 0.5) current = j; });
+    if (stacked.matches) chapters.forEach((chapter, j) => chapter.classList.toggle("is-covered", j < N - 1 && chapters[j + 1].getBoundingClientRect().top <= 1));
     chapters.forEach((chapter, j) => chapter.classList.toggle("is-paused", current === -1 ? j !== 0 || chapter.getBoundingClientRect().top > vh : !(j === current || j === current + 1)));
     const box = section.getBoundingClientRect();
     rail?.classList.toggle("is-visible", box.top < vh * 0.5 && box.bottom > vh * 0.5);
@@ -71,7 +74,7 @@ export function initPager({ chapters, section, rail, motion, reducedMotion, card
   const clearInline = () => {
     heroes.forEach((hero) => { hero.style.transform = ""; });
     veils.forEach((veil) => { veil.style.opacity = ""; });
-    chapters.forEach((chapter) => chapter.classList.remove("is-moving"));
+    chapters.forEach((chapter) => chapter.classList.remove("is-moving", "is-covered"));
     last.fill("");
   };
 

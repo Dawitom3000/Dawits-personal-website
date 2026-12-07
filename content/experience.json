@@ -8,10 +8,36 @@
     "layout": "stack",
     "graphic": "pipeline",
     "graphic_note": "Illustration of task, review, and delivery stages. Not live data.",
-    "labels": ["Lane 01 · What I did", "Lane 02 · Evidence", "Next in queue"],
-     "font": {"family": "Mona Sans", "query": "Mona+Sans:wght@400;500;600;700", "display": "'Mona Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif", "weight": 600, "tracking": "-.02em", "mono": "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"},
-     "theme": {"bg": "#0d1117", "surface": "#161b22", "ink": "#e6edf3", "muted": "#8b949e", "accent": "#2f81f7", "accent_text": "#58a6ff", "line": "#30363d"},
-    "evidence": [{"label": "Aquila workflow monitoring case study", "url": "/work/akilla/", "image": "aquila", "alt": "Aquila interface with Mindflow Tasks, Review Queue, System Messages, and Team Stats navigation"}],
+    "labels": [
+      "What I did",
+      "Evidence",
+      "Next role"
+    ],
+    "font": {
+      "family": "Mona Sans",
+      "query": "Mona+Sans:wght@400;500;600;700",
+      "display": "'Mona Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif",
+      "weight": 600,
+      "tracking": "-.02em",
+      "mono": "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+    },
+    "theme": {
+      "bg": "#0d1117",
+      "surface": "#161b22",
+      "ink": "#e6edf3",
+      "muted": "#8b949e",
+      "accent": "#2f81f7",
+      "accent_text": "#58a6ff",
+      "line": "#30363d"
+    },
+    "evidence": [
+      {
+        "label": "Aquila workflow monitoring case study",
+        "url": "/work/akilla/",
+        "image": "aquila",
+        "alt": "Aquila interface with Mindflow Tasks, Review Queue, System Messages, and Team Stats navigation"
+      }
+    ],
     "photos": []
   },
   {
@@ -23,12 +49,39 @@
     "layout": "split",
     "graphic": "journey",
     "graphic_note": "The student journey the platform moved online.",
-    "labels": ["Stop 1 · What I did", "Stop 2 · Where to see it", "Next stop"],
-    "font": {"family": "Bricolage Grotesque", "query": "Bricolage+Grotesque:opsz,wght@12..96,600..800", "display": "'Bricolage Grotesque', 'Geist', sans-serif", "weight": 800, "tracking": "-.035em", "mono": "'Geist Mono', monospace"},
-    "theme": {"bg": "#fff4e8", "surface": "#fde6cf", "ink": "#2e1c0f", "muted": "#6e4a2e", "accent": "#c96a2c", "accent_text": "#9a4a17", "line": "#efcfae"},
+    "labels": [
+      "What I did",
+      "Evidence",
+      "Next role"
+    ],
+    "font": {
+      "family": "Bricolage Grotesque",
+      "query": "Bricolage+Grotesque:opsz,wght@12..96,600..800",
+      "display": "'Bricolage Grotesque', 'Geist', sans-serif",
+      "weight": 800,
+      "tracking": "-.035em",
+      "mono": "'Geist Mono', monospace"
+    },
+    "theme": {
+      "bg": "#fff4e8",
+      "surface": "#fde6cf",
+      "ink": "#2e1c0f",
+      "muted": "#6e4a2e",
+      "accent": "#c96a2c",
+      "accent_text": "#9a4a17",
+      "line": "#efcfae"
+    },
     "evidence": [
-      {"label": "Future Quest case study", "url": "/work/future-quest/", "image": "future-quest", "alt": "Future Quest homepage with opportunity browsing and consultation entry points"},
-      {"label": "Headway, the service behind it", "url": "/experience/headway/"}
+      {
+        "label": "Future Quest case study",
+        "url": "/work/future-quest/",
+        "image": "future-quest",
+        "alt": "Future Quest homepage with opportunity browsing and consultation entry points"
+      },
+      {
+        "label": "Headway, the service behind it",
+        "url": "/experience/headway/"
+      }
     ],
     "photos": []
   },
@@ -41,10 +94,36 @@
     "layout": "split",
     "graphic": "ledger",
     "graphic_note": "Illustrative stock movement. Not product or client data.",
-    "labels": ["Module · What I did", "Module · Evidence", "Next record"],
-    "font": {"family": "Archivo", "query": "Archivo:wght@500;700;800", "display": "'Archivo', 'Geist', sans-serif", "weight": 800, "tracking": "-.03em", "mono": "'Geist Mono', monospace"},
-    "theme": {"bg": "#f4f8f7", "surface": "#ffffff", "ink": "#10302d", "muted": "#4f6966", "accent": "#1d8a7a", "accent_text": "#136b5e", "line": "#d3e2df"},
-    "evidence": [{"label": "CRM & inventory platform case study", "url": "/work/pinnacle-ai/", "image": "crm-stock", "alt": "CRM stock board showing balances, low-stock indicators, transfers, and counts"}],
+    "labels": [
+      "What I did",
+      "Evidence",
+      "Next role"
+    ],
+    "font": {
+      "family": "Archivo",
+      "query": "Archivo:wght@500;700;800",
+      "display": "'Archivo', 'Geist', sans-serif",
+      "weight": 800,
+      "tracking": "-.03em",
+      "mono": "'Geist Mono', monospace"
+    },
+    "theme": {
+      "bg": "#f4f8f7",
+      "surface": "#ffffff",
+      "ink": "#10302d",
+      "muted": "#4f6966",
+      "accent": "#1d8a7a",
+      "accent_text": "#136b5e",
+      "line": "#d3e2df"
+    },
+    "evidence": [
+      {
+        "label": "CRM & inventory platform case study",
+        "url": "/work/pinnacle-ai/",
+        "image": "crm-stock",
+        "alt": "CRM stock board showing balances, low-stock indicators, transfers, and counts"
+      }
+    ],
     "photos": []
   },
   {
@@ -56,12 +135,55 @@
     "layout": "stack",
     "graphic": "boarding",
     "graphic_note": "Team size as stated in the CV.",
-    "labels": ["Gate A · What I did", "Gate B · Evidence", "Connecting flight"],
-    "font": {"family": "Archivo Black", "query": "Archivo+Black&family=Courier+Prime:wght@700", "display": "'Archivo Black', 'Geist', sans-serif", "weight": 400, "tracking": "-.02em", "mono": "'Courier Prime', 'Geist Mono', monospace"},
-    "theme": {"bg": "#133a6b", "surface": "#1a4a85", "ink": "#f6f1e7", "muted": "#c3d0e3", "accent": "#e4574a", "accent_text": "#ffb3a8", "line": "#2f5a92"},
+    "labels": [
+      "What I do",
+      "Evidence",
+      "Next role"
+    ],
+    "font": {
+      "family": "Archivo Black",
+      "query": "Archivo+Black&family=Courier+Prime:wght@700",
+      "display": "'Archivo Black', 'Geist', sans-serif",
+      "weight": 400,
+      "tracking": "-.02em",
+      "mono": "'Courier Prime', 'Geist Mono', monospace"
+    },
+    "theme": {
+      "bg": "#133a6b",
+      "surface": "#1a4a85",
+      "ink": "#f6f1e7",
+      "muted": "#c3d0e3",
+      "accent": "#e4574a",
+      "accent_text": "#ffb3a8",
+      "line": "#2f5a92"
+    },
     "evidence": [
-      {"label": "Headway story in the archive", "url": "/work/headway/", "board": [["100+", "Students placed"], ["20+", "Repeat institutions"], ["7", "Team members"], ["YR 1", "Profitable from year one"]]},
-      {"label": "Future Quest, built from this service", "url": "/experience/future-quest/"}
+      {
+        "label": "Headway story in the archive",
+        "url": "/work/headway/",
+        "board": [
+          [
+            "100+",
+            "Students placed"
+          ],
+          [
+            "20+",
+            "Repeat institutions"
+          ],
+          [
+            "7",
+            "Team members"
+          ],
+          [
+            "YR 1",
+            "Profitable from year one"
+          ]
+        ]
+      },
+      {
+        "label": "Future Quest, built from this service",
+        "url": "/experience/future-quest/"
+      }
     ],
     "photos": []
   },
@@ -75,12 +197,39 @@
     "layout": "overlay",
     "graphic": "marquee",
     "graphic_note": "",
-    "labels": ["Brief · What I do", "Proof · Evidence", "Next campaign"],
-    "font": {"family": "Anton", "query": "Anton", "display": "'Anton', 'Geist', sans-serif", "weight": 400, "tracking": ".005em", "mono": "'Geist Mono', monospace"},
-    "theme": {"bg": "#0c0c0c", "surface": "#171717", "ink": "#f4efe6", "muted": "#aaa49b", "accent": "#ff5a1f", "accent_text": "#ff7a45", "line": "#2b2b2b"},
+    "labels": [
+      "What I do",
+      "Evidence",
+      "Next role"
+    ],
+    "font": {
+      "family": "Anton",
+      "query": "Anton",
+      "display": "'Anton', 'Geist', sans-serif",
+      "weight": 400,
+      "tracking": ".005em",
+      "mono": "'Geist Mono', monospace"
+    },
+    "theme": {
+      "bg": "#0c0c0c",
+      "surface": "#171717",
+      "ink": "#f4efe6",
+      "muted": "#aaa49b",
+      "accent": "#ff5a1f",
+      "accent_text": "#ff7a45",
+      "line": "#2b2b2b"
+    },
     "evidence": [
-      {"label": "Next Level website case study", "url": "/work/next-level-marketing/", "image": "next-level-marketing", "alt": "Next Level Marketing and Communications homepage at nlmarketing.net"},
-      {"label": "nlmarketing.net", "url": "https://nlmarketing.net/"}
+      {
+        "label": "Next Level website case study",
+        "url": "/work/next-level-marketing/",
+        "image": "next-level-marketing",
+        "alt": "Next Level Marketing and Communications homepage at nlmarketing.net"
+      },
+      {
+        "label": "nlmarketing.net",
+        "url": "https://nlmarketing.net/"
+      }
     ],
     "photos": []
   },
@@ -93,10 +242,34 @@
     "layout": "split",
     "graphic": "feed",
     "graphic_note": "",
-    "labels": ["Q1 · What I did", "Q2 · Evidence", "Next possession"],
-    "font": {"family": "Bebas Neue", "query": "Bebas+Neue", "display": "'Bebas Neue', 'Geist', sans-serif", "weight": 400, "tracking": ".01em", "mono": "'Geist Mono', monospace"},
-    "theme": {"bg": "#1a120c", "surface": "#251a12", "ink": "#fbf3ea", "muted": "#c9b29d", "accent": "#e8742d", "accent_text": "#f2914f", "line": "#3a2a1e"},
-    "evidence": [{"label": "EthioBallers story in the archive", "url": "/work/ethioballers/"}],
+    "labels": [
+      "What I did",
+      "Evidence",
+      "Next role"
+    ],
+    "font": {
+      "family": "Bebas Neue",
+      "query": "Bebas+Neue",
+      "display": "'Bebas Neue', 'Geist', sans-serif",
+      "weight": 400,
+      "tracking": ".01em",
+      "mono": "'Geist Mono', monospace"
+    },
+    "theme": {
+      "bg": "#1a120c",
+      "surface": "#251a12",
+      "ink": "#fbf3ea",
+      "muted": "#c9b29d",
+      "accent": "#e8742d",
+      "accent_text": "#f2914f",
+      "line": "#3a2a1e"
+    },
+    "evidence": [
+      {
+        "label": "EthioBallers story in the archive",
+        "url": "/work/ethioballers/"
+      }
+    ],
     "photos": []
   },
   {
@@ -108,14 +281,47 @@
     "layout": "overlay",
     "graphic": "record",
     "graphic_note": "",
-    "labels": ["A1 · What I did", "A2 · Evidence", "B-side · Next role"],
-    "font": {"family": "DM Serif Display", "query": "DM+Serif+Display:ital@0;1", "display": "'DM Serif Display', Georgia, serif", "weight": 400, "tracking": "-.01em", "mono": "'Geist Mono', monospace"},
-    "theme": {"bg": "#2a0f1a", "surface": "#381525", "ink": "#f7e9ee", "muted": "#d8b2bf", "accent": "#d7263d", "accent_text": "#ff8296", "line": "#4a2133"},
-    "evidence": [{"label": "Bana Records story in the archive", "url": "/work/bana-records/"}],
+    "labels": [
+      "What I did",
+      "Evidence",
+      "Next role"
+    ],
+    "font": {
+      "family": "DM Serif Display",
+      "query": "DM+Serif+Display:ital@0;1",
+      "display": "'DM Serif Display', Georgia, serif",
+      "weight": 400,
+      "tracking": "-.01em",
+      "mono": "'Geist Mono', monospace"
+    },
+    "theme": {
+      "bg": "#2a0f1a",
+      "surface": "#381525",
+      "ink": "#f7e9ee",
+      "muted": "#d8b2bf",
+      "accent": "#d7263d",
+      "accent_text": "#ff8296",
+      "line": "#4a2133"
+    },
+    "evidence": [
+      {
+        "label": "Bana Records story in the archive",
+        "url": "/work/bana-records/"
+      }
+    ],
     "photos": [
-      {"src": "/assets/images/bana/bana-production-wide.jpg", "alt": "Bana Records cast during an outdoor production"},
-      {"src": "/assets/images/bana/bana-production-tea.jpg", "alt": "Performer holding a traditional coffee cup"},
-      {"src": "/assets/images/bana/bana-studio-2.jpg", "alt": "Bana Records studio portrait"}
+      {
+        "src": "/assets/images/bana/bana-production-wide.jpg",
+        "alt": "Bana Records cast during an outdoor production"
+      },
+      {
+        "src": "/assets/images/bana/bana-production-tea.jpg",
+        "alt": "Performer holding a traditional coffee cup"
+      },
+      {
+        "src": "/assets/images/bana/bana-studio-2.jpg",
+        "alt": "Bana Records studio portrait"
+      }
     ]
   },
   {
@@ -128,15 +334,49 @@
     "layout": "overlay",
     "graphic": "film",
     "graphic_note": "",
-    "labels": ["Scene 1 · What I did", "Scene 2 · Evidence", "Next reel"],
-    "font": {"family": "Cormorant Garamond", "query": "Cormorant+Garamond:ital,wght@1,500;1,600", "display": "'Cormorant Garamond', Georgia, serif", "weight": 500, "tracking": "-.01em", "style": "italic", "mono": "'Geist Mono', monospace"},
-    "theme": {"bg": "#0b0a09", "surface": "#16130f", "ink": "#f2e8d5", "muted": "#bcae95", "accent": "#f2b55a", "accent_text": "#f2b55a", "line": "#2b251d"},
-    "evidence": [{"label": "The documentary story in the archive", "url": "/work/carlos-documentary/"}],
+    "labels": [
+      "What I did",
+      "Evidence",
+      "Next role"
+    ],
+    "font": {
+      "family": "Cormorant Garamond",
+      "query": "Cormorant+Garamond:ital,wght@1,500;1,600",
+      "display": "'Cormorant Garamond', Georgia, serif",
+      "weight": 500,
+      "tracking": "-.01em",
+      "style": "italic",
+      "mono": "'Geist Mono', monospace"
+    },
+    "theme": {
+      "bg": "#0b0a09",
+      "surface": "#16130f",
+      "ink": "#f2e8d5",
+      "muted": "#bcae95",
+      "accent": "#f2b55a",
+      "accent_text": "#f2b55a",
+      "line": "#2b251d"
+    },
+    "evidence": [
+      {
+        "label": "The documentary story in the archive",
+        "url": "/work/carlos-documentary/"
+      }
+    ],
     "film_image": "/assets/images/carlos/carlos-action.jpg",
     "photos": [
-      {"src": "/assets/images/carlos/carlos-team-talk.jpg", "alt": "Coach speaking to young basketball players"},
-      {"src": "/assets/images/carlos/carlos-action.jpg", "alt": "Youth basketball training in action"},
-      {"src": "/assets/images/media/embassy-nba-presentation.jpg", "alt": "Dawit Feleke and colleagues after presenting the documentary at the U.S. Embassy"}
+      {
+        "src": "/assets/images/carlos/carlos-team-talk.jpg",
+        "alt": "Coach speaking to young basketball players"
+      },
+      {
+        "src": "/assets/images/carlos/carlos-action.jpg",
+        "alt": "Youth basketball training in action"
+      },
+      {
+        "src": "/assets/images/media/embassy-nba-presentation.jpg",
+        "alt": "Dawit Feleke and colleagues after presenting the documentary at the U.S. Embassy"
+      }
     ]
   },
   {
@@ -149,14 +389,47 @@
     "layout": "split",
     "graphic": "network",
     "graphic_note": "",
-    "labels": ["What I did", "Evidence", "Next role"],
-    "font": {"family": "Nunito", "query": "Nunito:wght@700;800", "display": "'Nunito', 'Geist', sans-serif", "weight": 800, "tracking": "-.02em", "mono": "'Geist Mono', monospace"},
-    "theme": {"bg": "#eef7f6", "surface": "#ffffff", "ink": "#12403d", "muted": "#3f6663", "accent": "#1f8f86", "accent_text": "#17706a", "line": "#cfe6e3"},
-    "evidence": [{"label": "Community health outreach story", "url": "/work/community-outreach/"}],
+    "labels": [
+      "What I did",
+      "Evidence",
+      "Next role"
+    ],
+    "font": {
+      "family": "Nunito",
+      "query": "Nunito:wght@700;800",
+      "display": "'Nunito', 'Geist', sans-serif",
+      "weight": 800,
+      "tracking": "-.02em",
+      "mono": "'Geist Mono', monospace"
+    },
+    "theme": {
+      "bg": "#eef7f6",
+      "surface": "#ffffff",
+      "ink": "#12403d",
+      "muted": "#3f6663",
+      "accent": "#1f8f86",
+      "accent_text": "#17706a",
+      "line": "#cfe6e3"
+    },
+    "evidence": [
+      {
+        "label": "Community health outreach story",
+        "url": "/work/community-outreach/"
+      }
+    ],
     "photos": [
-      {"src": "/assets/images/community-outreach/berlin-group-bridge.jpg", "alt": "Multicultural outreach team together on a bridge"},
-      {"src": "/assets/images/community-outreach/berlin-palace-group.jpg", "alt": "Outreach team outside a Berlin landmark"},
-      {"src": "/assets/images/community-outreach/berlin-brandenburg.jpg", "alt": "Dawit Feleke at Brandenburg Gate"}
+      {
+        "src": "/assets/images/community-outreach/berlin-group-bridge.jpg",
+        "alt": "Multicultural outreach team together on a bridge"
+      },
+      {
+        "src": "/assets/images/community-outreach/berlin-palace-group.jpg",
+        "alt": "Outreach team outside a Berlin landmark"
+      },
+      {
+        "src": "/assets/images/community-outreach/berlin-brandenburg.jpg",
+        "alt": "Dawit Feleke at Brandenburg Gate"
+      }
     ]
   }
 ]

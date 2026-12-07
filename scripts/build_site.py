@@ -17,7 +17,7 @@ COPY=json.loads((ROOT/'content/site.json').read_text())
 EXPERIENCE=json.loads((ROOT/'content/experience.json').read_text())
 XP_BY_COMPANY={x['company']:x for x in EXPERIENCE}
 e=html.escape
-VERSION='20261204-motion38'  # cache-bust token: bump it (with assets/js) when styles or scripts change
+VERSION='20261204-motion41'  # cache-bust token: bump it (with assets/js) when styles or scripts change
 # Fonts are served from our own domain (assets/fonts, made by scripts/fetch_fonts.py): no third-party connection before first paint.
 FONT_PRELOAD=['geist-300-700-normal','geist-mono-400-normal']
 # Runs before first paint: html.motion enables the hidden "before" states of
@@ -69,7 +69,7 @@ def swap_headway_photo(s):
   board=frag(results_board().replace('aria-hidden="true"',f'role="img" aria-label="Headway results: {e(label)}"',1))
   img.replace_with(board)
  if s.select_one('.g-flap') and not s.select_one('link[href^="/assets/css/board.css"]'):
-  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261204-motion38">'))
+  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261204-motion41">'))
 
 def finalize(s,path,title,description,active=''):
  swap_headway_photo(s)
@@ -254,8 +254,8 @@ def home():
  chapters,fonts=xp_chapters()
  s.select_one('.company-strip').insert_after(frag(chapters))
  for img in s.select('.xp-chapter img'):img.attrs.setdefault('loading','lazy')  # chapters sit far below the fold
- s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion38">'))
- set_text(s,'.notes-preview .kicker','/ beyond product delivery');replace_html(s.select_one('.notes-preview h2'),'Other chapters <em>of the work.</em>')
+ s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion41">'))
+ s.select_one('.notes-preview .kicker').decompose();replace_html(s.select_one('.notes-preview h2'),'Other chapters <em>of the work.</em>')
  set_text(s,'.notes-preview .section-head > p','Community outreach, documentary, and media work as supporting background.')
  finalize(s,'index.html','Product Management & Delivery','Dawit Feleke: product planning, user workflows, AI operations, and software delivery in Addis Ababa.')
 
@@ -388,7 +388,7 @@ def xp_chapters():
   short=x.get('short',x['company'])
   present='Present' in job['dates']
   facts=[('Location',job['location'])] if job['location'] else []
-  facts.append(('Status','Current role' if present else 'Completed'))
+  if present:facts.append(('Status','Current role'))
   facts_html=''.join(f'<li><span>{k}</span>{e(v)}</li>' for k,v in facts)
   points=''.join(f'<li style="--i:{k}">{e(b)}</li>' for k,b in enumerate(job['bullets'][:3]))
   links=''
@@ -398,7 +398,7 @@ def xp_chapters():
    links+=f'<a class="xp-chip-link" href="{e(ev["url"])}"{" rel=noopener" if ext else ""}>{thumb}<span>{e(ev["label"])}</span>{ARROW if ext else NEXT}</a>'
   out+=(f'<article class="xp xp-chapter xp-{x["slug"]}" id="xp-{x["slug"]}" style="{xp_style(x)};--z:{i+1}" aria-labelledby="xp-{x["slug"]}-title">'
         f'<div class="xp-hero xp-layout-{x["layout"]}"><div class="shell xp-hero-grid">'
-        f'<div class="xp-hero-copy"><p class="xp-count"><b>{i+1:02d}</b> / {total:02d} · Experience</p><p class="xp-kicker">{e(x["kicker"])}</p>'
+        f'<div class="xp-hero-copy">'
         f'<h3 class="xp-title" id="xp-{x["slug"]}-title"><a class="xp-card-link" href="/experience/{x["slug"]}/">{e(job["title"])}</a></h3>'
         f'<p class="xp-org">{e(x["company"])} · {e(job["dates"])}</p>'
         f'<ul class="xp-facts">{facts_html}</ul>'
@@ -437,7 +437,7 @@ def experience():
   meta_html=''.join(f'<div><dt>{k}</dt><dd>{e(v)}</dd></div>' for k,v in meta if v and v!='—')
   note=f'<p class="xp-graphic-note">{e(x["graphic_note"])}</p>' if x['graphic_note'] else ''
   hero=(f'<section class="xp-hero xp-layout-{x["layout"]}"><div class="shell xp-hero-grid">'
-        f'<div class="xp-hero-copy"><a class="xp-back" href="/about/#experience">Experience /</a><p class="xp-kicker">{e(x["kicker"])}</p>'
+        f'<div class="xp-hero-copy"><a class="xp-back" href="/about/#experience">Experience /</a>'
         f'<h1 class="xp-title">{e(job["title"])}</h1><p class="xp-org">{e(short)} · {e(job["dates"])}</p>'
         f'<dl class="xp-meta">{meta_html}</dl></div>'
         f'<div class="xp-graphic" aria-hidden="true" style="view-transition-name:xp-g-{x["slug"]}">{render(x,job)}</div>{note}</div></section>')
@@ -464,7 +464,7 @@ def experience():
          f'<span class="shell"><small>{e(x["labels"][2])}</small><strong>{e(njob["title"])}</strong><span class="xp-next-org">{e(nx.get("short",nx["company"]))}</span>{NEXT}</span></a>')
   s.main.append(frag(f'<article class="xp xp-{x["slug"]} xp-tier-{x["tier"]}" style="{style}">{hero}{body}</article>'))
   s.head.append(frag(f'<link rel="stylesheet" data-theme-font href="/assets/fonts/chapter-{x["slug"]}.css?v={VERSION}">'))
-  s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion38">'))
+  s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion41">'))
   s.body['class']=s.body.get('class',[])+['xp-page']
   finalize(s,f'experience/{x["slug"]}/index.html',f'{job["title"]}, {short}',f'{job["title"]} at {x["company"]} ({job["dates"]}): {job["bullets"][0]}','/about/')
 

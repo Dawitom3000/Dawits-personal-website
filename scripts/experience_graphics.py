@@ -52,12 +52,11 @@ def pipeline(x, job):
         newest = 8 - i * 2
         cards = aquila_card(newest, i, i * 2, 0) + aquila_card(newest - 1, i, i * 2 + 1, 1)
         cols += (f'<div class="g-lane" data-stage="{i}"><div class="g-lane-head"><span class="g-lane-name"><i class="g-lane-status"></i>{e(st["name"])}<span class="g-lane-count">2</span></span>'
-                 f'<span class="g-lane-hint">{e(st["hint"])}</span></div><div class="g-lane-body">{cards}</div></div>')
+                 f'</div><div class="g-lane-body">{cards}</div></div>')
     data = e(json.dumps([{k: st[k] for k in ('chip', 'steps', 'message')} for st in AQUILA_STAGES]))
-    return (f'<div class="g g-pipeline" data-aquila="{data}"><div class="g-console-bar"><span class="g-gh-title">{OCT_PROJECT}<b>Aquila</b><span>/ internal workflow</span></span>'
+    return (f'<div class="g g-pipeline" data-aquila="{data}"><div class="g-console-bar"><span class="g-gh-title">{OCT_PROJECT}<b>Aquila</b></span>'
             '<span class="g-gh-deploy"><i></i>Deployed internally</span></div>'
-            f'<div class="g-lanes">{cols}</div>'
-            '<p class="g-ticker"><span class="g-ticker-label">System messages</span><span class="g-ticker-text">aquila #1 handed to client</span></p></div>')
+            f'<div class="g-lanes">{cols}</div></div>')
 
 
 # Future Quest: the student journey moved online (CV wording). A student dot travels
@@ -82,21 +81,20 @@ def journey(x, job):
                     for i, (cx, cy) in enumerate(pts))
     sparks = ''.join(f'<circle r="3" style="--a:{a}deg"/>' for a in range(0, 360, 45))
     chips = ''.join(f'<li class="g-stopchip is-{side} {state(i)}" style="--x:{cx / 730 * 100:.2f}%;--y:{cy / 270 * 100:.2f}%;--i:{i}">'
-                    f'<span class="g-stopchip-n">{i + 1:02d}</span><b>{e(s["stop"][0])}</b><small>{e(s["stop"][1])}</small></li>'
+                    f'<span class="g-stopchip-n">{i + 1:02d}</span><b>{e(s["stop"][0])}</b></li>'
                     for i, ((cx, cy), side, s) in enumerate(zip(pts, sides, JOURNEY_STEPS)))
     bar = '<i class="is-on"><b></b></i>' * len(JOURNEY_STEPS)
-    data = e(json.dumps([{'title': s['title'], 'text': s['text']} for s in JOURNEY_STEPS]))
+    data = e(json.dumps([{'title': s['title']} for s in JOURNEY_STEPS]))
     end_step = JOURNEY_STEPS[last]
     ax, ay = pts[last]
     return (f'<div class="g g-journey" data-journey="{data}">'
-            f'<div class="g-screen"><small><span class="g-screen-step">Step {last + 1} of {last + 1}</span> · Future Quest</small>'
-            f'<b class="g-screen-title">{e(end_step["title"])}</b><span class="g-screen-text">{e(end_step["text"])}</span><span class="g-screen-bar">{bar}</span></div>'
+            f'<div class="g-screen"><small><span class="g-screen-step">Step {last + 1} of {last + 1}</span></small>'
+            f'<b class="g-screen-title">{e(end_step["title"])}</b><span class="g-screen-bar">{bar}</span></div>'
             f'<div class="g-map"><svg viewBox="0 0 730 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
             f'<path class="g-route-ghost" d="{d}"/><path class="g-route-glow" d="{d}" pathLength="1"/><path class="g-route" d="{d}" pathLength="1"/>{stops}'
             f'<circle class="g-ripple" r="11" cx="{ax}" cy="{ay}"/><g class="g-sparks" transform="translate({ax} {ay})">{sparks}</g>'
             f'<g class="g-student" style="transform:translate({ax}px,{ay}px)"><g class="g-student-body"><circle class="g-student-halo" r="20"/><circle class="g-student-dot" r="9"/></g></g></svg>'
-            f'<ol class="g-stopchips">{chips}</ol></div>'
-            '<p class="g-office">From one office in Addis Ababa → <b>a journey anyone can start online</b> · launched 2024</p></div>')
+            f'<ol class="g-stopchips">{chips}</ol></div></div>')
 
 
 # Pinnacle AI: the multi-branch CRM's real modules (CV). Movements are illustrative.
@@ -118,12 +116,12 @@ def ledger(x, job):
     side = ''.join(f'<span class="g-mod{" is-on" if m == "Customers" else ""}">{e(m)}</span>' for m in LEDGER_MODULES)
     rows = ''.join(f'<div class="g-branch" data-loc="{k}"><small>{e(name)}</small><span class="g-level"><b style="--w:{v / LEDGER_MAX:g}"></b></span><output>{v}</output></div>'
                    for k, name, v in LEDGER_LOCATIONS)
-    log = ''.join(f'<li><i></i><span>{e(b["text"])}</span><small>{e(b["module"])}</small></li>' for b in (LEDGER_BEATS[6], LEDGER_BEATS[5], LEDGER_BEATS[4]))
+    log = ''.join(f'<li><i></i><span>{e(b["text"])}</span></li>' for b in (LEDGER_BEATS[6], LEDGER_BEATS[5], LEDGER_BEATS[4]))
     data = e(json.dumps({'beats': LEDGER_BEATS, 'max': LEDGER_MAX}))
     return (f'<div class="g g-ledger" data-ledger="{data}"><div class="g-side"><span class="g-side-pill"></span>{side}</div><div class="g-main">'
             '<p class="g-main-head"><span>Stock by location</span><span>Units</span></p>'
             f'<div class="g-branches">{rows}</div><span class="g-transfer"></span>'
-            f'<ol class="g-log">{log}</ol><p class="g-axis"><span>Multi-branch CRM</span><span>Illustrative</span></p></div></div>')
+            f'<ol class="g-log">{log}</ol><p class="g-axis"><span>Illustrative</span></p></div></div>')
 
 
 # Headway: a client's education and visa journey (archive case study).
@@ -153,7 +151,7 @@ def boarding(x, job):
     stages = ''.join(f'<li class="is-on{" is-now" if i == last else ""}"><i></i><span>{e(s)}</span></li>' for i, s in enumerate(HEADWAY_STAGES))
     return ('<div class="g g-boarding" data-boarding data-status="' + e(json.dumps(HEADWAY_STATUS)) + '"><div class="g-tilt"><div class="g-pass"><div class="g-pass-main">'
             '<p class="g-pass-head"><span>Boarding pass</span><span>Headway Travel Firm</span></p>'
-            f'<div class="g-route-row"><span>ADD<small>Addis Ababa</small></span><span class="g-plane"><b class="g-route-fill"></b>{PLANE}</span><span>ABROAD<small>Study &amp; work</small></span></div>'
+            f'<div class="g-route-row"><span>ADD<small>Addis Ababa</small></span><span class="g-plane"><b class="g-route-fill"></b>{PLANE}</span><span>ABROAD</span></div>'
             f'<div class="g-trip"><i class="g-glide" aria-hidden="true"></i><span class="g-trip-line"><b class="g-plane-fill"></b>'
             f'<svg class="g-arcs" aria-hidden="true"></svg><i class="g-trip-ghost" aria-hidden="true">{PLANE}</i><i class="g-trip-plane">{PLANE}</i></span><ol class="g-stages">{stages}</ol></div>'
             '<dl><div><dt>Service</dt><dd>Education consultancy</dd></div><div><dt>Team</dt><dd>Seven people</dd></div><div><dt>Founded</dt><dd>July 2021</dd></div><div><dt>Role</dt><dd>Founder &amp; MD</dd></div></dl>'
@@ -219,16 +217,15 @@ def feed(x, job):
         for k, (name, x, y, side) in enumerate(PLAY_NODES))
     hx, hy = PLAY_HOOP
     return ('<div class="g g-play" data-play>'
-            '<div class="g-play-bar"><span>Playbook · TikTok content</span><span>4 content themes</span></div>'
             f'<div class="g-play-court"><svg viewBox="0 0 {w} {h}" aria-hidden="true"><g class="g-lines">{court}</g>'
             f'<g class="g-route">{routes}</g><g class="g-trails">{trails}</g>'
             f'<circle class="g-rim" cx="{hx}" cy="{hy}" r="9"/>'
             f'<g class="g-ball" style="transform:translate({hx}px,{hy}px)"><circle r="7.5"/><path d="M-7.5 0H7.5M0-7.5V7.5M-5.3-5.3Q0 0-5.3 5.3M5.3-5.3Q0 0 5.3 5.3"/></g></svg>'
             f'{nodes}</div>'
             '<div class="g-score">'
-            '<div class="g-tile g-tile-main"><small>TikTok followers</small><b data-count="6000">6,000+</b><span>from 20+ · 2025 – early 2026</span></div>'
-            '<div class="g-tile"><small>Likes</small><b>50K+</b><span>TikTok</span></div>'
-            '<div class="g-tile"><small>Creative team</small><b>3</b><span>editing · creative direction · digital marketing</span></div>'
+            '<div class="g-tile g-tile-main"><small>TikTok followers</small><b data-count="6000">6,000+</b><span>from 20+</span></div>'
+            '<div class="g-tile"><small>Likes</small><b>50K+</b></div>'
+            '<div class="g-tile"><small>Creative team</small><b>3</b></div>'
             '</div></div>')
 
 
@@ -283,9 +280,9 @@ def record(x, job):
     elapsed = length * at
     return (f'<div class="g g-record" data-record><div class="g-disc"><span class="g-label">Bana<br>Records</span></div><span class="g-sheen"></span><span class="g-arm"></span>'
             f'<div class="g-player" style="--tint:{tint}" data-tracks="{e(json.dumps(data))}" data-now="{now}" data-at="{at}">'
-            f'<div class="g-np-head"><span>Playing from <b>Release system</b></span><span class="g-np-count">{now + 1} / {len(RELEASE_TRACKS)}</span></div>'
+            f'<div class="g-np-head"><span><b>Release system</b></span><span class="g-np-count">{now + 1} / {len(RELEASE_TRACKS)}</span></div>'
             f'<div class="g-np-row"><div class="g-np-art">{covers}</div>'
-            f'<div class="g-np-meta"><b class="g-np-title">{e(title)}</b><span class="g-np-artist"><span class="g-np-by">Bana Records · </span><span class="g-np-detail">{e(detail)}</span></span></div>'
+            f'<div class="g-np-meta"><b class="g-np-title">{e(title)}</b><span class="g-np-artist">Bana Records</span></div>'
             '<span class="g-np-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>'
             f'<div class="g-np-wave" aria-hidden="true">{bars}<i class="g-np-head-line"></i></div>'
             f'<div class="g-np-time"><span data-elapsed>{clock(elapsed)}</span><span data-left>-{clock(length - elapsed + 0.999)}</span></div>'
