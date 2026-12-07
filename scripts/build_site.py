@@ -17,7 +17,7 @@ COPY=json.loads((ROOT/'content/site.json').read_text())
 EXPERIENCE=json.loads((ROOT/'content/experience.json').read_text())
 XP_BY_COMPANY={x['company']:x for x in EXPERIENCE}
 e=html.escape
-VERSION='20261204-motion41'  # cache-bust token: bump it (with assets/js) when styles or scripts change
+VERSION='20261204-motion44'  # cache-bust token: bump it (with assets/js) when styles or scripts change
 # Fonts are served from our own domain (assets/fonts, made by scripts/fetch_fonts.py): no third-party connection before first paint.
 FONT_PRELOAD=['geist-300-700-normal','geist-mono-400-normal']
 # Runs before first paint: html.motion enables the hidden "before" states of
@@ -69,7 +69,7 @@ def swap_headway_photo(s):
   board=frag(results_board().replace('aria-hidden="true"',f'role="img" aria-label="Headway results: {e(label)}"',1))
   img.replace_with(board)
  if s.select_one('.g-flap') and not s.select_one('link[href^="/assets/css/board.css"]'):
-  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261204-motion41">'))
+  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261204-motion44">'))
 
 def finalize(s,path,title,description,active=''):
  swap_headway_photo(s)
@@ -152,7 +152,7 @@ def card(p,index):
   visual=f'<div class="type-cover"><span>{e(p["organization"])}</span><strong>{e(label)}</strong></div>'
  stack=' · '.join(p['stack'][:4]) if p['slug']!='akilla' else 'Code contribution · product design · AI dataset operations'
  scope={'pinnacle-ai':'Co-developed and tested with the Pinnacle AI team.','akilla':'Contributed code and product design with the team.','future-quest':'Co-developed and tested; led the product through launch.','hr-management':'Co-developed with team members.','frame-by-frame':'Independent design, development, and launch.','next-level-marketing':'Developed and launched the company website.'}[p['slug']]
- return f'<article class="project-card project-card-standard reveal" data-project data-category="{CATEGORIES[p["slug"]]}"><a href="/work/{p["slug"]}/" aria-label="View {e(p["title"])} case study"><div class="project-media">{visual}<span class="project-index">{index:02d}</span></div><div class="project-card-copy"><p>{e(p["category"])}<span>{DATES[p["slug"]]}</span></p><h3>{e(p["title"])}</h3><p class="project-summary">{e(scope)} {e(p["summary"])}</p><span class="project-outcome">{e(stack)}</span>{status_badge(p["status"])}<span class="card-action">View case study {NEXT}</span></div></a></article>'
+ return f'<article class="project-card project-card-standard reveal" data-project data-category="{CATEGORIES[p["slug"]]}"><a href="/work/{p["slug"]}/" aria-label="View {e(p["title"])} case study"><div class="project-media">{visual}<span class="project-index">{index:02d}</span></div><div class="project-card-copy"><p>{e(p["category"])}<span>{DATES[p["slug"]]}</span></p><h3>{e(p["title"])}</h3>{status_badge(p["status"])}<span class="card-action">View case study {NEXT}</span></div></a></article>'
 
 
 MONTHS='January February March April May June July August September October November December'.split()
@@ -231,19 +231,19 @@ def home():
  s.select_one('.hero-stage').insert(0,frag(f'<div class="hero-thread" aria-hidden="true"><svg viewBox="0 0 1200 420" preserveAspectRatio="none"><path class="thread-ghost" d="{thread_d}"/><path class="thread-line" d="{thread_d}" pathLength="1"/></svg>{nodes}<span class="thread-dot"></span></div>'))
  name_words=(RESUME['name']+'.').split()
  replace_html(s.select_one('.hero-copy h1'),' '.join(f'<span class="word"><span style="--w:{i}">{e(w)}</span></span>' for i,w in enumerate(name_words)))
- replace_html(s.select_one('.hero-intro > span:last-child'),e(COPY['hero'])+'<small>View experience</small>')
+ replace_html(s.select_one('.hero-intro > span:last-child'),'View experience')
  # Narrated thread: the italic phrase follows the dot along the workflow line (static at rest).
  s.select_one('.hero-copy h1').insert_after(frag('<div class="hero-narration"><p class="hero-narr">I stay close to <em data-stage>user needs</em><span class="sr-only">, business workflows, software delivery, and launch and adoption</span>.</p><div class="hero-rail" aria-hidden="true"><ol><li class="is-on"><i></i>Needs</li><li><i></i>Workflow</li><li><i></i>Delivery</li><li><i></i>Launch</li></ol><span class="rail-dot"></span></div></div>'))
  company_history(s)
  metrics=s.select('.metrics-row > div')
- set_text(metrics[0],'strong','Product');set_text(metrics[0],'span','Planning · workflows · launch')
- set_text(metrics[1],'strong','Technical');set_text(metrics[1],'span','AI operations · software delivery')
+ metrics[0].decompose();metrics[1].decompose()  # the front stays quiet: no capability blurbs under the hero
  s.select_one('.hero-intro')['href']='#experience'
  replace_html(s.select_one('.home-about h2'),'Understand the people.<br><em>Work through the details.</em>')
- set_text(s,'.home-about p:not(.kicker)',COPY['about_summary'])
+ for node in s.select('.home-about p:not(.kicker)'):node.decompose()
  health=COPY['health_outreach']
  health_section=frag(f'<section class="section health-outreach-preview" id="health-outreach"><div class="shell outreach-grid"><figure class="outreach-media reveal"><img src="/assets/images/community-outreach/berlin-group-bridge.jpg" alt="Multicultural outreach team together on a bridge" loading="lazy" decoding="async"></figure><div class="outreach-copy reveal"><p class="kicker">Community health experience</p><h2>{e(health["title"])}</h2><dl class="outreach-meta"><div><dt>Role</dt><dd>{e(health["role"])}</dd></div><div><dt>Context</dt><dd>{e(health["context"])}</dd></div></dl><p>{e(health["summary"])}</p><p>{e(health["connection"])}</p><a class="text-link" href="{e(health["route"])}">Read about the outreach program {NEXT}</a></div></div></section>')
  s.select_one('.home-about').insert_after(health_section)
+ for node in s.select('.health-outreach-preview .kicker, .health-outreach-preview .outreach-copy > p'):node.decompose()
  replace_html(s.select_one('.capabilities-preview h2'),'Product work <em>in practice.</em>')
  for node,(title,desc,items,slug) in zip(s.select('.capability-dial'),SKILLS):
   set_text(node,'.dial-title',title);set_text(node,'.dial-content p',desc)
@@ -254,15 +254,15 @@ def home():
  chapters,fonts=xp_chapters()
  s.select_one('.company-strip').insert_after(frag(chapters))
  for img in s.select('.xp-chapter img'):img.attrs.setdefault('loading','lazy')  # chapters sit far below the fold
- s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion41">'))
+ s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion44">'))
  s.select_one('.notes-preview .kicker').decompose();replace_html(s.select_one('.notes-preview h2'),'Other chapters <em>of the work.</em>')
- set_text(s,'.notes-preview .section-head > p','Community outreach, documentary, and media work as supporting background.')
+ s.select_one('.notes-preview .section-head > p').decompose()
  finalize(s,'index.html','Product Management & Delivery','Dawit Feleke: product planning, user workflows, AI operations, and software delivery in Addis Ababa.')
 
 
 def work():
  s=parse('work.html');set_text(s,'.page-hero .kicker','Product and technical work');replace_html(s.select_one('.page-hero h1'),'From needs <em>to delivery.</em>')
- set_text(s,'.page-hero-grid > p:last-child','Explore product journeys, personal contributions, team implementation, and delivery outcomes.')
+ s.select_one('.page-hero-grid > p:last-child').decompose()
  replace_html(s.select_one('.filter-bar'),''.join(f'<button type="button" data-filter="{v}" class="{"is-active" if v=="all" else ""}" aria-pressed="{str(v=="all").lower()}">{label}</button>' for v,label in [('all','All'),('applications','Applications'),('systems','Systems'),('websites','Websites'),('ai','AI & data')]))
  replace_html(s.select_one('.archive-grid'),''.join(card(p,i+1) for i,p in enumerate(PROJECTS)))
  grid=s.select_one('.archive-grid');grid.insert_after(frag('<div class="inline-actions"><a class="text-link" href="/notes/">Marketing, media & business archive '+NEXT+'</a></div>'))
@@ -332,8 +332,8 @@ def case(p,index):
 
 def notes():
  s=parse('notes.html');set_text(s,'.page-hero .kicker','More experience');set_text(s,'.page-hero h1','Other chapters of the work.')
- set_text(s,'.page-hero-grid > p:last-child','Documentary production, business operations, marketing, and community work. Supporting context for ownership and collaboration.')
- grid=''.join(f'<article class="project-card"><a href="/work/{p["slug"]}/"><div class="project-media"><img src="/{p["image"]}" alt="{e(p["image_alt"])}" loading="lazy"></div><div class="project-card-copy"><p>{e(p["category"])}</p><h3>{e(p["title"])}</h3><p class="project-summary">{e(p["summary"])}</p><span class="card-action">Read case study {NEXT}</span></div></a></article>' for p in ARCHIVE)
+ s.select_one('.page-hero-grid > p:last-child').decompose()
+ grid=''.join(f'<article class="project-card"><a href="/work/{p["slug"]}/"><div class="project-media"><img src="/{p["image"]}" alt="{e(p["image_alt"])}" loading="lazy"></div><div class="project-card-copy"><p>{e(p["category"])}</p><h3>{e(p["title"])}</h3><span class="card-action">Read case study {NEXT}</span></div></a></article>' for p in ARCHIVE)
  section=frag('<section class="section"><div class="shell"><div class="section-head"><div><p class="kicker">Secondary project archive</p><h2>Media, business & community work.</h2></div></div><div class="archive-grid">'+grid+'</div><div class="inline-actions"><a class="text-link" href="/assets/Dawit-A-Feleke-Portfolio.pdf">Earlier portfolio PDF '+ARROW+'</a><a class="text-link" href="https://www.instagram.com/dawits_memorylane/">Personal photography '+ARROW+'</a></div></div></section>')
  s.main.select_one('.contact-cta').insert_before(section)
  finalize(s,'notes/index.html','More Experience','Secondary archive of Dawit Feleke’s documentary, business, marketing, and community work.','/notes/')
@@ -401,9 +401,8 @@ def xp_chapters():
         f'<div class="xp-hero-copy">'
         f'<h3 class="xp-title" id="xp-{x["slug"]}-title"><a class="xp-card-link" href="/experience/{x["slug"]}/">{e(job["title"])}</a></h3>'
         f'<p class="xp-org">{e(x["company"])} · {e(job["dates"])}</p>'
-        f'<ul class="xp-facts">{facts_html}</ul>'
-        f'<ol class="xp-points">{points}</ol>'
-        f'<div class="xp-actions"><a class="xp-open" href="/experience/{x["slug"]}/">Open the full role <span class="sr-only">: {e(job["title"])}, {e(short)}</span>{NEXT}</a>{links}</div></div>'
+        f'<details class="xp-more"><summary><span>Details</span><i aria-hidden="true"></i></summary><div class="xp-more-body"><ul class="xp-facts">{facts_html}</ul><ol class="xp-points">{points}</ol><div class="xp-links">{links}</div></div></details>'
+        f'<div class="xp-actions"><a class="xp-open" href="/experience/{x["slug"]}/">Open the full role <span class="sr-only">: {e(job["title"])}, {e(short)}</span>{NEXT}</a></div></div>'
         f'<div class="xp-graphic" aria-hidden="true" style="view-transition-name:xp-g-{x["slug"]}">{render(x,job)}</div></div></div><span class="xp-veil" aria-hidden="true"></span></article>'
         f'<div class="xp-hold" aria-hidden="true"></div>')
  rail=''.join(f'<a href="#xp-{x["slug"]}"><span>{e(x.get("short",x["company"]))}</span></a>' for x,_ in jobs)
@@ -464,7 +463,7 @@ def experience():
          f'<span class="shell"><small>{e(x["labels"][2])}</small><strong>{e(njob["title"])}</strong><span class="xp-next-org">{e(nx.get("short",nx["company"]))}</span>{NEXT}</span></a>')
   s.main.append(frag(f'<article class="xp xp-{x["slug"]} xp-tier-{x["tier"]}" style="{style}">{hero}{body}</article>'))
   s.head.append(frag(f'<link rel="stylesheet" data-theme-font href="/assets/fonts/chapter-{x["slug"]}.css?v={VERSION}">'))
-  s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion41">'))
+  s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion44">'))
   s.body['class']=s.body.get('class',[])+['xp-page']
   finalize(s,f'experience/{x["slug"]}/index.html',f'{job["title"]}, {short}',f'{job["title"]} at {x["company"]} ({job["dates"]}): {job["bullets"][0]}','/about/')
 
