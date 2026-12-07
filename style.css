@@ -81,7 +81,6 @@ h1 em, h2 em { font-size: 1.08em; line-height: 1; }
 .hero-contact:hover { background: var(--sage); }
 .hero-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; padding-block: 26px 30px; border-top: 1px solid var(--line); }
 .hero-intro { display: flex; align-items: center; gap: 18px; max-width: 450px; line-height: 1.4; font-size: 16px; }
-.hero-intro small { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; }
 .scroll-cue { display: grid; place-items: center; min-width: 44px; height: 44px; background: white; border-radius: 12px; font-size: 24px; transition: transform 200ms; }
 .hero-intro:hover .scroll-cue { transform: translateY(4px); }
 .metrics-row { display: flex; justify-content: space-between; gap: 25px; }
