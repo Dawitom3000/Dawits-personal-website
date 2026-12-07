@@ -167,7 +167,8 @@ def boarding(x, job):
 
 # Next Level: the work itself (CV), in kinetic bands that respond to scrolling.
 def marquee(x, job):
-    rows = [('Company website launched', 'r1'), ('Content · Information structure · Delivery', 'r2'), ('Marketing managers · Stakeholders', 'r3')]
+    phrases = ['Company website launched', 'Content · Information structure · Delivery', 'Marketing managers · Stakeholders']
+    rows = [(phrases[(i + i // 3) % 3], f'r{i + 1}') for i in range(6)]
     out = ''
     for text, cls in rows:
         chunk = f'<span>{e(text)} · </span>' * 3

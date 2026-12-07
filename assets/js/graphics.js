@@ -754,7 +754,7 @@ function results(root) {
 // ---------- Next Level: bands that drift and answer the page's scroll ----------
 
 function marquee(root) {
-  const speeds = [34, -52, 22];
+  const speeds = [34, -52, 22, -40, 28, -30];
   const bands = Array.from(root.querySelectorAll(".g-band-track"), (track, i) => ({ track, x: 0, speed: speeds[i] ?? 30, half: 0 }));
   const measure = () => bands.forEach((band) => { band.half = band.track.scrollWidth / 2; });
   measure();

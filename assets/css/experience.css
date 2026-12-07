@@ -287,14 +287,14 @@ html.motion .g-branch:nth-child(2), html.motion .g-log li:nth-child(2) { --i: 1;
 .g-stub .g-glare { --ox: var(--stub-x, 0px); }
 
 /* Next Level: the work in kinetic bands that drift and respond to page scroll. */
-.g-marquee { position: absolute; inset: 0; overflow: hidden; display: grid; align-content: center; gap: 2vw; }
-.g-band { white-space: nowrap; font: 400 clamp(64px, 11vw, 170px)/1 var(--x-display); text-transform: uppercase; letter-spacing: .005em; }
+.g-marquee { position: absolute; inset: 0; overflow: hidden; display: grid; align-content: space-evenly; -webkit-mask-image: linear-gradient(transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 16%, #000 84%, transparent 100%); }
+.g-band { white-space: nowrap; font: 400 clamp(56px, min(9vw, 12.5svh), 150px)/1 var(--x-display); text-transform: uppercase; letter-spacing: .005em; }
 .g-band-track { display: inline-flex; }
 html.motion .g-band-track { will-change: transform; }
 .g-band span { padding-right: .3em; }
-.g-band.r1 { color: #2a2a2a; }
+.g-band.r1, .g-band.r4, .g-band.r6 { color: #262626; }
 .g-band.r2 { color: var(--x-accent); transform: rotate(-3deg); }
-.g-band.r3 { color: transparent; -webkit-text-stroke: 1.5px #5a554e; }
+.g-band.r3, .g-band.r5 { color: transparent; -webkit-text-stroke: 1.5px #5a554e; }
 
 /* EthioBallers: "the playbook". The four real content themes are the players in a half-court play;
    the ball runs it and scores, and the followers climb from the case study's 20+ to 6,000+. */
@@ -590,20 +590,14 @@ html.motion .xp-layout-overlay .xp-graphic { animation-name: g-fade; }
 .xp-points { display: grid; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; counter-reset: pt; max-width: 52ch; }
 .xp-points li { position: relative; padding-left: 34px; font-size: 15.5px; line-height: 1.55; color: var(--x-ink); counter-increment: pt; }
 .xp-points li::before { content: counter(pt, decimal-leading-zero); position: absolute; left: 0; top: 2px; font: 500 11px/1.6 var(--x-mono); color: var(--x-accent-text); letter-spacing: .04em; }
-/* The front of a chapter is only the title and organisation; the detail opens on click. */
-.xp-more { position: relative; z-index: 4; margin-top: 22px; }
-.xp-more > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 16px 0 18px; border-radius: 999px; border: 1px solid var(--x-line); background: color-mix(in srgb, var(--x-surface) 70%, transparent); color: var(--x-ink); font-size: 15px; font-weight: 500; list-style: none; cursor: pointer; transition: border-color .25s, background-color .25s; }
-.xp-more > summary::-webkit-details-marker { display: none; }
-.xp-more > summary:hover { border-color: var(--x-accent); }
-.xp-more > summary:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 3px; }
-.xp-more > summary i { position: relative; width: 12px; height: 12px; }
-.xp-more > summary i::before, .xp-more > summary i::after { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 1.5px; background: var(--x-accent-text); border-radius: 1px; transition: transform .35s cubic-bezier(.2, .9, .25, 1); }
-.xp-more > summary i::after { transform: rotate(90deg); }
-.xp-more[open] > summary i::after { transform: rotate(0deg); }
-.xp-more[open] > summary { border-color: var(--x-accent); }
-.xp-more-body { padding-top: 4px; }
-.xp-more[open] .xp-more-body { animation: g-rise .5s var(--ease-out) both; }
-.xp-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+/* Chapter front: title, organisation, one line of context and one clear way in. */
+.xp-summary { max-width: 46ch; margin: 22px 0 0; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; color: var(--x-ink); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 720px) { .xp-summary { display: block; -webkit-line-clamp: unset; overflow: visible; } }
+.xp-chapter .xp-open { gap: 18px; margin-top: 30px; min-height: 58px; padding: 0 10px 0 28px; font-size: 17px; font-weight: 600; box-shadow: 0 0 0 1px color-mix(in srgb, var(--x-ink) 25%, transparent), 0 14px 34px -14px var(--x-accent); }
+.xp-chapter .xp-open i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--x-accent); color: var(--x-bg); font-style: normal; transition: transform 300ms var(--ease-out); }
+.xp-chapter .xp-open i svg { width: 18px; height: 18px; }
+.xp-chapter .xp-open:hover, .xp-chapter .xp-open:focus-visible { gap: 18px; box-shadow: 0 0 0 3px var(--x-accent), 0 14px 34px -14px var(--x-accent); }
+.xp-chapter .xp-open:hover i, .xp-chapter .xp-open:focus-visible i { transform: translateX(4px); }
 .xp-actions { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
 .xp-chapter .xp-open { margin-top: 0; }
 .xp-chip-link { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 5px 16px 5px 6px; border-radius: 999px; border: 1px solid var(--x-line); background: color-mix(in srgb, var(--x-surface) 70%, transparent); color: var(--x-ink); font-size: 14px; transition: border-color 200ms, transform 300ms var(--ease-out); }
@@ -620,7 +614,7 @@ html.motion .xp-layout-overlay .xp-graphic { animation-name: g-fade; }
 .xp-chapter .xp-graphic { position: relative; z-index: 1; }
 /* Full-bleed graphics (Next Level, Bana, Carlos) stay behind the copy on wider screens;
    the rule above would otherwise collapse them to zero height. Phones stack them. */
-@media (min-width: 721px) { .xp-chapter .xp-layout-overlay .xp-graphic { position: absolute; z-index: 0; } }
+@media (min-width: 721px) { .xp-chapter .xp-layout-overlay .xp-graphic { position: absolute; z-index: 0; } .xp-chapter.xp-next-level-marketing .xp-hero-grid, .xp-chapter.xp-carlos-thornten .xp-hero-grid, .xp-chapter.xp-bana-records .xp-hero-grid { position: static; } .xp-chapter.xp-next-level-marketing .xp-layout-overlay .xp-graphic, .xp-chapter.xp-carlos-thornten .xp-layout-overlay .xp-graphic, .xp-chapter.xp-bana-records .xp-layout-overlay .xp-graphic { inset: 0; } }
 @media (max-height: 820px) and (min-width: 1000px) {
   .xp-points { gap: 8px; margin-top: 16px; }
   .xp-points li { font-size: 14.5px; }
