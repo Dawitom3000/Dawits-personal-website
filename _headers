@@ -1,0 +1,26 @@
+# Caching and safety headers for Cloudflare Pages (ignored by GitHub Pages).
+# Pages (HTML) keep Cloudflare's default: always revalidated against the edge, so a deploy shows up at once.
+# CSS and JS are versioned with ?v=... in the HTML, so a new build is a new URL.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/css/*
+  Cache-Control: public, max-age=604800
+
+/assets/js/*
+  Cache-Control: public, max-age=604800
+
+/style.css
+  Cache-Control: public, max-age=604800
+
+/assets/images/*
+  Cache-Control: public, max-age=2592000
+
+# The service worker must always be re-checked so updates reach visitors.
+/sw.js
+  Cache-Control: no-cache
