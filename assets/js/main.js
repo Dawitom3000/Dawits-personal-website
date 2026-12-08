@@ -1,9 +1,11 @@
-import { initGraphics, spring, follow as springStep } from "./graphics.js?v=20261204-motion47";
-import { initPager } from "./pager.js?v=20261204-motion47";
+import { initGraphics, spring, follow as springStep } from "./graphics.js?v=20261204-motion48";
+import { initPager } from "./pager.js?v=20261204-motion48";
 
 document.documentElement.classList.add("js");
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// On a slow connection this script can arrive after the page's safety timer switched motion off; it is safe to turn it back on now.
+if (!reducedMotion) document.documentElement.classList.add("motion");
 const header = document.querySelector("[data-header]");
 const navToggle = document.querySelector(".nav-toggle");
 const navigation = document.getElementById("site-nav");
