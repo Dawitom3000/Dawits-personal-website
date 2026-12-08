@@ -17,7 +17,7 @@ COPY=json.loads((ROOT/'content/site.json').read_text())
 EXPERIENCE=json.loads((ROOT/'content/experience.json').read_text())
 XP_BY_COMPANY={x['company']:x for x in EXPERIENCE}
 e=html.escape
-VERSION='20261204-motion48'  # cache-bust token: bump it (with assets/js) when styles or scripts change
+VERSION='20261204-motion49'  # cache-bust token: bump it (with assets/js) when styles or scripts change
 # Fonts are served from our own domain (assets/fonts, made by scripts/fetch_fonts.py): no third-party connection before first paint.
 FONT_PRELOAD=['geist-300-700-normal','geist-mono-400-normal']
 # Runs before first paint: html.motion enables the hidden "before" states of
@@ -56,11 +56,10 @@ def results_board(items=None):
  from experience_graphics import flaps
  items=items or HEADWAY_RESULTS
  fig,cap=items[0]
- bars=''.join(f'<i{" class=is-on" if k==0 else ""}></i>' for k in range(len(items)))
  return (f'<span class="xp-board" data-results="{e(json.dumps(items))}" aria-hidden="true"><span class="xp-board-in">'
          f'<span class="xp-board-head"><span>Headway · Results</span><span class="xp-board-count">1 / {len(items)}</span></span>'
          f'<span class="xp-board-figure g-board">{flaps(fig,4)}</span><span class="xp-board-caption">{e(cap)}</span>'
-         f'<span class="xp-board-bars">{bars}</span></span></span>')
+         f'</span></span>')
 def swap_headway_photo(s):
  for img in s.select(f'img[src="{HEADWAY_PHOTO}"]'):
   gallery=img.find_parent('figure')
@@ -69,7 +68,7 @@ def swap_headway_photo(s):
   board=frag(results_board().replace('aria-hidden="true"',f'role="img" aria-label="Headway results: {e(label)}"',1))
   img.replace_with(board)
  if s.select_one('.g-flap') and not s.select_one('link[href^="/assets/css/board.css"]'):
-  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261204-motion48">'))
+  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261204-motion49">'))
 
 def finalize(s,path,title,description,active=''):
  swap_headway_photo(s)
@@ -254,7 +253,7 @@ def home():
  chapters,fonts=xp_chapters()
  s.select_one('.company-strip').insert_after(frag(chapters))
  for img in s.select('.xp-chapter img'):img.attrs.setdefault('loading','lazy')  # chapters sit far below the fold
- s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion48">'))
+ s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion49">'))
  s.select_one('.notes-preview .kicker').decompose();replace_html(s.select_one('.notes-preview h2'),'Other chapters <em>of the work.</em>')
  s.select_one('.notes-preview .section-head > p').decompose()
  finalize(s,'index.html','Product Management & Delivery','Dawit Feleke: product planning, user workflows, AI operations, and software delivery in Addis Ababa.')
@@ -458,7 +457,7 @@ def experience():
          f'<span class="shell"><small>{e(x["labels"][2])}</small><strong>{e(njob["title"])}</strong><span class="xp-next-org">{e(nx.get("short",nx["company"]))}</span>{NEXT}</span></a>')
   s.main.append(frag(f'<article class="xp xp-{x["slug"]} xp-tier-{x["tier"]}" style="{style}">{hero}{body}</article>'))
   s.head.append(frag(f'<link rel="stylesheet" data-theme-font href="/assets/fonts/chapter-{x["slug"]}.css?v={VERSION}">'))
-  s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion48">'))
+  s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion49">'))
   s.body['class']=s.body.get('class',[])+['xp-page']
   finalize(s,f'experience/{x["slug"]}/index.html',f'{job["title"]}, {short}',f'{job["title"]} at {x["company"]} ({job["dates"]}): {job["bullets"][0]}','/about/')
 

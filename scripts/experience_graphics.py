@@ -83,13 +83,12 @@ def journey(x, job):
     chips = ''.join(f'<li class="g-stopchip is-{side} {state(i)}" style="--x:{cx / 730 * 100:.2f}%;--y:{cy / 270 * 100:.2f}%;--i:{i}">'
                     f'<span class="g-stopchip-n">{i + 1:02d}</span><b>{e(s["stop"][0])}</b></li>'
                     for i, ((cx, cy), side, s) in enumerate(zip(pts, sides, JOURNEY_STEPS)))
-    bar = '<i class="is-on"><b></b></i>' * len(JOURNEY_STEPS)
     data = e(json.dumps([{'title': s['title']} for s in JOURNEY_STEPS]))
     end_step = JOURNEY_STEPS[last]
     ax, ay = pts[last]
     return (f'<div class="g g-journey" data-journey="{data}">'
             f'<div class="g-screen"><small><span class="g-screen-step">Step {last + 1} of {last + 1}</span></small>'
-            f'<b class="g-screen-title">{e(end_step["title"])}</b><span class="g-screen-bar">{bar}</span></div>'
+            f'<b class="g-screen-title">{e(end_step["title"])}</b></div>'
             f'<div class="g-map"><svg viewBox="0 0 730 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
             f'<path class="g-route-ghost" d="{d}"/><path class="g-route-glow" d="{d}" pathLength="1"/><path class="g-route" d="{d}" pathLength="1"/>{stops}'
             f'<circle class="g-ripple" r="11" cx="{ax}" cy="{ay}"/><g class="g-sparks" transform="translate({ax} {ay})">{sparks}</g>'
@@ -302,12 +301,9 @@ def film(x, job):
     ]
     imgs = ''.join(f'<img class="g-shot{" is-on" if i == 0 else ""}" src="{e(src)}" alt="" decoding="async"{" loading=lazy" if i else ""}>' for i, (src, _, _) in enumerate(shots))
     data = e(json.dumps([{'kicker': k.replace('&amp;', '&'), 'title': t} for _, k, t in shots]))
-    ticks = ''.join(f'<i style="--t:{i / 3:g}"></i>' for i in range(1, 3))
     return (f'<div class="g g-film" data-film="{data}"><div class="g-frame">{imgs}<span class="g-grain"></span></div>'
             f'<div class="g-lower"><small>{shots[0][1]}</small><b>{e(shots[0][2])}</b></div>'
-            '<p class="g-rec"><i></i>REC · Documentary</p>'
-            f'<span class="g-scrub"><b></b>{ticks}</span>'
-            '<p class="g-tc" data-timecode>00:00:00:00</p></div>')
+            '</div>')
 
 
 # WSG outreach: eight people, six countries, no shared native language (archive).

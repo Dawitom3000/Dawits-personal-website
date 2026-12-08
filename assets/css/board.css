@@ -21,10 +21,6 @@
 .xp-board-figure .g-flap-t, .xp-board-figure .g-flap-ft { border-radius: var(--r) var(--r) 0 0; background: #24518c; }
 .xp-board-figure .g-flap-b, .xp-board-figure .g-flap-fb { border-radius: 0 0 var(--r) var(--r); background: #1b4479; }
 .xp-board-caption { display: block; min-height: 1.4em; font: 700 clamp(13px, 3.2cqi, 30px)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ffb3a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.xp-board-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(5px, .8cqi, 10px); }
-.xp-board-bars i { position: relative; height: clamp(3px, .45cqi, 5px); border-radius: 3px; overflow: hidden; background: #f6f1e72e; }
-.xp-board-bars i::after { content: ''; position: absolute; inset: 0; background: #f6f1e7; transform-origin: 0 50%; transform: scaleX(0); }
-.xp-board-bars i.is-on::after { transform: scaleX(1); }
 .xp-evidence:hover .xp-board-figure .g-flap, .project-card a:hover .xp-board-figure .g-flap { box-shadow: 0 2px 0 #06162c, 0 10px 22px -8px #000c; }
 /* Where it stands in for the Headway photo: project cards and the archive page hero. */
 .project-media .xp-board { position: absolute; inset: 0; }

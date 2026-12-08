@@ -1,5 +1,5 @@
-import { initGraphics, spring, follow as springStep } from "./graphics.js?v=20261204-motion48";
-import { initPager } from "./pager.js?v=20261204-motion48";
+import { initGraphics, spring, follow as springStep } from "./graphics.js?v=20261204-motion49";
+import { initPager } from "./pager.js?v=20261204-motion49";
 
 document.documentElement.classList.add("js");
 
