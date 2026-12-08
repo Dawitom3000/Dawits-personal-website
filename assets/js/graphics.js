@@ -176,7 +176,7 @@ function journey(root) {
     mark(i, i);
     chips[i].animate([{ scale: 0.9 }, { scale: 1 }], { duration: settle.duration, easing: settle.easing });
     stops[i].animate([{ transform: "scale(1)" }, { transform: "scale(1.35)", offset: 0.3 }, { transform: "scale(1)" }], { duration: 620, easing: "cubic-bezier(.3, .7, .4, 1)" });
-    bars[i].firstElementChild.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: settle.duration, easing: settle.easing });
+    bars[i]?.firstElementChild?.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: settle.duration, easing: settle.easing });
     ripple.setAttribute("cx", points[i].x);
     ripple.setAttribute("cy", points[i].y);
     ripple.animate([{ transform: "scale(1)", opacity: 0.6 }, { transform: "scale(3.4)", opacity: 0 }], { duration: 950, easing: "cubic-bezier(.2, .8, .2, 1)" });
@@ -203,7 +203,7 @@ function journey(root) {
         mark(0, 0);
         student.animate([{ opacity: 0, transform: `${at(0)} scale(.6)` }, { opacity: 1, transform: at(0) }], { duration: settle.duration, easing: settle.easing });
         chips.forEach((chip, k) => chip.animate([{ opacity: 0.35, scale: 0.94 }, { opacity: 1, scale: 1 }], { duration: 500, delay: k * 70, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "backwards" }));
-        bars[0].firstElementChild.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: settle.duration, easing: settle.easing });
+        bars[0]?.firstElementChild?.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: settle.duration, easing: settle.easing });
         show(0, 0);
       }).catch(() => {});
       return;
@@ -739,7 +739,7 @@ function results(root) {
       bar.getAnimations({ subtree: true }).forEach((a) => a.cancel());
       bar.classList.toggle("is-on", j < i);
     });
-    bars[i].animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: DWELL, easing: "linear", fill: "forwards", pseudoElement: "::after" });
+    bars[i]?.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: DWELL, easing: "linear", fill: "forwards", pseudoElement: "::after" });
   };
   onBeats(root, { interval: DWELL, first: 500, beat: () => {
     if (!started) { started = true; progress(0); return; }
@@ -1054,9 +1054,9 @@ function film(root) {
     t = (t + dt) % TOTAL;
     const shot = Math.floor(t / SHOT);
     if (shot !== current) cut(shot);
-    scrub.style.transform = `scaleX(${(t / TOTAL).toFixed(4)})`;
+    if (scrub) scrub.style.transform = `scaleX(${(t / TOTAL).toFixed(4)})`;
     const seconds = shot * CHAPTER + (t - shot * SHOT);
-    timecode.textContent = `00:${pad(Math.floor(seconds / 60))}:${pad(Math.floor(seconds) % 60)}:${pad(Math.floor(seconds * 24) % 24)}`;
+    if (timecode) timecode.textContent = `00:${pad(Math.floor(seconds / 60))}:${pad(Math.floor(seconds) % 60)}:${pad(Math.floor(seconds * 24) % 24)}`;
     return true;
   });
 }
