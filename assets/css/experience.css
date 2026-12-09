@@ -391,12 +391,12 @@ html.motion .g-player { animation: g-rise .8s var(--ease-out) .7s both; }
 .g-shot.is-on { opacity: 1; }
 .g-shot:nth-child(3) { object-position: 50% 30%; }
 html.motion .g-shot { will-change: transform, opacity; }
-.g-grain { position: absolute; inset: 0; opacity: .22; background-image: radial-gradient(#fff3 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
+.g-grain { position: absolute; inset: -3px; opacity: .22; background-image: radial-gradient(#fff3 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
 .g-lower { position: absolute; right: max(76px, calc(50% - 600px)); bottom: calc(9% + 30px); z-index: 1; display: grid; justify-items: end; gap: 6px; padding-right: 14px; border-right: 2px solid var(--x-accent); text-align: right; }
 .g-lower small { font: 500 11px/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--x-accent); }
 .g-lower b { font: 500 clamp(24px, 2.6vw, 38px)/1.05 var(--x-display); color: var(--x-ink); }
 html.motion .g-grain { animation: g-grain .5s steps(2) infinite; }
-@keyframes g-grain { 50% { background-position: 1px 2px; } }
+@keyframes g-grain { 50% { transform: translate(1px, 2px); } }
 
 /* WSG outreach: a pulse reaches each teammate in turn, and "Health" changes to their
    language as it lands. */
