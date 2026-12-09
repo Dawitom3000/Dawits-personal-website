@@ -289,7 +289,7 @@ html.motion .g-branch:nth-child(2), html.motion .g-log li:nth-child(2) { --i: 1;
 html.motion .g-band-track { will-change: transform; }
 .g-band span { padding-right: .3em; }
 .g-band.r1, .g-band.r4, .g-band.r6 { color: #262626; }
-.g-band.r2 { color: var(--x-accent); transform: rotate(-3deg); }
+.g-band.r2 { color: var(--x-accent); }
 .g-band.r3, .g-band.r5 { color: transparent; -webkit-text-stroke: 1.5px #5a554e; }
 
 /* EthioBallers: "the playbook". The four real content themes are the players in a half-court play;
