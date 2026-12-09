@@ -3,7 +3,7 @@
 // keyboard, scrollbar and anchors keep working. A trackpad swipe moves S 1:1 with the fingers from the first
 // wheel event; on release a critically damped spring carries on at the finger's velocity. A page transition is
 // only a function of S, so it reverses perfectly.
-import { follow } from "./graphics.js?v=20261204-motion49";
+import { follow } from "./graphics.js?v=20261204-motion50";
 
 const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
 
@@ -64,10 +64,12 @@ export function initPager({ chapters, section, rail, motion, reducedMotion, card
   const flow = () => {
     const vh = window.innerHeight;
     let current = -1;
-    chapters.forEach((chapter, j) => { if (chapter.getBoundingClientRect().top <= vh * 0.5) current = j; });
-    if (stacked.matches) chapters.forEach((chapter, j) => chapter.classList.toggle("is-covered", j < N - 1 && chapters[j + 1].getBoundingClientRect().top <= 1));
-    chapters.forEach((chapter, j) => chapter.classList.toggle("is-paused", current === -1 ? j !== 0 || chapter.getBoundingClientRect().top > vh : !(j === current || j === current + 1)));
+    // Read every position before changing any class, so a scroll costs one layout, not one per chapter.
+    const tops = chapters.map((chapter) => chapter.getBoundingClientRect().top);
     const box = section.getBoundingClientRect();
+    tops.forEach((top, j) => { if (top <= vh * 0.5) current = j; });
+    if (stacked.matches) chapters.forEach((chapter, j) => chapter.classList.toggle("is-covered", j < N - 1 && tops[j + 1] <= 1));
+    chapters.forEach((chapter, j) => chapter.classList.toggle("is-paused", current === -1 ? j !== 0 || tops[j] > vh : !(j === current || j === current + 1)));
     rail?.classList.toggle("is-visible", box.top < vh * 0.5 && box.bottom > vh * 0.5);
     railLinks.forEach((link, j) => (j === current ? link.setAttribute("aria-current", "step") : link.removeAttribute("aria-current")));
   };

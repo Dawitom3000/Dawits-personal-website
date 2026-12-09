@@ -498,14 +498,12 @@ html.motion .note-tile.reveal:not(.is-visible) img { transform: scale(1.08); }
 @keyframes settle { from { transform: scale(1.18); } to { transform: scale(1); } }
 @keyframes rise { from { transform: translateY(108%); } to { transform: none; } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes drift { to { background-position: 140px 140px, 140px 140px; } }
 @keyframes glow { 0%, 100% { transform: translate(-50%, 0) scale(1); opacity: .7; } 50% { transform: translate(-50%, 4%) scale(1.12); opacity: 1; } }
 .hero-stage::before { content: ''; position: absolute; z-index: 0; top: -40px; left: 50%; width: min(760px, 120vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #dfe9d6 0%, #eaf0e500 62%); transform: translate(-50%, 0); pointer-events: none; }
 .home-hero { overflow: clip; }
 .hero-stage > * { position: relative; z-index: 1; }
 .hero-stage > .hero-location, .hero-stage > .hero-contact { position: absolute; }
 @media (max-width: 720px) { .hero-stage > .hero-location, .hero-stage > .hero-contact { position: static; } }
-html.motion .home-hero { animation: drift 40s linear infinite; }
 html.motion .hero-stage::before { animation: glow 14s ease-in-out infinite; }
 html.motion .hero-portrait picture { animation: curtain 1000ms var(--ease-in-out) 0ms both; }
 html.motion .hero-portrait img { animation: settle 1500ms var(--ease-out) 0ms both; }
@@ -515,8 +513,10 @@ html.motion .hero-location, html.motion .hero-contact { animation: fade-up 700ms
 html.motion .hero-bottom > * { animation: fade-up 900ms var(--ease-out) both; }
 html.motion .hero-bottom > :first-child { animation-delay: 750ms; }
 html.motion .hero-bottom > :last-child { animation-delay: 850ms; }
-html.motion .status-dot { animation: pulse 2.4s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 #42785855; } 50% { box-shadow: 0 0 0 6px #42785800; } }
+/* The pulse is a ring that scales and fades (transform + opacity), so it never repaints. */
+html.motion .status-dot, html.motion .status-live > span { position: relative; }
+html.motion .status-dot::after, html.motion .status-live > span::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #427858; opacity: .001; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0% { transform: scale(1); opacity: .35; } 50%, 100% { transform: scale(2.7); opacity: .001; } }
 
 /* Mobile menu links slide in one after another. */
 @media (max-width: 720px) {
@@ -543,7 +543,6 @@ html.motion .status-dot { animation: pulse 2.4s ease-in-out infinite; }
 .status-building { background: #f4ecd9; color: #6b5219; }
 .status-source { background: #ecedea; color: #4c524b; }
 .project-meta dd .status-badge { margin-top: 0; line-height: 1.35; }
-html.motion .status-live > span { animation: pulse 2.4s ease-in-out infinite; }
 
 /* Header CV shortcut on small screens. */
 .header-cv { display: none; }
