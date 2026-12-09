@@ -50,6 +50,8 @@
 .xp-evidence-text svg { grid-column: 2; grid-row: 1 / span 2; font-size: 20px; color: var(--x-accent-text); transition: transform 300ms var(--ease-out); }
 .xp-evidence:hover .xp-evidence-text svg { transform: translateX(4px); }
 .xp-evidence-cv { background: var(--x-ink); border-color: var(--x-ink); color: var(--x-bg); justify-content: flex-end; min-height: 120px; }
+.xp-evidence-cv .xp-evidence-media { background: #fff; }
+.xp-evidence-cv .xp-evidence-media img { object-position: top center; }
 .xp-evidence-cv:hover, .xp-evidence-cv:focus-visible { border-color: var(--x-accent); box-shadow: 0 0 0 3px var(--x-accent); }
 .xp-evidence-cv .xp-evidence-text small, .xp-evidence-cv .xp-evidence-text svg { color: inherit; opacity: .85; }
 
@@ -183,7 +185,7 @@ html.motion .g-student-halo { animation: g-breathe 2.6s ease-in-out infinite; }
 .g-side { position: relative; margin: 0; padding: 18px 10px; background: #0f3d38; color: #d9ece8; font-size: 13px; display: grid; gap: 4px; align-content: start; }
 .g-mod { position: relative; z-index: 1; padding: 8px 10px; border-radius: 8px; white-space: nowrap; transition: color .3s ease; }
 .g-mod.is-on { background: var(--x-accent); color: #fff; }
-.g-side-pill { position: absolute; left: 0; top: 0; z-index: 0; width: 10px; height: 10px; border-radius: 8px; background: var(--x-accent); opacity: 0; transition: width .35s ease, height .35s ease; }
+.g-side-pill { position: absolute; left: 0; top: 0; z-index: 0; width: 10px; height: 10px; border-radius: 8px; background: var(--x-accent); opacity: 0; transform-origin: 0 0; }
 .g-ledger.is-live .g-mod.is-on { background: none; }
 .g-ledger.is-live .g-side-pill { opacity: 1; }
 .g-main { position: relative; padding: 20px 22px; display: grid; gap: 14px; align-content: start; min-width: 0; }
@@ -279,8 +281,8 @@ html.motion .g-branch:nth-child(2), html.motion .g-log li:nth-child(2) { --i: 1;
 /* A thin holographic security band that shifts colour as the pass tilts. */
 .g-foil { position: absolute; left: 14px; right: 0; top: 0; height: 7px; background: linear-gradient(100deg, #8fd3ff, #c9a7ff 20%, #ffc2a8 40%, #a6f0cf 60%, #8fd3ff 80%, #c9a7ff); background-size: 320% 100%; background-position: calc(50% + var(--tx, 0) * 40%) 0; opacity: .8; }
 /* Light catching the laminate, following the pointer. */
-.g-glare { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(circle at calc(var(--px, 50%) - var(--ox, 0px)) var(--py, 0%), #ffffffd9, #ffffff40 22%, #fff0 48%), linear-gradient(115deg, #fff0 30%, #ffffff26 48%, #fff0 62%); mix-blend-mode: overlay; opacity: var(--go, 0); }
-.g-stub .g-glare { --ox: var(--stub-x, 0px); }
+.g-glare { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; background: linear-gradient(115deg, #fff0 30%, #ffffff26 48%, #fff0 62%); mix-blend-mode: overlay; opacity: var(--go, 0); }
+.g-glare::before { content: ''; position: absolute; left: 0; top: 0; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(closest-side, #ffffffd9, #ffffff40 45%, #fff0); transform: translate3d(var(--gx, 50%), var(--gy, 0px), 0); }
 
 /* Next Level: the work in kinetic bands that drift and respond to page scroll. */
 .g-marquee { position: absolute; inset: 0; overflow: hidden; display: grid; align-content: space-evenly; -webkit-mask-image: linear-gradient(transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 16%, #000 84%, transparent 100%); }
@@ -616,3 +618,14 @@ html.motion .xp-layout-overlay .xp-graphic { animation-name: g-fade; }
   .xp-points li { font-size: 15px; }
   .xp-chip-link { font-size: 13px; }
 }
+
+/* Generated chapter backdrops (Higgsfield, see docs/HANDOFF.md): a soft abstract texture behind each
+   chapter's graphic. They carry no content; the image drifts slowly (transform only) and stops
+   when the chapter is off screen (.is-paused). */
+.xp-backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.xp-backdrop img { position: absolute; left: -3%; top: -3%; width: 106%; height: 106%; object-fit: cover; opacity: var(--bd, .6); }
+.xp-ethioballers, .xp-bana-records, .xp-carlos-thornten, .xp-next-level-marketing, .xp-headway, .xp-eagle-point-ai { --bd: .75; }
+.xp-future-quest, .xp-pinnacle-ai, .xp-wsg-community-outreach { --bd: .55; }
+@keyframes bd-drift { from { transform: translate3d(-1.2%, .8%, 0) scale(1.01); } to { transform: translate3d(1.2%, -.8%, 0) scale(1.05); } }
+html.motion .xp-backdrop img { animation: bd-drift 42s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { html.motion .xp-backdrop img { animation: none; } }
