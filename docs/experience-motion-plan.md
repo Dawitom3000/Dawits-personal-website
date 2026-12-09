@@ -25,3 +25,10 @@ Builds on the Aquila board (docs/aquila-board-plan.md). Every role's signature g
 - New `assets/js/graphics.js` (imported by main.js) holds the shared spring, scheduler and text swap, plus one small engine per graphic. The Aquila engine moves there too.
 - Markup stays in scripts/experience_graphics.py, styles in assets/css/experience.css.
 - Test each graphic on its role page and in its homepage chapter, at desktop, short-laptop and phone sizes.
+
+## Motion engine (9 Dec 2026 code pass)
+
+- **One clock.** `assets/js/graphics.js` has a single `requestAnimationFrame` loop (`frameClock`). Every graphic's timing (`onBeats`, `onFrames`, `later()` which replaces `setTimeout`, and the Headway pointer tilt) registers with it. It uses delta time, so speed is the same at 60, 90 or 120 Hz; timers wait while the tab is hidden; the loop sleeps when nothing is on screen and one 250 ms check wakes it. There are no other polling timers.
+- **Spring presets** (all critically damped): `snappy` 0.4 s, `smooth` 0.55 s, `gentle` 0.75 s, `heavy` 1.1 s. Use `spring("smooth")` for WAAPI easings and `follow(v, vel, target, "snappy", dt)` in frame loops.
+- **Compositor-only moves.** The Pinnacle module pill is moved and resized with `transform` (no width/height animation); the Headway light follows the pointer as one fixed-size spot moved by transform; the hero rail dot uses `translate`, not `left`. The Headway tilt reads sizes once (on resize), never per frame.
+- **Gotcha.** After changing JS, bump `VERSION` and clear the service worker in the browser (or use a private window), otherwise the browser can keep serving the old file. Check modules with `node --check` on a copy named `.mjs`; checking the `.js` file directly misses duplicate-name errors.

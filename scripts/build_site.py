@@ -17,7 +17,7 @@ COPY=json.loads((ROOT/'content/site.json').read_text())
 EXPERIENCE=json.loads((ROOT/'content/experience.json').read_text())
 XP_BY_COMPANY={x['company']:x for x in EXPERIENCE}
 e=html.escape
-VERSION='20261204-motion51'  # cache-bust token: bump it (with assets/js) when styles or scripts change
+VERSION='20261204-motion58'  # cache-bust token: bump it (with assets/js) when styles or scripts change
 # Fonts are served from our own domain (assets/fonts, made by scripts/fetch_fonts.py): no third-party connection before first paint.
 FONT_PRELOAD=['geist-300-700-normal','geist-mono-400-normal']
 # Runs before first paint: html.motion enables the hidden "before" states of
@@ -68,7 +68,7 @@ def swap_headway_photo(s):
   board=frag(results_board().replace('aria-hidden="true"',f'role="img" aria-label="Headway results: {e(label)}"',1))
   img.replace_with(board)
  if s.select_one('.g-flap') and not s.select_one('link[href^="/assets/css/board.css"]'):
-  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261204-motion51">'))
+  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261204-motion58">'))
 
 # Photos are served as resized WebP copies (assets/images/_opt) so the browser downloads only
 # the size it will actually show; the original JPEG/PNG stays for links and social previews.
@@ -102,6 +102,7 @@ def optimize_images(s):
    img['src']=variants[0][1];continue
   portrait='portrait' in img['src']
   variants=[v for v in variants if v[0]>=480] or variants
+  if '/backdrops/' in img['src']:variants=[v for v in variants if 480<=v[0]<=1280] or variants  # soft textures: no need for the largest size
   img['src']=next((u for w,u in variants if w>=960),variants[-1][1])
   img['srcset']=', '.join(f'{u} {w}w' for w,u in variants)
   if not img.get('sizes'):
@@ -293,7 +294,7 @@ def home():
  chapters,fonts=xp_chapters()
  s.select_one('.company-strip').insert_after(frag(chapters))
  for img in s.select('.xp-chapter img'):img.attrs.setdefault('loading','lazy')  # chapters sit far below the fold
- s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion51">'))
+ s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion58">'))
  s.select_one('.notes-preview .kicker').decompose();replace_html(s.select_one('.notes-preview h2'),'Other chapters <em>of the work.</em>')
  s.select_one('.notes-preview .section-head > p').decompose()
  finalize(s,'index.html','Product Management & Delivery','Dawit Feleke: product planning, user workflows, AI operations, and software delivery in Addis Ababa.')
@@ -430,6 +431,7 @@ def xp_chapters():
   if present:facts.append(('Status','Current role'))
   facts_html=''.join(f'<li><span>{k}</span>{e(v)}</li>' for k,v in facts)
   out+=(f'<article class="xp xp-chapter xp-{x["slug"]}" id="xp-{x["slug"]}" style="{xp_style(x)};--z:{i+1}" aria-labelledby="xp-{x["slug"]}-title">'
+        f'<div class="xp-backdrop" aria-hidden="true"><img src="/assets/images/backdrops/{x["slug"]}.jpg" alt="" loading="lazy" decoding="async"></div>'
         f'<div class="xp-hero xp-layout-{x["layout"]}"><div class="shell xp-hero-grid">'
         f'<div class="xp-hero-copy">'
         f'<h3 class="xp-title" id="xp-{x["slug"]}-title"><a class="xp-card-link" href="/experience/{x["slug"]}/">{e(job["title"])}</a></h3>'
@@ -489,7 +491,7 @@ def experience():
    elif ev.get('board'):media=results_board(ev['board'])
    icon=ARROW if ext else NEXT
    cards+=f'<a class="xp-evidence{" has-media" if media else ""}" href="{e(ev["url"])}"{" rel=noopener" if ext else ""}>{("<span class=xp-evidence-media>"+media+"</span>") if media else ""}<span class="xp-evidence-text"><strong>{e(ev["label"])}</strong>{icon}</span></a>'
-  cards+=f'<a class="xp-evidence xp-evidence-cv" href="/assets/Dawit_Feleke_CV.pdf" download="Dawit_Feleke_CV.pdf"><span class="xp-evidence-text"><strong>Download CV</strong><small>PDF · 2 pages</small>{ARROW}</span></a>'
+  cards+=f'<a class="xp-evidence xp-evidence-cv has-media" href="/assets/Dawit_Feleke_CV.pdf" download="Dawit_Feleke_CV.pdf"><span class="xp-evidence-media"><img src="/assets/cv/page-1.png" alt="First page of the two-page CV" loading="lazy" decoding="async"></span><span class="xp-evidence-text"><strong>Download CV</strong><small>PDF · 2 pages</small>{ARROW}</span></a>'
   body+=(f'<section class="xp-section xp-section-alt"><div class="shell xp-split reveal"><p class="xp-label">{e(x["labels"][1])}</p>'
          f'<div class="xp-evidence-grid">{cards}</div></div></section>')
   nt=nx['theme']
@@ -497,7 +499,7 @@ def experience():
          f'<span class="shell"><small>{e(x["labels"][2])}</small><strong>{e(njob["title"])}</strong><span class="xp-next-org">{e(nx.get("short",nx["company"]))}</span>{NEXT}</span></a>')
   s.main.append(frag(f'<article class="xp xp-{x["slug"]} xp-tier-{x["tier"]}" style="{style}">{hero}{body}</article>'))
   s.head.append(frag(f'<link rel="stylesheet" data-theme-font href="/assets/fonts/chapter-{x["slug"]}.css?v={VERSION}">'))
-  s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion51">'))
+  s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261204-motion58">'))
   s.body['class']=s.body.get('class',[])+['xp-page']
   finalize(s,f'experience/{x["slug"]}/index.html',f'{job["title"]}, {short}',f'{job["title"]} at {x["company"]} ({job["dates"]}): {job["bullets"][0]}','/about/')
 

@@ -6,12 +6,18 @@
 
 // ---------- Shared helpers ----------
 
+// Spring presets: every move on the site uses one of these (response = roughly how quickly it
+// arrives, in seconds; all critically damped, so nothing overshoots and an interruption
+// continues from the current value and speed).
+export const SPRINGS = { snappy: 0.4, smooth: 0.55, gentle: 0.75, heavy: 1.1 };
+const response = (r) => (typeof r === "string" ? SPRINGS[r] : r);
+
 const springCache = new Map();
-// A critically damped spring (damping ratio 1, no overshoot) as a WAAPI easing.
-// `response` is roughly how quickly it arrives, in seconds.
-export function spring(response = 0.55) {
-  if (springCache.has(response)) return springCache.get(response);
-  const omega = (2 * Math.PI) / response;
+// A critically damped spring as a WAAPI easing, from a preset name or a response in seconds.
+export function spring(name = "smooth") {
+  const r = response(name);
+  if (springCache.has(r)) return springCache.get(r);
+  const omega = (2 * Math.PI) / r;
   const duration = 9.2 / omega; // settles to within 0.1%
   const points = [];
   for (let i = 0; i <= 40; i += 1) {
@@ -21,16 +27,57 @@ export function spring(response = 0.55) {
   const linear = `linear(${points.join(", ")})`;
   const supported = window.CSS?.supports?.("animation-timing-function", linear);
   const value = { easing: supported ? linear : "cubic-bezier(.2, .9, .25, 1)", duration: Math.round(duration * 1000) };
-  springCache.set(response, value);
+  springCache.set(r, value);
   return value;
 }
 
 // Move a value toward a target like a critically damped spring (for frame loops).
-export function follow(value, velocity, target, response, dt) {
-  const omega = (2 * Math.PI) / response;
+export function follow(value, velocity, target, name, dt) {
+  const omega = (2 * Math.PI) / response(name);
   const next = velocity + (omega * omega * (target - value) - 2 * omega * velocity) * dt;
   return [value + next * dt, next];
 }
+
+// ---------- One clock ----------
+// Every graphic's timing runs on ONE requestAnimationFrame loop: delta-time maths (so speed is
+// the same at 60, 90 or 120 Hz), timers that wait while the tab is hidden, and no polling
+// timers. The loop sleeps when nothing is on screen; one 250 ms check wakes it.
+const frameClock = (() => {
+  const subs = new Set(); // { awake(): boolean, step(dt): boolean (true = needs the next frame) }
+  let timers = [];
+  let raf = 0;
+  let prev = 0;
+  let now = 0; // clock time in ms; advances only while the loop runs
+  let ids = 0;
+  const loop = (stamp) => {
+    const real = prev ? stamp - prev : 16.7;
+    prev = stamp;
+    const dt = Math.min(0.05, real / 1000);
+    now += Math.min(250, real);
+    if (timers.length) {
+      const due = timers.filter((timer) => timer.at <= now);
+      if (due.length) {
+        timers = timers.filter((timer) => timer.at > now);
+        due.sort((x, y) => x.at - y.at).forEach((timer) => { try { timer.fn(); } catch (error) { console.error(error); } });
+      }
+    }
+    let busy = timers.length > 0;
+    subs.forEach((sub) => { if (sub.step(dt)) busy = true; });
+    if (busy) raf = requestAnimationFrame(loop);
+    else { raf = 0; prev = 0; }
+  };
+  const start = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(loop); };
+  setInterval(() => { if (!raf && !document.hidden) subs.forEach((sub) => { if (!raf && sub.awake()) start(); }); }, 250);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { prev = 0; if (timers.length) start(); } });
+  return {
+    add: (sub) => { subs.add(sub); },
+    later: (fn, ms = 0) => { const id = ++ids; timers.push({ id, at: now + ms, fn }); start(); return id; },
+    cancel: (id) => { timers = timers.filter((timer) => timer.id !== id); },
+    wake: start,
+  };
+})();
+const later = frameClock.later;
+const cancelLater = frameClock.cancel;
 
 const isCssAnimation = (a) => window.CSSAnimation && a instanceof CSSAnimation;
 
@@ -57,32 +104,37 @@ function onBeats(root, { interval, first = interval / 2, pauseOnHover = false, b
     root.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") w.state.hovering = true; });
     root.addEventListener("pointerleave", () => { w.state.hovering = false; });
   }
-  const STEP = 100;
   let waited = interval - first;
-  setInterval(() => {
-    const running = w.active() && !w.state.hovering && !w.entering();
-    if (!running) { waited = Math.min(waited, interval - 600); return; }
-    waited += STEP;
-    if (waited >= interval) { waited = 0; beat(); }
-  }, STEP);
+  let check = 0;
+  let entering = false;
+  frameClock.add({
+    awake: () => w.active(),
+    step: (dt) => {
+      if (!w.active()) { waited = Math.min(waited, interval - 600); check = 0; return false; }
+      check -= dt * 1000;
+      if (check <= 0) { check = 100; entering = w.entering(); } // the costly check runs every 100 ms, not every frame
+      if (w.state.hovering || entering) { waited = Math.min(waited, interval - 600); return true; }
+      waited += dt * 1000;
+      if (waited >= interval) { waited = 0; beat(); }
+      return true;
+    },
+  });
 }
 
 // Run `tick(dt, active)` every frame while the graphic is active. Returning true keeps
 // it running after the graphic goes inactive (to ease down to a stop).
 function onFrames(root, tick) {
   const w = watch(root);
-  let raf = 0;
-  let last = 0;
-  const loop = (now) => {
-    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
-    last = now;
-    const active = w.active();
-    const keep = tick(dt, active);
-    raf = active || keep ? requestAnimationFrame(loop) : 0;
-  };
-  setInterval(() => {
-    if (!raf && w.active()) { last = performance.now(); raf = requestAnimationFrame(loop); }
-  }, 200);
+  let keep = false;
+  frameClock.add({
+    awake: () => w.active(),
+    step: (dt) => {
+      const active = w.active();
+      if (!active && !keep) return false;
+      keep = tick(dt, active);
+      return active || keep;
+    },
+  });
 }
 
 // Cross-fade an element's text.
@@ -98,7 +150,7 @@ function swapText(el, text, { delay = 0 } = {}) {
 function countUp(el, from, to, { duration = 2400, delay = 0, suffix = "" } = {}) {
   const format = (n) => `${Math.round(n).toLocaleString("en-US")}${suffix}`;
   el.textContent = format(from);
-  setTimeout(() => {
+  later(() => {
     const start = performance.now();
     const step = (now) => {
       const p = Math.min(1, (now - start) / duration);
@@ -146,8 +198,8 @@ function journey(root) {
     return best;
   });
   const at = (l) => { const p = ghost.getPointAtLength(l); return `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`; };
-  const travel = spring(0.75);
-  const settle = spring(0.45);
+  const travel = spring("gentle");
+  const settle = spring("snappy");
   let index = 0;
 
   // Stops and chips before `done` are complete; `now` is the current one (-1: travelling).
@@ -221,7 +273,7 @@ function journey(root) {
     setLine(to);
     const reached = index;
     const arrival = travel.duration * 0.55;
-    setTimeout(() => arrive(reached), arrival);
+    later(() => arrive(reached), arrival);
     show(reached, arrival - 140);
   } });
 }
@@ -242,17 +294,19 @@ function ledger(root) {
     rows[row.dataset.loc] = row;
     levels[row.dataset.loc] = Number(row.querySelector("output").textContent);
   });
-  const move = spring(0.5);
+  const move = spring("smooth");
   let current = mods.find((m) => m.classList.contains("is-on")) || mods[0];
   let pillAt = null;
   let beat = 0;
 
   const placePill = (mod, animate) => {
-    const to = { x: mod.offsetLeft, y: mod.offsetTop };
-    pill.style.width = `${mod.offsetWidth}px`;
-    pill.style.height = `${mod.offsetHeight}px`;
-    pill.style.transform = `translate(${to.x}px, ${to.y}px)`;
-    if (animate && pillAt) pill.animate([{ transform: `translate(${pillAt.x}px, ${pillAt.y}px)` }, { transform: pill.style.transform }], { duration: move.duration, easing: move.easing });
+    // The pill is moved AND resized with transform only (no width/height animation).
+    const to = { x: mod.offsetLeft, y: mod.offsetTop, w: mod.offsetWidth, h: mod.offsetHeight };
+    pill.style.width = `${to.w}px`;
+    pill.style.height = `${to.h}px`;
+    const at = (box) => `translate(${box.x}px, ${box.y}px) scale(${box.w / to.w}, ${box.h / to.h})`;
+    pill.style.transform = at(to);
+    if (animate && pillAt) pill.animate([{ transform: at(pillAt) }, { transform: at(to) }], { duration: move.duration, easing: move.easing });
     pillAt = to;
     current = mod;
     mods.forEach((m) => m.classList.toggle("is-on", m === mod));
@@ -268,10 +322,10 @@ function ledger(root) {
     levels[key] = value;
     bar.style.setProperty("--w", String(value / data.max));
     bar.animate([{ transform: `scaleX(${from / data.max})` }, { transform: `scaleX(${value / data.max})` }], { duration: move.duration, delay, easing: move.easing, fill: "backwards" });
-    setTimeout(() => {
+    later(() => {
       countUp(out, from, value, { duration: 700 });
       row.classList.add("is-hit");
-      setTimeout(() => row.classList.remove("is-hit"), 900);
+      later(() => row.classList.remove("is-hit"), 900);
     }, delay);
   };
 
@@ -382,7 +436,7 @@ function flapBoard(el) {
     set(text, { delay = 0 } = {}) {
       const goal = target(text);
       cells.forEach((c, i) => {
-        c.timers.forEach(clearTimeout);
+        c.timers.forEach(cancelLater);
         c.timers = [];
         const from = Math.max(0, DRUM.indexOf(c.ch));
         const to = Math.max(0, DRUM.indexOf(goal[i]));
@@ -393,7 +447,7 @@ function flapBoard(el) {
         if (path.length > 9) path = Array.from({ length: 9 }, (_, j) => path[Math.round(((j + 1) * path.length) / 9) - 1]);
         const start = delay + i * 36;
         path.forEach((ch, j) => {
-          c.timers.push(setTimeout(() => flip(c, ch, j === path.length - 1), start + j * PERIOD));
+          c.timers.push(later(() => flip(c, ch, j === path.length - 1), start + j * PERIOD));
         });
       });
     },
@@ -401,7 +455,7 @@ function flapBoard(el) {
     jump(text) {
       const goal = target(text);
       cells.forEach((c, i) => {
-        c.timers.forEach(clearTimeout);
+        c.timers.forEach(cancelLater);
         c.timers = [];
         settle(c);
         c.ch = goal[i];
@@ -447,7 +501,7 @@ function boarding(root) {
   // In a homepage chapter the chapter dots sit just right of the pass: tear less far.
   const tight = Boolean(root.closest(".xp-chapter"));
   const last = stages.length - 1;
-  const settle = spring(0.45);
+  const settle = spring("snappy");
   const FLIGHT = 1300;
   let stage = 0;
   let held = false;
@@ -580,7 +634,7 @@ function boarding(root) {
     barcode.animate([{ opacity: 1 }, { opacity: 0.72, offset: 0.5 }, { opacity: 1 }], { duration: 560, delay, easing: "ease-in-out" });
   };
   // Once a leg is flown, the hot trail cools into a dotted arc.
-  const cool = (path, delay) => setTimeout(() => {
+  const cool = (path, delay) => later(() => {
     path.classList.add("is-flown");
     trail.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: "ease-out", fill: "forwards" });
   }, delay);
@@ -609,7 +663,7 @@ function boarding(root) {
     fill.style.transform = `scaleX(${to / last})`;
     progress(to / last, true);
 
-    setTimeout(() => {
+    later(() => {
       light(to);
       placeGlide(to, true);
       // Touchdown: a small settle on the wheels, and a ring out from the stop.
@@ -628,7 +682,7 @@ function boarding(root) {
   // off along the perforation.
   const depart = (at) => {
     const wheelsUp = at + 380;
-    setTimeout(() => {
+    later(() => {
       travel(takeoffPath, { duration: 1150, climb: true, ease: (t) => t ** 2.1 }).finished.then(() => {
         plane.style.opacity = "0";
       }).catch(() => {});
@@ -661,7 +715,7 @@ function boarding(root) {
       stage = 0;
       set(0);
       stamp.style.opacity = "0";
-      const rise = spring(0.6);
+      const rise = spring("smooth");
       pass.animate([
         { opacity: 0, transform: "perspective(1200px) translateY(36px) rotateX(18deg) scale(.97)" },
         { opacity: 1, transform: "none" },
@@ -689,37 +743,50 @@ function boarding(root) {
 
   // Pointer tilt (mouse only): the pass leans toward the cursor on a spring, the light
   // follows it and the foil band shifts colour. It settles flat when the pointer leaves.
+  // Per frame this writes transform and opacity only, from sizes measured once (no layout reads).
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const glares = Array.from(pass.querySelectorAll(".g-glare"));
+  const foil = pass.querySelector(".g-foil");
+  let size = { w: 1, h: 1, stub: 0 };
+  const measureTilt = () => { size = { w: pass.offsetWidth, h: pass.offsetHeight, stub: stub.offsetLeft }; };
+  measureTilt();
+  window.addEventListener("resize", measureTilt);
+  const GLARE = 560; // px; the light is one fixed-size spot that is moved, never repainted
   let tx = 0, ty = 0, vx = 0, vy = 0, glow = 0, glowV = 0;
-  let aimX = 0, aimY = 0, aimGlow = 0, raf = 0, then = 0;
+  let aimX = 0, aimY = 0, aimGlow = 0, active = false;
   const clamp = (v) => Math.max(-1, Math.min(1, v));
-  const step = (now) => {
-    const dt = Math.min(0.05, Math.max(0.001, (now - then) / 1000));
-    then = now;
-    [tx, vx] = follow(tx, vx, aimX, 0.45, dt);
-    [ty, vy] = follow(ty, vy, aimY, 0.45, dt);
-    [glow, glowV] = follow(glow, glowV, aimGlow, 0.35, dt);
-    tilt.style.transform = `perspective(1400px) rotateX(${(-ty * 5).toFixed(2)}deg) rotateY(${(tx * 7).toFixed(2)}deg)`;
-    pass.style.setProperty("--px", `${(((tx + 1) / 2) * pass.offsetWidth).toFixed(0)}px`);
-    pass.style.setProperty("--py", `${(((ty + 1) / 2) * pass.offsetHeight).toFixed(0)}px`);
-    pass.style.setProperty("--stub-x", `${stub.offsetLeft}px`);
-    pass.style.setProperty("--go", Math.max(0, glow).toFixed(3));
-    pass.style.setProperty("--tx", tx.toFixed(3));
-    const moving = Math.abs(aimX - tx) + Math.abs(aimY - ty) + Math.abs(aimGlow - glow) + Math.abs(vx) + Math.abs(vy) + Math.abs(glowV) > 0.002;
-    if (moving) { raf = requestAnimationFrame(step); return; }
-    raf = 0;
-    if (!aimGlow) tilt.style.transform = "";
-  };
-  const kick = () => { if (!raf) { then = performance.now(); raf = requestAnimationFrame(step); } };
+  frameClock.add({
+    awake: () => active,
+    step: (dt) => {
+      if (!active) return false;
+      [tx, vx] = follow(tx, vx, aimX, "snappy", dt);
+      [ty, vy] = follow(ty, vy, aimY, "snappy", dt);
+      [glow, glowV] = follow(glow, glowV, aimGlow, "snappy", dt);
+      tilt.style.transform = `perspective(1400px) rotateX(${(-ty * 5).toFixed(2)}deg) rotateY(${(tx * 7).toFixed(2)}deg)`;
+      const px = ((tx + 1) / 2) * size.w - GLARE / 2;
+      const py = ((ty + 1) / 2) * size.h - GLARE / 2;
+      const o = Math.max(0, glow).toFixed(3);
+      glares.forEach((glare, i) => {
+        glare.style.setProperty("--gx", `${(i ? px - size.stub : px).toFixed(1)}px`);
+        glare.style.setProperty("--gy", `${py.toFixed(1)}px`);
+        glare.style.opacity = o;
+      });
+      if (foil) foil.style.backgroundPosition = `calc(50% + ${(tx * 40).toFixed(2)}%) 0`;
+      const moving = Math.abs(aimX - tx) + Math.abs(aimY - ty) + Math.abs(aimGlow - glow) + Math.abs(vx) + Math.abs(vy) + Math.abs(glowV) > 0.002;
+      if (!moving) { active = false; if (!aimGlow) tilt.style.transform = ""; }
+      return moving;
+    },
+  });
   root.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse") return;
     const r = root.getBoundingClientRect();
     aimX = clamp(((event.clientX - r.left) / r.width) * 2 - 1);
     aimY = clamp(((event.clientY - r.top) / r.height) * 2 - 1);
     aimGlow = 1;
-    kick();
+    active = true;
+    frameClock.wake();
   });
-  root.addEventListener("pointerleave", () => { aimX = 0; aimY = 0; aimGlow = 0; kick(); });
+  root.addEventListener("pointerleave", () => { aimX = 0; aimY = 0; aimGlow = 0; active = true; frameClock.wake(); });
 }
 
 // ---------- Headway archive card: results on a split-flap board ----------
@@ -802,7 +869,7 @@ function playbook(root) {
   const tile = root.querySelector(".g-tile-main");
   const counter = tile?.querySelector("b[data-count]");
   const PASS = 760, SHOT = 980;
-  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const sleep = (ms) => new Promise((resolve) => later(resolve, ms));
   let running = false, scored = false;
   if (counter) counter.textContent = "20+";
 
@@ -826,7 +893,7 @@ function playbook(root) {
   const score = () => {
     rim.animate([{ transform: "scale(1)" }, { transform: "scale(1.55)" }, { transform: "scale(1)" }], { duration: 620, easing: "cubic-bezier(.2, .9, .25, 1)" });
     tile.classList.add("is-pop");
-    setTimeout(() => tile.classList.remove("is-pop"), 900);
+    later(() => tile.classList.remove("is-pop"), 900);
     if (!scored && counter) {
       scored = true;
       countUp(counter, 20, Number(counter.dataset.count), { duration: 2000, suffix: "+" });
@@ -902,7 +969,7 @@ function record(root) {
   const elapsedEl = player.querySelector("[data-elapsed]");
   const leftEl = player.querySelector("[data-left]");
   const next = player.querySelector(".g-np-next");
-  const swap = spring(0.5);
+  const swap = spring("smooth");
 
   let k = Number(player.dataset.now);
   let pos = tracks[k].length * Number(player.dataset.at);
@@ -995,8 +1062,8 @@ function record(root) {
       playing = active;
       player.classList.toggle("is-stopped", !active);
     }
-    [armP, armV] = follow(armP, armV, active ? 1 : 0, 0.7, dt);
-    [rate, rateV] = follow(rate, rateV, active && armP > 0.85 ? 1 : 0, 1.1, dt);
+    [armP, armV] = follow(armP, armV, active ? 1 : 0, "gentle", dt);
+    [rate, rateV] = follow(rate, rateV, active && armP > 0.85 ? 1 : 0, "heavy", dt);
     const speed = Math.max(0, rate);
     t += dt * speed;
     angle = (angle + speed * 200 * dt) % 360;
@@ -1043,7 +1110,7 @@ function film(root) {
       kicker.textContent = shots[i].kicker;
       title.textContent = shots[i].title;
       out.cancel();
-      const enter = spring(0.6);
+      const enter = spring("smooth");
       lower.animate([{ opacity: 0, transform: "translateX(14px)" }, { opacity: 1, transform: "none" }], { duration: enter.duration, delay: 250, easing: enter.easing, fill: "backwards" });
     }).catch(() => {});
   };
@@ -1071,7 +1138,7 @@ function network(root) {
   const pulse = root.querySelector(".g-pulse");
   const word = root.querySelector(".g-word");
   const task = root.querySelector(".g-net-task");
-  const enter = spring(0.5);
+  const enter = spring("smooth");
   let k = 0;
   const swapWord = ([text, lang], delay) => {
     if (word.textContent === text) return;
@@ -1088,10 +1155,10 @@ function network(root) {
       // Everyone reached: the ring lights up around the team, then it starts again.
       k = 0;
       ring.forEach((line, i) => {
-        setTimeout(() => line.classList.add("is-hot"), i * 80);
-        setTimeout(() => line.classList.remove("is-hot"), 1000 + i * 80);
+        later(() => line.classList.add("is-hot"), i * 80);
+        later(() => line.classList.remove("is-hot"), 1000 + i * 80);
       });
-      setTimeout(() => nodes.forEach((node) => node.classList.remove("is-on")), 1300);
+      later(() => nodes.forEach((node) => node.classList.remove("is-on")), 1300);
       swapWord(data.words[0], 0);
       swapText(task, "Community health education, delivered");
       return;
@@ -1105,10 +1172,10 @@ function network(root) {
       { opacity: 0, transform: `translate(${x}px, ${y}px) scale(1.9)` },
     ], { duration: 900, easing: "cubic-bezier(.45, 0, .25, 1)" });
     lines[index].classList.add("is-hot");
-    setTimeout(() => lines[index].classList.remove("is-hot"), 1100);
+    later(() => lines[index].classList.remove("is-hot"), 1100);
     const arrive = 700;
     nodes[index].animate([{ transform: "scale(1)" }, { transform: "scale(1.35)", offset: 0.35 }, { transform: "scale(1)" }], { duration: 560, delay: arrive, easing: "cubic-bezier(.3, .7, .4, 1)" });
-    setTimeout(() => nodes[index].classList.add("is-on"), arrive);
+    later(() => nodes[index].classList.add("is-on"), arrive);
     swapWord(data.words[index], arrive - 200);
     swapText(task, data.tasks[index], { delay: arrive - 150 });
     k += 1;
@@ -1148,18 +1215,7 @@ function aquila(motion) {
 // spring (transform/opacity only), cascading from Delivery back to Intake.
 const aquilaBoards = document.querySelectorAll(".g-pipeline[data-aquila]");
 if (motion && aquilaBoards.length && "animate" in Element.prototype) {
-  const spring = (() => {
-    const omega = (2 * Math.PI) / 0.55; // response 0.55s, damping ratio 1 (no overshoot)
-    const duration = 9.2 / omega; // settles to within 0.1%
-    const points = [];
-    for (let i = 0; i <= 40; i += 1) {
-      const t = (i / 40) * duration;
-      points.push(i === 40 ? "1" : (1 - (1 + omega * t) * Math.exp(-omega * t)).toFixed(4));
-    }
-    const linear = `linear(${points.join(", ")})`;
-    const supported = window.CSS?.supports?.("animation-timing-function", linear);
-    return { easing: supported ? linear : "cubic-bezier(.2, .9, .25, 1)", duration: Math.round(duration * 1000) };
-  })();
+  const aquilaSpring = spring("smooth");
   const CASCADE = 90;
 
   aquilaBoards.forEach((board) => {
@@ -1192,7 +1248,7 @@ if (motion && aquilaBoards.length && "animate" in Element.prototype) {
       const to = (stage * 2 + pos + 1) / 8;
       if (from === to) return;
       bar.style.setProperty("--p", String(to));
-      bar.animate([{ transform: `scaleX(${from})` }, { transform: `scaleX(${to})` }], { duration: spring.duration, delay, easing: spring.easing, fill: "backwards" });
+      bar.animate([{ transform: `scaleX(${from})` }, { transform: `scaleX(${to})` }], { duration: aquilaSpring.duration, delay, easing: aquilaSpring.easing, fill: "backwards" });
     };
 
     const makeCard = (n) => {
@@ -1240,12 +1296,12 @@ if (motion && aquilaBoards.length && "animate" in Element.prototype) {
         Array.from(lane.children).forEach((card) => {
           const from = before.get(card);
           if (!from) return;
-          setStage(card, stage, card === lane.firstElementChild ? 0 : 1, delay + spring.duration * 0.3);
+          setStage(card, stage, card === lane.firstElementChild ? 0 : 1, delay + aquilaSpring.duration * 0.3);
           const to = card.getBoundingClientRect();
           const dx = from.left - to.left;
           const dy = from.top - to.top;
           if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
-          card.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: spring.duration, delay, easing: spring.easing, fill: "backwards" });
+          card.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: aquilaSpring.duration, delay, easing: aquilaSpring.easing, fill: "backwards" });
         });
       });
 
@@ -1253,43 +1309,26 @@ if (motion && aquilaBoards.length && "animate" in Element.prototype) {
       movers.forEach(({ card, to }) => {
         const delay = (3 - to) * CASCADE;
         card.classList.add("is-moving");
-        const options = { duration: spring.duration, delay, easing: "cubic-bezier(.45, 0, .35, 1)" };
+        const options = { duration: aquilaSpring.duration, delay, easing: "cubic-bezier(.45, 0, .35, 1)" };
         card.querySelector(".g-card-in").animate([{ transform: "none" }, { transform: "scale(1.035)", offset: 0.35 }, { transform: "none" }], options);
         card.querySelector(".g-card-lift").animate([{ opacity: 0 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], options)
           .finished.then(() => card.classList.remove("is-moving")).catch(() => card.classList.remove("is-moving"));
       });
 
       const enterDelay = 3 * CASCADE + 60;
-      arriving.querySelector(".g-card-in").animate([{ opacity: 0, transform: "translateY(-12px) scale(.97)" }, { opacity: 1, transform: "none" }], { duration: spring.duration, delay: enterDelay, easing: spring.easing, fill: "backwards" });
-      arriving.querySelector(".g-card-bar b").animate([{ transform: "scaleX(0)" }, { transform: "scaleX(.125)" }], { duration: spring.duration, delay: enterDelay + 120, easing: spring.easing, fill: "backwards" });
+      arriving.querySelector(".g-card-in").animate([{ opacity: 0, transform: "translateY(-12px) scale(.97)" }, { opacity: 1, transform: "none" }], { duration: aquilaSpring.duration, delay: enterDelay, easing: aquilaSpring.easing, fill: "backwards" });
+      arriving.querySelector(".g-card-bar b").animate([{ transform: "scaleX(0)" }, { transform: "scaleX(.125)" }], { duration: aquilaSpring.duration, delay: enterDelay + 120, easing: aquilaSpring.easing, fill: "backwards" });
 
       // System Messages ticker reports one event per beat, cycling through the stages.
       const stage = beat % 4;
       beat += 1;
       const subject = stage === 0 ? arriving : movers.find((m) => m.to === stage)?.card;
-      if (ticker && subject) swapText(ticker, `aquila #${subject.dataset.n} ${stages[stage].message}`, (3 - stage) * CASCADE + spring.duration * 0.5);
+      if (ticker && subject) swapText(ticker, `aquila #${subject.dataset.n} ${stages[stage].message}`, (3 - stage) * CASCADE + aquilaSpring.duration * 0.5);
     };
 
-    // Run only while the board is on screen, its chapter is active, the tab is visible,
-    // and the pointer is not resting on it (so people can read a card).
-    const chapter = board.closest(".xp-chapter");
-    let inView = false;
-    let hovering = false;
-    if ("IntersectionObserver" in window) new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }, { threshold: 0.3 }).observe(board);
-    else inView = true;
-    board.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") hovering = true; });
-    board.addEventListener("pointerleave", () => { hovering = false; });
-    const STEP = 200;
-    const INTERVAL = 3200;
-    let waited = INTERVAL - 1800; // first beat shortly after the board settles in view
-    setInterval(() => {
-      // Wait for the cards' entrance to finish so the first beat never overlaps it.
-      const entering = board.getAnimations({ subtree: true }).some((a) => a.animationName === "g-card-in" && a.playState !== "finished");
-      const running = inView && !hovering && !entering && !document.hidden && !chapter?.classList.contains("is-paused");
-      if (!running) { waited = Math.min(waited, INTERVAL - 700); return; }
-      waited += STEP;
-      if (waited >= INTERVAL) { waited = 0; tick(); }
-    }, STEP);
+    // Runs on the shared clock: only while the board is on screen, its chapter is active, the tab
+    // is visible, its entrance has finished and the pointer is not resting on it.
+    onBeats(board, { interval: 3200, first: 1800, pauseOnHover: true, beat: tick });
   });
 }
 }

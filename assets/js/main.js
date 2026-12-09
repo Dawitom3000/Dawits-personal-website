@@ -1,5 +1,5 @@
-import { initGraphics, spring, follow as springStep } from "./graphics.js?v=20261204-motion51";
-import { initPager } from "./pager.js?v=20261204-motion51";
+import { initGraphics, spring, follow as springStep } from "./graphics.js?v=20261204-motion58";
+import { initPager } from "./pager.js?v=20261204-motion58";
 
 document.documentElement.classList.add("js");
 
@@ -435,8 +435,11 @@ if (motion && thread) {
   const phrase = document.querySelector(".hero-narr [data-stage]");
   const start = performance.now() + 3200, duration = 9000; // after the line has drawn
   let current = 0, frame = 0, width = 1, height = 1;
-  const measure = () => { const box = thread.getBoundingClientRect(); width = box.width; height = box.height; };
+  let railW = 1, railFrac = 0.125;
+  const placeRail = () => { if (railDot) railDot.style.translate = `${railFrac * railW}px 0`; }; // transform, not `left`
+  const measure = () => { const box = thread.getBoundingClientRect(); width = box.width; height = box.height; railW = railDot?.parentElement?.offsetWidth || 1; placeRail(); };
   new ResizeObserver(measure).observe(thread);
+  if (railDot?.parentElement) new ResizeObserver(measure).observe(railDot.parentElement);
   measure();
   const setStage = (index) => {
     if (index === current) return;
@@ -457,7 +460,8 @@ if (motion && thread) {
       setStage(stage);
       let position = 3;
       for (let k = 0; k < 3; k++) if (t < nodeT[k + 1]) { position = k + (t - nodeT[k]) / (nodeT[k + 1] - nodeT[k]); break; }
-      if (railDot) railDot.style.left = `${12.5 + 25 * Math.max(0, position)}%`;
+      railFrac = (12.5 + 25 * Math.max(0, position)) / 100;
+      placeRail();
     }
     frame = requestAnimationFrame(step);
   };

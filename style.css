@@ -811,6 +811,6 @@ html.motion .hero-narration { animation: fade-up 800ms var(--ease-out) 900ms bot
 .hero-rail li i { width: 13px; height: 13px; border-radius: 50%; background: white; border: 1.5px solid var(--accent); transition: background 300ms; }
 .hero-rail li.is-on { color: var(--ink); }
 .hero-rail li.is-on i { background: var(--accent); }
-.rail-dot { position: absolute; top: 2px; left: 12.5%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px #42785824; display: none; }
+.rail-dot { position: absolute; top: 2px; left: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px #42785824; display: none; }
 html.motion .rail-dot { display: block; }
 @media (max-width: 720px) { .hero-rail { display: block; } }
