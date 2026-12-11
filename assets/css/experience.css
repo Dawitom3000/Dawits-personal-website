@@ -624,8 +624,11 @@ html.motion .xp-layout-overlay .xp-graphic { animation-name: g-fade; }
    when the chapter is off screen (.is-paused). */
 .xp-backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .xp-backdrop img { position: absolute; left: -3%; top: -3%; width: 106%; height: 106%; object-fit: cover; opacity: var(--bd, .6); }
-.xp-ethioballers, .xp-bana-records, .xp-carlos-thornten, .xp-next-level-marketing, .xp-headway, .xp-eagle-point-ai { --bd: .75; }
-.xp-future-quest, .xp-pinnacle-ai, .xp-wsg-community-outreach { --bd: .55; }
+.xp-ethioballers, .xp-bana-records, .xp-carlos-thornten, .xp-next-level-marketing, .xp-headway, .xp-eagle-point-ai { --bd: .9; }
+.xp-future-quest, .xp-pinnacle-ai, .xp-wsg-community-outreach { --bd: .8; }
+/* A soft scrim on the text side keeps the copy readable over the sharper images. */
+.xp-backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--x-bg) 88%, transparent) 0%, color-mix(in srgb, var(--x-bg) 55%, transparent) 38%, transparent 72%); }
+@media (max-width: 720px) { .xp-backdrop::after { background: color-mix(in srgb, var(--x-bg) 55%, transparent); } }
 @keyframes bd-drift { from { transform: translate3d(-1.2%, .8%, 0) scale(1.01); } to { transform: translate3d(1.2%, -.8%, 0) scale(1.05); } }
 html.motion .xp-backdrop img { animation: bd-drift 42s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { html.motion .xp-backdrop img { animation: none; } }
