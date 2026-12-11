@@ -3,7 +3,7 @@
 // keyboard, scrollbar and anchors keep working. A trackpad swipe moves S 1:1 with the fingers from the first
 // wheel event; on release a critically damped spring carries on at the finger's velocity. A page transition is
 // only a function of S, so it reverses perfectly.
-import { follow } from "./graphics.js?v=20261204-motion58";
+import { follow } from "./graphics.js?v=20261204-motion59";
 
 const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
 
