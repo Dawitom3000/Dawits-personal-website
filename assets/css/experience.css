@@ -632,3 +632,23 @@ html.motion .xp-layout-overlay .xp-graphic { animation-name: g-fade; }
 @keyframes bd-drift { from { transform: translate3d(-1.2%, .8%, 0) scale(1.01); } to { transform: translate3d(1.2%, -.8%, 0) scale(1.05); } }
 html.motion .xp-backdrop img { animation: bd-drift 42s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { html.motion .xp-backdrop img { animation: none; } }
+
+/* Simplified homepage chapters: Headway and Carlos use the same calm card language as the rest
+   (copy on the left, one clean object on the right, a sharp backdrop behind). Scoped to the home
+   chapters; the standalone role pages are unchanged. */
+.xp-chapter.xp-headway { --bd: .55; }
+.xp-chapter.xp-headway .g-pass { display: block; max-width: 640px; margin-inline: auto; }
+.xp-chapter.xp-headway .g-stub { display: none; }
+.xp-chapter.xp-headway .g-pass-main { border-radius: 26px; border-right: 0; -webkit-mask: none; mask: none; padding: clamp(26px, 3vw, 40px); }
+.xp-chapter.xp-headway .g-pass dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.xp-chapter.xp-headway .g-pass dl > div:nth-child(4) { display: none; }
+.xp-chapter.xp-headway .g-boarding { filter: drop-shadow(0 34px 50px #0009); }
+.xp-chapter.xp-carlos-thornten { --bd: .8; }
+.xp-chapter.xp-carlos-thornten .xp-title { font-size: clamp(44px, 5.6vw, 80px); }
+.xp-chapter.xp-carlos-thornten .g-film { position: relative; inset: auto; aspect-ratio: 16 / 10; border-radius: 26px; overflow: hidden; background: #0b0a09; box-shadow: 0 40px 80px -30px #000d, 0 0 0 1px #ffffff1a; }
+.xp-chapter.xp-carlos-thornten .g-frame { inset: 0; }
+.xp-chapter.xp-carlos-thornten .g-frame::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, #000000d9 0, #00000066 30%, transparent 58%); }
+.xp-chapter.xp-carlos-thornten .g-shot { filter: saturate(.92) contrast(1.04) brightness(.95); }
+.xp-chapter.xp-carlos-thornten .g-grain { display: none; }
+.xp-chapter.xp-carlos-thornten .g-lower { z-index: 3; left: 26px; right: auto; bottom: 24px; justify-items: start; text-align: left; padding: 0 0 0 16px; border-right: 0; border-left: 2px solid var(--x-accent); }
+@media (max-width: 720px) { .xp-chapter.xp-carlos-thornten .g-lower { left: 16px; bottom: 16px; } .xp-chapter.xp-headway .g-pass dl { grid-template-columns: 1fr 1fr; } }
