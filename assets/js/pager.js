@@ -3,7 +3,7 @@
 // keyboard, scrollbar and anchors keep working. A trackpad swipe moves S 1:1 with the fingers from the first
 // wheel event; on release a critically damped spring carries on at the finger's velocity. A page transition is
 // only a function of S, so it reverses perfectly.
-import { follow } from "./graphics.js?v=20261204-motion60";
+import { follow } from "./graphics.js?v=20261212-bd1";
 
 const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
 
@@ -29,6 +29,15 @@ export function initPager({ chapters, section, rail, motion, reducedMotion, card
   let S = 0, active = -1;
   const last = new Array(N).fill("");
   const revealed = new Array(N).fill(false);
+  // Backdrops ship as a small file; the sharp one is only fetched for the chapter being read and the next,
+  // so nine large images never compete on a slow connection.
+  const warm = (j) => {
+    const img = chapters[j]?.querySelector(".xp-backdrop img[data-hd]");
+    if (!img) return;
+    img.sizes = "100vw";
+    img.srcset = img.dataset.hd;
+    img.removeAttribute("data-hd");
+  };
   const paint = () => {
     const vh = window.innerHeight;
     for (let j = 0; j < N; j += 1) {
@@ -50,6 +59,7 @@ export function initPager({ chapters, section, rail, motion, reducedMotion, card
     chapters.forEach((chapter, j) => chapter.classList.toggle("is-paused", Math.abs(j - S) >= 1));
     if (index !== active) {
       active = index;
+      warm(index); warm(index + 1);
       railLinks.forEach((link, j) => (j === index ? link.setAttribute("aria-current", "step") : link.removeAttribute("aria-current")));
     }
     rail?.classList.toggle("is-visible", S > -0.5 && S < N - 0.5);
@@ -71,6 +81,7 @@ export function initPager({ chapters, section, rail, motion, reducedMotion, card
     if (stacked.matches) chapters.forEach((chapter, j) => chapter.classList.toggle("is-covered", j < N - 1 && tops[j + 1] <= 1));
     chapters.forEach((chapter, j) => chapter.classList.toggle("is-paused", current === -1 ? j !== 0 || tops[j] > vh : !(j === current || j === current + 1)));
     rail?.classList.toggle("is-visible", box.top < vh * 0.5 && box.bottom > vh * 0.5);
+    if (box.top < vh * 1.5) { warm(Math.max(current, 0)); warm(Math.max(current, 0) + 1); }
     railLinks.forEach((link, j) => (j === current ? link.setAttribute("aria-current", "step") : link.removeAttribute("aria-current")));
   };
   const clearInline = () => {
