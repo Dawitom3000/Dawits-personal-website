@@ -1,0 +1,86 @@
+/* Role pages and the case studies they link to wear the same theme as the role's homepage card.
+   The role's tokens (--x-bg, --x-ink, --x-display ...) arrive inline on <body class="xp-themed">,
+   and this file points the site's own tokens at them, so header, footer and every case section follow.
+   The artwork reuses the homepage backdrop rules in experience.css through the .xp-<slug> wrapper. */
+
+body.xp-themed {
+  --white: var(--x-bg);
+  --paper: var(--x-surface);
+  --sage: var(--x-surface);
+  --ink: var(--x-ink);
+  --muted: var(--x-muted);
+  --line: var(--x-line);
+  --accent: var(--x-accent-text);
+  --font-mono: var(--x-mono);
+  background: var(--x-bg);
+  color: var(--x-ink);
+}
+body.xp-themed ::selection { background: var(--x-accent); color: var(--x-bg); }
+body.xp-themed :focus-visible { outline-color: var(--x-accent); }
+
+/* Header and footer sit on the page colour, so the top of the page reads as one surface with the hero. */
+body.xp-themed .site-header,
+body.xp-themed .site-footer,
+body.xp-themed .case-header { background: var(--x-bg); }
+body.xp-themed .site-nav > a:hover,
+body.xp-themed .site-nav > a[aria-current] { background: color-mix(in srgb, var(--x-ink) 9%, transparent); }
+body.xp-themed .site-nav > .nav-cv,
+body.xp-themed .header-cv,
+body.xp-themed .nav-toggle { background: var(--x-surface); color: var(--x-ink); border-color: var(--x-line); }
+body.xp-themed .nav-toggle span { background: var(--x-ink); }
+body.xp-themed .skip-link,
+body.xp-themed .button-dark { background: var(--x-ink); color: var(--x-bg); }
+@media (max-width: 720px) { body.xp-themed .site-nav { background: var(--x-bg); } }
+
+/* Case studies: the role's display face for headings, its mono for labels, its accent for section labels. */
+body.xp-themed .case-study :is(h1, h2, h3),
+body.xp-themed .next-project strong {
+  font-family: var(--x-display); font-weight: var(--x-display-weight); font-style: var(--x-display-style);
+  letter-spacing: var(--x-tracking);
+}
+body.xp-themed .case-study h1 { line-height: 1.02; }
+body.xp-themed .case-copy-grid > .kicker,
+body.xp-themed .case-section .shell > .kicker,
+body.xp-themed .details-grid > div > .kicker:first-child { color: var(--x-accent-text); }
+body.xp-themed .case-hero { background: var(--x-surface); border: 1px solid var(--x-line); }
+body.xp-themed .case-type-cover { background: var(--x-surface); color: var(--x-ink); }
+body.xp-themed .tool-list li { background: color-mix(in srgb, var(--x-surface) 70%, transparent); }
+body.xp-themed .related-links a:hover { color: var(--x-accent-text); }
+body.xp-themed .next-project { background: var(--x-surface); }
+body.xp-themed .next-project svg { color: var(--x-accent-text); }
+
+/* The homepage artwork behind the opening of each page. It fades in from the header and out into
+   the first section, so the art never meets an edge. */
+.xp-bd { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 96px, #000 72%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 96px, #000 72%, transparent 100%); }
+.xp-bd .xp-backdrop img { animation: none; }
+
+/* Role page hero: the same framing as the homepage card (copy left, artwork showing on the right). */
+.xp-page .xp-hero { isolation: isolate; }
+
+/* Case study header: the title keeps a calm field on the left; the details sit on a glass panel over the art. */
+body.xp-themed .case-header { position: relative; overflow: clip; isolation: isolate; padding-block: 64px 96px; }
+body.xp-themed .case-header > .shell { position: relative; z-index: 1; }
+body.xp-themed .case-header .xp-bd .xp-backdrop::after,
+body.xp-themed .case-header .xp-bd .xp-backdrop[data-scene]::after {
+  background: linear-gradient(90deg, var(--x-bg) 0%, color-mix(in srgb, var(--x-bg) 88%, transparent) 38%,
+    color-mix(in srgb, var(--x-bg) 30%, transparent) 72%, transparent 100%);
+}
+body.xp-themed .case-header .project-meta {
+  align-self: center; padding: 26px 28px; border-radius: 20px; border: 1px solid var(--x-line);
+  background: color-mix(in srgb, var(--x-bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+}
+body.xp-themed .case-header .back-link { color: var(--x-muted); }
+body.xp-themed .case-header .back-link:hover { color: var(--x-accent-text); }
+
+@media (max-width: 999px) {
+  /* Stacked: copy on top, the art in the lower part, as on the homepage cards. */
+  body.xp-themed .case-header { padding-block: 40px 72px; }
+  body.xp-themed .case-header .xp-bd .xp-backdrop::after,
+  body.xp-themed .case-header .xp-bd .xp-backdrop[data-scene]::after {
+    background: linear-gradient(180deg, var(--x-bg) 0%, color-mix(in srgb, var(--x-bg) 90%, transparent) 45%,
+      color-mix(in srgb, var(--x-bg) 55%, transparent) 100%);
+  }
+}

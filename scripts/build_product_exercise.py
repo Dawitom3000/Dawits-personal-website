@@ -6,6 +6,9 @@ def build(root):
     p=root/'work/stress-support-discovery/index.html'
     p.parent.mkdir(parents=True,exist_ok=True)
     s=BeautifulSoup((root/'work/future-quest/index.html').read_text(),'html.parser')
+    # The Future Quest page is only borrowed as a shell: drop its role theme so this page keeps the site's own look.
+    s.body['class']=[c for c in s.body.get('class',[]) if c!='xp-themed'];s.body.attrs.pop('style',None)
+    for tag in s.select('link[data-theme-font], link[href*="experience.css"], link[href*="themed.css"]'):tag.decompose()
     s.title.string='Stress Support Discovery Exercise | Dawit A. Feleke'
     s.select_one('link[rel=canonical]')['href']='https://dawitfeleke.com/work/stress-support-discovery/'
     for tag in s.select('meta[property="og:title"], meta[name="twitter:title"]'):tag['content']=s.title.string

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" preserveAspectRatio="none">
+<defs>
+<radialGradient id="base" cx="0.8" cy="0.35" r="0.76"><stop offset="0" stop-color="#25476c"/><stop offset="0.52" stop-color="#121e30"/><stop offset="1" stop-color="#090d13"/></radialGradient>
+<linearGradient id="metal" x1=".25" y1="0" x2=".92" y2=".85"><stop offset="0" stop-color="#090e17"/><stop offset="0.22" stop-color="#111b29"/><stop offset="0.43" stop-color="#1a293f"/><stop offset="0.58" stop-color="#364e71"/><stop offset="0.73" stop-color="#1b2f4c"/><stop offset="0.91" stop-color="#101928"/><stop offset="1" stop-color="#080c13"/></linearGradient>
+<linearGradient id="rim" x1=".15" y1="1" x2=".87" y2="0"><stop offset="0" stop-color="#0c121d"/><stop offset="0.24" stop-color="#27344b"/><stop offset="0.43" stop-color="#7399cb"/><stop offset="0.54" stop-color="#bcddff"/><stop offset="0.63" stop-color="#4e9bff"/><stop offset="0.76" stop-color="#164195"/><stop offset="1" stop-color="#070c18"/></linearGradient>
+<linearGradient id="blue" x1=".15" y1="1" x2=".85" y2="0"><stop offset="0" stop-color="#101624"/><stop offset="0.24" stop-color="#224aab"/><stop offset="0.45" stop-color="#438dff"/><stop offset="0.56" stop-color="#c9efff"/><stop offset="0.61" stop-color="#549fff"/><stop offset="0.81" stop-color="#123ebc"/><stop offset="1" stop-color="#0e1a38"/></linearGradient>
+<filter id="b14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<path id="fin" d="M-520 1210 L815 801 C1100 714 1165 617 1204 386 L1268 -125 Q1280 -242 1448 -321 L2240 -614 L2240 1570 H-520Z"/>
+</defs>
+<rect width="1800" height="1000" fill="url(#base)"/>
+<g transform="translate(-265 -115)">
+<use href="#fin" fill="#020713" stroke="#020713" stroke-width="34" filter="url(#b14)" opacity=".75"/>
+<use href="#fin" fill="url(#metal)" stroke="url(#rim)" stroke-width="1.8"/>
+<use href="#fin" transform="translate(5 6)" fill="none" stroke="#030b1c" stroke-width="6" opacity=".5" filter="url(#b3)"/>
+</g>
+<g transform="translate(-135 -57)">
+<use href="#fin" fill="#020713" stroke="#020713" stroke-width="34" filter="url(#b14)" opacity=".75"/>
+<use href="#fin" fill="url(#metal)" stroke="url(#rim)" stroke-width="1.8"/>
+<use href="#fin" transform="translate(5 6)" fill="none" stroke="#030b1c" stroke-width="6" opacity=".5" filter="url(#b3)"/>
+</g>
+<g transform="translate(0 0)">
+<use href="#fin" fill="#020713" stroke="#020713" stroke-width="34" filter="url(#b14)" opacity=".75"/>
+<use href="#fin" fill="none" stroke="#136aff" stroke-width="32" filter="url(#b14)"/>
+<use href="#fin" fill="url(#metal)" stroke="url(#blue)" stroke-width="6"/>
+<use href="#fin" transform="translate(5 6)" fill="none" stroke="#030b1c" stroke-width="6" opacity=".5" filter="url(#b3)"/>
+</g>
+<g transform="translate(94 65)">
+<use href="#fin" fill="#020713" stroke="#020713" stroke-width="34" filter="url(#b14)" opacity=".75"/>
+<use href="#fin" fill="url(#metal)" stroke="url(#rim)" stroke-width="1.8"/>
+<use href="#fin" transform="translate(5 6)" fill="none" stroke="#030b1c" stroke-width="6" opacity=".5" filter="url(#b3)"/>
+</g>
+<g transform="translate(181 140)">
+<use href="#fin" fill="#020713" stroke="#020713" stroke-width="34" filter="url(#b14)" opacity=".75"/>
+<use href="#fin" fill="url(#metal)" stroke="url(#rim)" stroke-width="1.8"/>
+<use href="#fin" transform="translate(5 6)" fill="none" stroke="#030b1c" stroke-width="6" opacity=".5" filter="url(#b3)"/>
+</g>
+<g transform="translate(260 220)">
+<use href="#fin" fill="#020713" stroke="#020713" stroke-width="34" filter="url(#b14)" opacity=".75"/>
+<use href="#fin" fill="url(#metal)" stroke="url(#rim)" stroke-width="1.8"/>
+<use href="#fin" transform="translate(5 6)" fill="none" stroke="#030b1c" stroke-width="6" opacity=".5" filter="url(#b3)"/>
+</g>
+<g transform="translate(332 300)">
+<use href="#fin" fill="#020713" stroke="#020713" stroke-width="34" filter="url(#b14)" opacity=".75"/>
+<use href="#fin" fill="url(#metal)" stroke="url(#rim)" stroke-width="1.8"/>
+<use href="#fin" transform="translate(5 6)" fill="none" stroke="#030b1c" stroke-width="6" opacity=".5" filter="url(#b3)"/>
+</g>
+<g transform="translate(394 380)">
+<use href="#fin" fill="#020713" stroke="#020713" stroke-width="34" filter="url(#b14)" opacity=".75"/>
+<use href="#fin" fill="url(#metal)" stroke="url(#rim)" stroke-width="1.8"/>
+<use href="#fin" transform="translate(5 6)" fill="none" stroke="#030b1c" stroke-width="6" opacity=".5" filter="url(#b3)"/>
+</g>
+</svg>

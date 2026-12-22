@@ -80,7 +80,9 @@
       },
       {
         "label": "Headway, the service behind it",
-        "url": "/experience/headway/"
+        "url": "/experience/headway/",
+        "photo": "/assets/images/archive/headway.png",
+        "alt": "People seated around a table with papers and a laptop in a meeting room"
       }
     ],
     "photos": []
@@ -182,7 +184,9 @@
       },
       {
         "label": "Future Quest, built from this service",
-        "url": "/experience/future-quest/"
+        "url": "/experience/future-quest/",
+        "image": "future-quest",
+        "alt": "Future Quest homepage with the headline \"Your next country starts here\""
       }
     ],
     "photos": []
@@ -228,7 +232,9 @@
       },
       {
         "label": "nlmarketing.net",
-        "url": "https://nlmarketing.net/"
+        "url": "https://nlmarketing.net/",
+        "image": "next-level-live-site",
+        "alt": "Next Level Marketing and Communications logo, linking to the live website nlmarketing.net"
       }
     ],
     "photos": []
@@ -267,7 +273,9 @@
     "evidence": [
       {
         "label": "EthioBallers story in the archive",
-        "url": "/work/ethioballers/"
+        "url": "/work/ethioballers/",
+        "photo": "/assets/images/archive/ethioballers.jpg",
+        "alt": "EthioBallers basketball game, player number 14 in a red jersey"
       }
     ],
     "photos": []
@@ -306,7 +314,9 @@
     "evidence": [
       {
         "label": "Bana Records story in the archive",
-        "url": "/work/bana-records/"
+        "url": "/work/bana-records/",
+        "photo": "/assets/images/archive/bana-records.jpg",
+        "alt": "Bana Records production still of people seated together outdoors"
       }
     ],
     "photos": [
@@ -360,7 +370,9 @@
     "evidence": [
       {
         "label": "The documentary story in the archive",
-        "url": "/work/carlos-documentary/"
+        "url": "/work/carlos-documentary/",
+        "photo": "/assets/images/carlos/carlos-action.jpg",
+        "alt": "Basketball players in action on court"
       }
     ],
     "film_image": "/assets/images/carlos/carlos-action.jpg",
@@ -414,7 +426,9 @@
     "evidence": [
       {
         "label": "Community health outreach story",
-        "url": "/work/community-outreach/"
+        "url": "/work/community-outreach/",
+        "photo": "/assets/images/archive/community-outreach.jpg",
+        "alt": "WSG outreach group standing in front of a historic palace in Berlin"
       }
     ],
     "photos": [

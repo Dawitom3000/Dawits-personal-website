@@ -1,5 +1,7 @@
 # Homepage chapters as pages: the pager (7 Dec 2026)
 
+**15 Dec update.** The browser now handles wheel and trackpad scrolling directly. The stack follows native scroll position, and keyboard and rail navigation use browser smooth scrolling. The original gesture design below is retained for context.
+
 Replaces the earlier "glide" and "depth pass" (both removed). Principles from the apple-design skill
 (Designing Fluid Interfaces) and Chrome's parallax guidance (transform and opacity only, 2-3 layers).
 
@@ -31,9 +33,11 @@ Replaces the earlier "glide" and "depth pass" (both removed). Principles from th
 while moving) and maps it to `scrollTop`, so keyboard, scrollbar and anchors keep working.
 - wheel (trackpad or mouse): `S += deltaY / (0.85 * viewport)`, clamped to one page either side of where the
   gesture began. Reaching the next page commits at once; momentum after that is swallowed.
-- gesture end (70 ms quiet): commit if travelled > 16% of a page or released at speed, else spring back.
-- mouse-wheel notch (one big isolated event): commit immediately.
-- spring response 0.34 s (longer for multi-page jumps), starting at release velocity.
+- gesture end (45 ms quiet): commit if travelled > 16% of a page or released at speed, else spring back.
+- mouse-wheel notch (one big isolated event): move immediately, then spring to the adjacent card.
+- direction changes interrupt the spring or momentum filter on the first event. In the same direction,
+  a pause over 80 ms or a fresh acceleration starts another swipe.
+- spring response 0.26 s (longer for multi-page jumps), starting at release velocity.
 - keys: arrows, PageUp/Down, Space move one page. Anchors and the rail use the same spring.
 - above the first chapter and below the last, scrolling stays native.
 

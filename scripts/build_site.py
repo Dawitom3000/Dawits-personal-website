@@ -18,6 +18,8 @@ EXPERIENCE=json.loads((ROOT/'content/experience.json').read_text())
 XP_BY_COMPANY={x['company']:x for x in EXPERIENCE}
 e=html.escape
 VERSION='20261212-bd1'  # cache-bust token: bump it (with assets/js) when styles or scripts change
+PAGER_VERSION='20261215-scroll3'
+XP_CSS='20261222-theme2'  # experience.css and themed.css: bump when either changes
 # Fonts are served from our own domain (assets/fonts, made by scripts/fetch_fonts.py): no third-party connection before first paint.
 FONT_PRELOAD=['geist-300-700-normal','geist-mono-400-normal']
 # Runs before first paint: html.motion enables the hidden "before" states of
@@ -101,13 +103,19 @@ def optimize_images(s):
   small=img.get('width','').isdigit() and int(img['width'])<=64
   if small:
    img['src']=variants[0][1];continue
-  if img.find_parent(class_='xp-backdrop'):
+  if img.find_parent(class_='xp-backdrop') and img.find_parent(class_='xp-chapter'):
    # Chapter backdrops: a small file shows at once (so a slow connection never leaves the chapter bare),
    # and pager.js swaps in the sharp srcset for the chapter being read and the next one.
    img['src']=variants[0][1]
    img['data-hd']=', '.join(f'{u} {w}w' for w,u in variants if w>=960)
    img['fetchpriority']='low'
    if img.get('loading')=='lazy':del img['loading']
+   continue
+  if img.find_parent(class_='xp-backdrop'):
+   # Role and case-study heroes: one backdrop above the fold, so it gets the sharp srcset straight away.
+   wide=[v for v in variants if v[0]>=960] or variants
+   img['src']=wide[0][1];img['srcset']=', '.join(f'{u} {w}w' for w,u in wide);img['sizes']='100vw'
+   img.attrs.pop('loading',None)
    continue
   portrait='portrait' in img['src']
   variants=[v for v in variants if v[0]>=480] or variants
@@ -167,11 +175,14 @@ def finalize(s,path,title,description,active=''):
  # Refresh locally cached assets after a design revision.
  for node in s.select('link[href],script[src]'):
   attr='href' if node.name=='link' else 'src'
-  if node.get(attr,'').startswith(('/style.css','/assets/js/main.js')):node[attr]=node[attr].split('?')[0]+f'?v={VERSION}'
+  if node.get(attr,'').startswith(('/style.css','/assets/js/main.js')):
+   version=PAGER_VERSION if path=='index.html' and attr=='src' else VERSION
+   node[attr]=node[attr].split('?')[0]+f'?v={version}'
  if s.select_one('script[src*="/assets/js/main.js"]'):
   # The module chain (main -> graphics, pager) is fetched in parallel instead of one hop at a time.
   for name in ['graphics']+(['pager'] if path=='index.html' else []):
-   s.head.append(frag(f'<link rel="modulepreload" href="/assets/js/{name}.js?v={VERSION}">'))
+   version=PAGER_VERSION if name=='pager' else VERSION
+   s.head.append(frag(f'<link rel="modulepreload" href="/assets/js/{name}.js?v={version}">'))
  prefix='../'*len(Path(path).parent.parts)
  for node in s.select('[href],[src],[srcset]'):
   for attr in ['href','src','srcset']:
@@ -302,7 +313,7 @@ def home():
  chapters,fonts=xp_chapters()
  s.select_one('.company-strip').insert_after(frag(chapters))
  for img in s.select('.xp-chapter img'):img.attrs.setdefault('loading','lazy')  # chapters sit far below the fold
- s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261212-bd1">'))
+ s.head.append(frag(f'<link rel="stylesheet" href="/assets/css/experience.css?v={XP_CSS}">'))
  s.select_one('.notes-preview .kicker').decompose();replace_html(s.select_one('.notes-preview h2'),'Other chapters <em>of the work.</em>')
  s.select_one('.notes-preview .section-head > p').decompose()
  finalize(s,'index.html','Product Management & Delivery','Dawit Feleke: product planning, user workflows, AI operations, and software delivery in Addis Ababa.')
@@ -375,6 +386,7 @@ def case(p,index):
  article.append(frag(f'<section class="case-section case-details"><div class="shell details-grid reveal"><div><p class="kicker">Verified tools & methods</p><ul class="tool-list">{tools}</ul></div><div><p class="kicker">Related links & evidence</p><div class="related-links">{links}</div><p class="kicker">{e(p["evidence_note"])}</p></div></div></section>'))
  nextp=PROJECTS[(index+1)%len(PROJECTS)]
  article.append(frag(f'<a class="next-project" href="/work/{nextp["slug"]}/"><span class="shell"><small>Next project</small><strong>{e(nextp["title"])}</strong>{NEXT}</span></a>'))
+ if p['slug'] in ROLE_FOR_CASE:theme_page(s,ROLE_FOR_CASE[p['slug']],'.case-header')
  finalize(s,f'work/{p["slug"]}/index.html',p['title'],p['summary'],'/work/')
 
 
@@ -390,6 +402,7 @@ def notes():
   a.select_one('.back-link')['href']='/notes/';set_text(a,'.back-link','Secondary archive /')
   nxt=a.select_one('.next-project')
   if nxt:nxt['href']='/notes/';set_text(nxt,'small','More background');set_text(nxt,'strong','Secondary archive')
+  if p['slug'] in ROLE_FOR_CASE:theme_page(a,ROLE_FOR_CASE[p['slug']],'.case-header')
   finalize(a,f'work/{p["slug"]}/index.html',p['title'],p['summary'])
 
 
@@ -428,6 +441,25 @@ def xp_style(x):
  return ';'.join(f'--x-{k.replace("_","-")}:{v}' for k,v in t.items())+f";--x-display:{f['display']};--x-display-weight:{f['weight']};--x-tracking:{f['tracking']};--x-mono:{f['mono']};--x-display-style:{f.get('style','normal')}"
 
 
+SCENES=('eagle-point-ai','pinnacle-ai','headway','carlos-thornten','wsg-community-outreach')
+def backdrop_html(x):
+ if x['slug'] in SCENES:return '<div class="xp-backdrop" aria-hidden="true" data-scene></div>'
+ return f'<div class="xp-backdrop" aria-hidden="true"><img src="/assets/images/backdrops/{x["slug"]}.jpg" alt="" loading="lazy" decoding="async"></div>'
+
+# Each case study a role page links to takes that role's theme (the links already live in experience.json).
+ROLE_FOR_CASE={ev['url'].strip('/').split('/')[1]:x for x in EXPERIENCE for ev in x['evidence'] if ev['url'].startswith('/work/')}
+
+def theme_page(s,x,hero):
+ """Dress a page in a role's homepage-card theme: colours, display and mono faces, and the backdrop behind `hero`."""
+ s.body['class']=s.body.get('class',[])+['xp-themed']
+ s.body['style']=xp_style(x)
+ s.head.append(frag(f'<link rel="stylesheet" data-theme-font href="/assets/fonts/chapter-{x["slug"]}.css?v={VERSION}">'))
+ s.head.append(frag(f'<link rel="stylesheet" href="/assets/css/experience.css?v={XP_CSS}">'))
+ s.head.append(frag(f'<link rel="stylesheet" href="/assets/css/themed.css?v={XP_CSS}">'))
+ node=s.select_one(hero)
+ node.insert(0,frag(f'<div class="xp-bd xp-{x["slug"]}" aria-hidden="true">{backdrop_html(x)}</div>'))
+
+
 def xp_chapters():
  """The homepage story: each role arrives as its own full-screen chapter after the hero."""
  from experience_graphics import render
@@ -438,8 +470,9 @@ def xp_chapters():
   facts=[('Location',job['location'])] if job['location'] else []
   if present:facts.append(('Status','Current role'))
   facts_html=''.join(f'<li><span>{k}</span>{e(v)}</li>' for k,v in facts)
+  backdrop=backdrop_html(x)
   out+=(f'<article class="xp xp-chapter xp-{x["slug"]}" id="xp-{x["slug"]}" style="{xp_style(x)};--z:{i+1}" aria-labelledby="xp-{x["slug"]}-title">'
-        f'<div class="xp-backdrop" aria-hidden="true"><img src="/assets/images/backdrops/{x["slug"]}.jpg" alt="" loading="lazy" decoding="async"></div>'
+        f'{backdrop}'
         f'<div class="xp-hero xp-layout-{"stack" if x["slug"]=="carlos-thornten" else x["layout"]}"><div class="shell xp-hero-grid">'
         f'<div class="xp-hero-copy">'
         f'<h3 class="xp-title" id="xp-{x["slug"]}-title"><a class="xp-card-link" href="/experience/{x["slug"]}/">{e(job["title"])}</a></h3>'
@@ -499,16 +532,14 @@ def experience():
    elif ev.get('board'):media=results_board(ev['board'])
    icon=ARROW if ext else NEXT
    cards+=f'<a class="xp-evidence{" has-media" if media else ""}" href="{e(ev["url"])}"{" rel=noopener" if ext else ""}>{("<span class=xp-evidence-media>"+media+"</span>") if media else ""}<span class="xp-evidence-text"><strong>{e(ev["label"])}</strong>{icon}</span></a>'
-  cards+=f'<a class="xp-evidence xp-evidence-cv has-media" href="/assets/Dawit_Feleke_CV.pdf" download="Dawit_Feleke_CV.pdf"><span class="xp-evidence-media"><img src="/assets/cv/page-1.png" alt="First page of the two-page CV" loading="lazy" decoding="async"></span><span class="xp-evidence-text"><strong>Download CV</strong><small>PDF · 2 pages</small>{ARROW}</span></a>'
   body+=(f'<section class="xp-section xp-section-alt"><div class="shell xp-split reveal"><p class="xp-label">{e(x["labels"][1])}</p>'
          f'<div class="xp-evidence-grid">{cards}</div></div></section>')
   nt=nx['theme']
   body+=(f'<a class="xp-next" href="/experience/{nx["slug"]}/" style="--n-bg:{nt["bg"]};--n-ink:{nt["ink"]};--n-accent:{nt["accent"]};--n-display:{nx["font"]["display"]}">'
          f'<span class="shell"><small>{e(x["labels"][2])}</small><strong>{e(njob["title"])}</strong><span class="xp-next-org">{e(nx.get("short",nx["company"]))}</span>{NEXT}</span></a>')
   s.main.append(frag(f'<article class="xp xp-{x["slug"]} xp-tier-{x["tier"]}" style="{style}">{hero}{body}</article>'))
-  s.head.append(frag(f'<link rel="stylesheet" data-theme-font href="/assets/fonts/chapter-{x["slug"]}.css?v={VERSION}">'))
-  s.head.append(frag('<link rel="stylesheet" href="/assets/css/experience.css?v=20261212-bd1">'))
   s.body['class']=s.body.get('class',[])+['xp-page']
+  theme_page(s,x,'.xp-hero')
   finalize(s,f'experience/{x["slug"]}/index.html',f'{job["title"]}, {short}',f'{job["title"]} at {x["company"]} ({job["dates"]}): {job["bullets"][0]}','/about/')
 
 

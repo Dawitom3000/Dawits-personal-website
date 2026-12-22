@@ -49,11 +49,7 @@
 .xp-evidence-text small { grid-column: 1; color: var(--x-muted); font: 12px/1.5 var(--x-mono); }
 .xp-evidence-text svg { grid-column: 2; grid-row: 1 / span 2; font-size: 20px; color: var(--x-accent-text); transition: transform 300ms var(--ease-out); }
 .xp-evidence:hover .xp-evidence-text svg { transform: translateX(4px); }
-.xp-evidence-cv { background: var(--x-ink); border-color: var(--x-ink); color: var(--x-bg); justify-content: flex-end; min-height: 120px; }
-.xp-evidence-cv .xp-evidence-media { background: #fff; }
-.xp-evidence-cv .xp-evidence-media img { object-position: top center; }
-.xp-evidence-cv:hover, .xp-evidence-cv:focus-visible { border-color: var(--x-accent); box-shadow: 0 0 0 3px var(--x-accent); }
-.xp-evidence-cv .xp-evidence-text small, .xp-evidence-cv .xp-evidence-text svg { color: inherit; opacity: .85; }
+.xp-evidence:only-child { max-width: 560px; }
 
 .xp-next { display: block; padding-block: 64px; background: var(--n-bg); color: var(--n-ink); }
 .xp-next > span { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; align-items: center; }
@@ -619,16 +615,91 @@ html.motion .xp-layout-overlay .xp-graphic { animation-name: g-fade; }
   .xp-chip-link { font-size: 13px; }
 }
 
-/* Generated chapter backdrops (Higgsfield, see docs/HANDOFF.md): a soft abstract texture behind each
-   chapter's graphic. They carry no content; the image drifts slowly (transform only) and stops
-   when the chapter is off screen (.is-paused). */
-.xp-backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.xp-backdrop img { position: absolute; left: -3%; top: -3%; width: 106%; height: 106%; object-fit: cover; opacity: var(--bd, .6); }
-.xp-ethioballers, .xp-bana-records, .xp-carlos-thornten, .xp-next-level-marketing, .xp-headway, .xp-eagle-point-ai { --bd: .9; }
-.xp-future-quest, .xp-pinnacle-ai, .xp-wsg-community-outreach { --bd: .8; }
-/* A soft scrim on the text side keeps the copy readable over the sharper images. */
-.xp-backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--x-bg) 88%, transparent) 0%, color-mix(in srgb, var(--x-bg) 55%, transparent) 38%, transparent 72%); }
-@media (max-width: 720px) { .xp-backdrop::after { background: color-mix(in srgb, var(--x-bg) 55%, transparent); } }
+/* Homepage artwork. Keep the readable area tied to the copy column, and let the
+   material show through around the edges. The wash also paints before images load. */
+.xp-backdrop {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background: radial-gradient(ellipse at 85% 75%, color-mix(in srgb, var(--x-accent) 26%, transparent), transparent 68%), var(--x-bg);
+}
+.xp-backdrop img {
+  position: absolute; left: -3%; top: -3%; width: 106%; max-width: none; height: 106%;
+  object-fit: cover; object-position: var(--focus, 50%) center; opacity: var(--bd, .92);
+}
+.xp-backdrop::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 61% 65% at 19% 52%, var(--x-bg) 3%, color-mix(in srgb, var(--x-bg) 85%, transparent) 43%, transparent 90%),
+    linear-gradient(90deg, color-mix(in srgb, var(--x-bg) 48%, transparent), transparent 70%);
+}
+.xp-future-quest .xp-backdrop { --focus: 66%; --bd: .86; --mobile-focus: 76%; }
+.xp-next-level-marketing .xp-backdrop { --focus: 78%; --mobile-focus: 84%; --bd: .62; }
+.xp-ethioballers .xp-backdrop { --focus: 80%; --mobile-focus: 88%; }
+.xp-bana-records .xp-backdrop { --focus: 72%; --mobile-focus: 86%; }
+/* Original chapter illustrations. Each scene fills the card independently of
+   the text and graphic, with a separate crop for the single-column layout. */
+.xp-backdrop[data-scene] {
+  background: var(--scene) no-repeat;
+  background-image: var(--art);
+  background-size: 100% 100%;
+}
+.xp-backdrop[data-scene]::after {
+  background: linear-gradient(90deg, var(--shade) 0%, transparent 62%);
+}
+.xp-eagle-point-ai .xp-backdrop {
+  --art: url("../images/backdrops/eagle-point-ai.svg");
+  --scene: #0b1019; --shade: #080d15f2;
+}
+.xp-pinnacle-ai .xp-backdrop {
+  --art: url("../images/backdrops/pinnacle-ai.svg");
+  --scene: #edf6f2; --shade: #f5f9f8eb;
+}
+.xp-headway .xp-backdrop {
+  --art: url("../images/backdrops/headway.svg");
+  --scene: #102b4c; --shade: #081e3880;
+}
+.xp-carlos-thornten .xp-backdrop {
+  --art: url("../images/backdrops/carlos-thornten.svg");
+  --scene: #19120e; --shade: #160f0b99;
+}
+.xp-wsg-community-outreach .xp-backdrop {
+  --art: url("../images/backdrops/wsg-community-outreach.svg");
+  --scene: #f5f9f2; --shade: #f7f8f180;
+}
+.xp-pinnacle-ai .xp-backdrop[data-scene]::after {
+  background: linear-gradient(90deg, #f5f9f8 0%, #f5f9f8ed 25%, #f5f9f8c4 40%, transparent 62%);
+}
+.xp-wsg-community-outreach .xp-backdrop[data-scene]::after {
+  background: radial-gradient(ellipse 29% 52% at 70% 55%, #f6f9ef 28%, transparent 95%);
+}
+/* In the stacked layout, frame the illustration in the lower part of the card.
+   Avoid enlarging a narrow strip of a landscape image to fill the entire chapter. */
+@media (max-width: 999px) {
+  .xp-backdrop img { top: auto; bottom: -3%; height: 62%; object-position: var(--mobile-focus) center; }
+  .xp-backdrop::after {
+    background: linear-gradient(180deg, var(--x-bg) 0%, color-mix(in srgb, var(--x-bg) 88%, transparent) 24%,
+      var(--x-bg) 42%, color-mix(in srgb, var(--x-bg) 80%, transparent) 51%, transparent 76%);
+  }
+  /* On these two cards the graphic sits above the copy. */
+  :is(.xp-bana-records, .xp-next-level-marketing) .xp-backdrop img { top: -3%; bottom: auto; }
+  :is(.xp-bana-records, .xp-next-level-marketing) .xp-backdrop::after {
+    background: linear-gradient(180deg, transparent 20%, var(--x-bg) 56%, transparent);
+  }
+  .xp-backdrop[data-scene] {
+    background-size: 175% 59%; background-position: 92% bottom;
+  }
+  .xp-chapter .xp-backdrop[data-scene]::after {
+    background: linear-gradient(var(--scene) 41%, transparent 67%);
+  }
+  .xp-headway .xp-backdrop[data-scene] { background-size: auto 65%; background-position: 95% top; }
+  .xp-headway .xp-backdrop[data-scene]::after {
+    background: linear-gradient(0deg, #0d243e 35%, transparent 44%), linear-gradient(180deg, #0c2544 12%, #0c2544ab 35%, transparent 44%),
+      linear-gradient(110deg, #0c2544 18%, transparent 65%);
+  }
+  .xp-wsg-community-outreach .xp-backdrop[data-scene]::after {
+    background: linear-gradient(var(--scene) 36%, transparent 58%, transparent 75%, #f5f9f2e6 92%);
+  }
+  .xp-wsg-community-outreach .xp-backdrop[data-scene] { background-size: 150% 64%; background-position: 80% bottom; }
+}
 @keyframes bd-drift { from { transform: translate3d(-1.2%, .8%, 0) scale(1.01); } to { transform: translate3d(1.2%, -.8%, 0) scale(1.05); } }
 html.motion .xp-backdrop img { animation: bd-drift 42s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { html.motion .xp-backdrop img { animation: none; } }
@@ -636,14 +707,12 @@ html.motion .xp-backdrop img { animation: bd-drift 42s ease-in-out infinite alte
 /* Simplified homepage chapters: Headway and Carlos use the same calm card language as the rest
    (copy on the left, one clean object on the right, a sharp backdrop behind). Scoped to the home
    chapters; the standalone role pages are unchanged. */
-.xp-chapter.xp-headway { --bd: .55; }
 .xp-chapter.xp-headway .g-pass { display: block; max-width: 640px; margin-inline: auto; }
 .xp-chapter.xp-headway .g-stub { display: none; }
 .xp-chapter.xp-headway .g-pass-main { border-radius: 26px; border-right: 0; -webkit-mask: none; mask: none; padding: clamp(26px, 3vw, 40px); }
 .xp-chapter.xp-headway .g-pass dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .xp-chapter.xp-headway .g-pass dl > div:nth-child(4) { display: none; }
 .xp-chapter.xp-headway .g-boarding { filter: drop-shadow(0 34px 50px #0009); }
-.xp-chapter.xp-carlos-thornten { --bd: .8; }
 .xp-chapter.xp-carlos-thornten .xp-title { font-size: clamp(44px, 5.6vw, 80px); }
 .xp-chapter.xp-carlos-thornten .g-film { position: relative; inset: auto; aspect-ratio: 16 / 10; border-radius: 26px; overflow: hidden; background: #0b0a09; box-shadow: 0 40px 80px -30px #000d, 0 0 0 1px #ffffff1a; }
 .xp-chapter.xp-carlos-thornten .g-frame { inset: 0; }
