@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" preserveAspectRatio="none">
+<defs>
+<linearGradient id="base" x1=".2" y1="0" x2=".92" y2="1"><stop offset="0" stop-color="#fafbf8"/><stop offset="0.48" stop-color="#e5efec"/><stop offset="1" stop-color="#a1c9c3"/></linearGradient>
+<filter id="b24" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+<filter id="b5" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+<linearGradient id="edge" x1="0" y1=".1" x2="1" y2=".24"><stop offset="0" stop-color="#42796d"/><stop offset="0.32" stop-color="#d1fff4"/><stop offset="0.54" stop-color="#69b6a4"/><stop offset="0.62" stop-color="#11695e"/><stop offset="0.68" stop-color="#fffef9"/><stop offset="0.75" stop-color="#398d83"/><stop offset="0.93" stop-color="#caffed"/><stop offset="1" stop-color="#449a89"/></linearGradient>
+<linearGradient id="face" x1=".15" y1=".05" x2=".83" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.98"/><stop offset="0.27" stop-color="#f8fffd" stop-opacity="0.89"/><stop offset="0.62" stop-color="#aee4d7" stop-opacity="0.78"/><stop offset="0.85" stop-color="#62bbad" stop-opacity="0.81"/><stop offset="1" stop-color="#298379" stop-opacity="0.94"/></linearGradient>
+<linearGradient id="light" x1=".15" y1=".1" x2=".89" y2=".5"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.43" stop-color="#ffffff" stop-opacity="0.02"/><stop offset="0.66" stop-color="#ffffff" stop-opacity="0.83"/><stop offset="0.73" stop-color="#ffffff" stop-opacity="0.15"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<linearGradient id="lip" x1="0" y1="0" x2=".95" y2=".1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.4" stop-color="#ffffff" stop-opacity="0.65"/><stop offset="0.69" stop-color="#ffffff"/><stop offset="1" stop-color="#cef6e7" stop-opacity="0.2"/></linearGradient>
+<path id="plate" d="M-450 408 Q-563 366 -444 316 L452 -80 Q560 -129 689 -84 L1575 218 Q1716 267 1596 330 L743 763 Q618 825 478 770Z"/>
+</defs>
+<rect width="1800" height="1000" fill="url(#base)"/>
+<g transform="translate(710 115) rotate(-9 600 400)">
+<use href="#plate" y="60" fill="#0a6459" opacity=".36" filter="url(#b24)"/>
+<use href="#plate" y="23" fill="url(#edge)" stroke="#3d9584" stroke-width="2"/>
+<use href="#plate" y="19" fill="none" stroke="url(#lip)" stroke-width="3"/>
+<use href="#plate" y="5" fill="none" stroke="#116d5b" stroke-opacity=".6" stroke-width="8" filter="url(#b5)"/>
+<use href="#plate" fill="url(#face)" stroke="url(#lip)" stroke-width="3"/>
+<use href="#plate" fill="url(#light)" opacity=".65"/>
+</g>
+<g transform="translate(623 4) rotate(-9 600 400)">
+<use href="#plate" y="60" fill="#0a6459" opacity=".36" filter="url(#b24)"/>
+<use href="#plate" y="23" fill="url(#edge)" stroke="#3d9584" stroke-width="2"/>
+<use href="#plate" y="19" fill="none" stroke="url(#lip)" stroke-width="3"/>
+<use href="#plate" y="5" fill="none" stroke="#116d5b" stroke-opacity=".6" stroke-width="8" filter="url(#b5)"/>
+<use href="#plate" fill="url(#face)" stroke="url(#lip)" stroke-width="3"/>
+<use href="#plate" fill="url(#light)" opacity=".65"/>
+</g>
+<g transform="translate(537 -110) rotate(-9 600 400)">
+<use href="#plate" y="60" fill="#0a6459" opacity=".36" filter="url(#b24)"/>
+<use href="#plate" y="23" fill="url(#edge)" stroke="#3d9584" stroke-width="2"/>
+<use href="#plate" y="19" fill="none" stroke="url(#lip)" stroke-width="3"/>
+<use href="#plate" y="5" fill="none" stroke="#116d5b" stroke-opacity=".6" stroke-width="8" filter="url(#b5)"/>
+<use href="#plate" fill="url(#face)" stroke="url(#lip)" stroke-width="3"/>
+<use href="#plate" fill="url(#light)" opacity=".65"/>
+</g>
+<g transform="translate(455 -230) rotate(-9 600 400)">
+<use href="#plate" y="60" fill="#0a6459" opacity=".36" filter="url(#b24)"/>
+<use href="#plate" y="23" fill="url(#edge)" stroke="#3d9584" stroke-width="2"/>
+<use href="#plate" y="19" fill="none" stroke="url(#lip)" stroke-width="3"/>
+<use href="#plate" y="5" fill="none" stroke="#116d5b" stroke-opacity=".6" stroke-width="8" filter="url(#b5)"/>
+<use href="#plate" fill="url(#face)" stroke="url(#lip)" stroke-width="3"/>
+<use href="#plate" fill="url(#light)" opacity=".65"/>
+</g>
+</svg>
