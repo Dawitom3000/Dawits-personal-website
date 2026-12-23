@@ -444,6 +444,8 @@ h1 em, h2 em { font-size: 1.08em; line-height: 1; }
 /* Cards: the action pill fills on hover; whole card stays readable without hover. */
 .card-action { transition: background 260ms var(--ease-out), color 260ms var(--ease-out); }
 .project-card a:hover .card-action, .project-card a:focus-visible .card-action { background: var(--ink); color: white; }
+/* Plain text links on the More page: no pill to fill, so only the colour and arrow respond. */
+.archive-grid .project-card a:hover .card-action, .archive-grid .project-card a:focus-visible .card-action { background: none; color: var(--accent); }
 .project-media img { transition: transform 900ms var(--ease-out); }
 .project-card a:hover .project-media img { transform: scale(1.035); }
 
@@ -474,12 +476,12 @@ h1 em, h2 em { font-size: 1.08em; line-height: 1; }
 .word > span { display: inline-block; }
 
 /* Decorative cursor label over project imagery (fine pointers only). */
-.cursor-pill { position: fixed; z-index: 50; top: 0; left: 0; display: grid; place-items: center; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: var(--ink); color: white; font-size: 13px; font-weight: 500; pointer-events: none; opacity: 0; transform: scale(.4); transition: opacity 260ms, transform 360ms var(--ease-out); }
-.cursor-pill.is-active { opacity: 1; transform: scale(1); }
 
 /* Cross-page transitions (progressive enhancement). */
 @view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
+/* The old page clears before the new one shows, so two sets of text are never on top of each other. */
+::view-transition-old(root) { animation-duration: 90ms; animation-timing-function: linear; }
+::view-transition-new(root) { animation-duration: 260ms; animation-delay: 80ms; animation-timing-function: ease-out; }
 ::view-transition-group(*) { animation-duration: 620ms; animation-timing-function: var(--ease-out); }
 
 /* Scroll motion only ever moves content; it never hides it, so nothing on screen waits to be readable. */
@@ -531,7 +533,7 @@ html.motion .status-dot::after, html.motion .status-live > span::after { content
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   .site-header.is-hidden { transform: none; }
-  .scroll-progress, .cursor-pill { display: none; }
+  .scroll-progress { display: none; }
 }
 
 /* ---- Components added in the second redesign pass ---- */
