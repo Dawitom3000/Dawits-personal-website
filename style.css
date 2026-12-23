@@ -482,15 +482,16 @@ h1 em, h2 em { font-size: 1.08em; line-height: 1; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
 ::view-transition-group(*) { animation-duration: 620ms; animation-timing-function: var(--ease-out); }
 
-html.motion .reveal { transition: opacity 900ms var(--ease-out), transform 1000ms var(--ease-out); transition-delay: calc(var(--stagger, 0) * 80ms); }
-html.motion .reveal:not(.is-visible) { opacity: 0; transform: translateY(32px); }
-html.motion .split .word > span { transition: transform 1000ms var(--ease-out); transition-delay: calc(var(--w, 0) * 45ms + 60ms); }
-html.motion .split:not(.is-visible) .word > span { transform: translateY(108%); }
+/* Scroll motion only ever moves content; it never hides it, so nothing on screen waits to be readable. */
+html.motion .reveal { transition: transform 700ms var(--ease-out); transition-delay: calc(var(--stagger, 0) * 50ms); }
+html.motion .reveal:not(.is-visible) { transform: translateY(24px); }
+/* .1em stays inside the .word mask's .12em of spare room, so letters are never cut. */
+html.motion .split .word > span { transition: transform 700ms var(--ease-out); transition-delay: calc(var(--w, 0) * 30ms); }
+html.motion .split:not(.is-visible) .word > span { transform: translateY(.1em); }
 
-/* Project imagery wipes open as it enters. */
-html.motion .project-card.reveal .project-media { transition: clip-path 1200ms var(--ease-out); clip-path: inset(0 round 14px); }
-html.motion .project-card.reveal:not(.is-visible) .project-media { clip-path: inset(10% 8% 10% 8% round 14px); }
-html.motion .project-card.reveal:not(.is-visible) .project-media img { transform: scale(1.14); }
+/* Project imagery settles as it enters. */
+html.motion .project-card.reveal .project-media { clip-path: inset(0 round 14px); }
+html.motion .project-card.reveal:not(.is-visible) .project-media img { transform: scale(1.08); }
 html.motion .note-tile.reveal:not(.is-visible) img { transform: scale(1.08); }
 
 /* Hero entrance: portrait curtain, name rises word by word, details follow. */
@@ -706,7 +707,8 @@ html.motion .thread-node { animation-name: node-pop; }
 .wh-also-item small { font: 500 11px/1.35 var(--font-mono); letter-spacing: .03em; color: var(--muted); }
 a.wh-also-item:hover { border-color: var(--accent); background: var(--paper); }
 a.wh-also-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* Playback (motion only): a playhead sweeps the years, roles grow under it, then the pointer scrubs time. */
+/* Playback (motion only): the chart is complete from the start. The first pass lights each role as the playhead
+   crosses it; Replay (.is-sweep) regrows the bars. Names and dates stay readable throughout. */
 html.motion .wh-replay { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--muted); font: 500 11px/1 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; cursor: pointer; transition: border-color 220ms, color 220ms; }
 html.motion .wh-replay:hover { border-color: var(--accent); color: var(--ink); }
 .wh-replay svg { width: 13px; height: 13px; }
@@ -717,15 +719,13 @@ html.motion .wh-play-line::before { content: ''; position: absolute; left: -9px;
 html.motion .wh-play-chip { position: absolute; left: 0; top: 0; height: 20px; padding: 0 8px; border-radius: 6px; background: var(--ink); color: #fff; font: 500 11px/20px var(--font-mono); letter-spacing: .05em; white-space: nowrap; transition: opacity 260ms; will-change: transform; }
 html.motion .wh-chart.is-rest .wh-play-chip { opacity: 0; }
 html.motion .wh-chart.is-rest .wh-play-line { opacity: .55; }
-html.motion .wh-load-cover { display: block; position: absolute; inset: 0; background: var(--white); will-change: transform; }
-html.motion .wh-chart.is-in .wh-load-cover { display: none; }
-html.motion .wh-chart:not(.is-in) .wh-bar { transform: scaleX(0); }
-html.motion .wh-chart:not(.is-in) .wh-cap { transform: scale(0); }
+html.motion .wh-chart.is-sweep .wh-load-cover { display: block; position: absolute; inset: 0; background: var(--white); will-change: transform; }
+html.motion .wh-chart.is-sweep .wh-bar { transform: scaleX(0); }
+html.motion .wh-chart.is-sweep .wh-cap { transform: scale(0); }
 html.motion .wh-cap { transition: transform var(--wh-cap-ms, 600ms) var(--wh-cap-ease, var(--ease-out)), background-color 220ms; }
-html.motion .wh-chart:not(.is-in) .wh-row:not(.is-seen) .wh-link > :not(.wh-track) { opacity: 0; }
-html.motion .wh-chart:not(.is-in) .wh-row:not(.is-seen) .wh-mark { transform: scale(.5); }
-html.motion .wh-chart:not(.is-in) .wh-row:not(.is-seen) :is(.wh-name, .wh-role) { transform: translateX(-10px); }
-html.motion .wh-chart:not(.is-in) .wh-row:not(.is-seen) :is(.wh-dates, .wh-go) { transform: translateY(5px); }
+html.motion .wh-chart.is-sweep .wh-row:not(.is-seen) .wh-mark { transform: scale(.5); }
+html.motion .wh-chart.is-sweep .wh-row:not(.is-seen) :is(.wh-name, .wh-role) { transform: translateX(-10px); }
+html.motion .wh-chart.is-sweep .wh-row:not(.is-seen) :is(.wh-dates, .wh-go) { transform: translateY(5px); }
 html.motion .wh-chart:not(.is-reset) .wh-row :is(.wh-mark, .wh-name, .wh-role, .wh-dates, .wh-go) { transition: opacity 360ms, transform 620ms cubic-bezier(.2, .9, .25, 1), box-shadow 260ms var(--ease-out), color 220ms; }
 html.motion .wh-chart:not(.is-reset) .wh-row .wh-name, html.motion .wh-chart:not(.is-reset) .wh-row .wh-role { transition-delay: 60ms; }
 html.motion .wh-chart:not(.is-reset) .wh-row .wh-dates { transition-delay: 120ms; }

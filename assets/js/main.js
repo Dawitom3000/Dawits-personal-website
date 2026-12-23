@@ -1,5 +1,5 @@
-import { initGraphics, spring, follow as springStep } from "./graphics.js?v=20261212-bd1";
-import { initPager } from "./pager.js?v=20261215-scroll3";
+import { initGraphics, spring, follow as springStep } from "./graphics.js?v=20261222-arrive3";
+import { initPager } from "./pager.js?v=20261222-arrive3";
 
 document.documentElement.classList.add("js");
 
@@ -120,7 +120,7 @@ if (!motion || !("IntersectionObserver" in window)) {
       entry.target.classList.add("is-visible");
       observer.unobserve(entry.target);
     });
-  }, { rootMargin: "0px 0px -8%", threshold: 0.08 });
+  });
   revealItems.forEach((item) => revealObserver.observe(item));
   // Safety net: on reaching the end of the page, show anything still waiting.
   const revealRemaining = () => {
@@ -131,7 +131,7 @@ if (!motion || !("IntersectionObserver" in window)) {
   window.addEventListener("scroll", revealRemaining, { passive: true });
 }
 
-// Career ledger: a playhead sweeps 2019 -> Now and each role grows under it; afterwards the pointer scrubs time.
+// Career ledger: a playhead sweeps 2019 -> Now and lights each role (Replay regrows the bars); afterwards the pointer scrubs time.
 const whChart = document.querySelector("[data-company-strip] .wh-chart");
 if (whChart && motion && "IntersectionObserver" in window) {
   const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -149,7 +149,7 @@ if (whChart && motion && "IntersectionObserver" in window) {
   whChart.style.setProperty("--wh-cap-ease", cap.easing);
   whChart.style.setProperty("--wh-cap-ms", `${cap.duration}ms`);
 
-  let dragging = false, p = 0, v = 0, target = 1, mode = "idle", t0 = 0, frame = 0, last = 0, tl = 0, tw = 1, cw = 1, month = -1, chipW = 0;
+  let dragging = false, p = 0, v = 0, target = 1, mode = "idle", t0 = 0, frame = 0, last = 0, tl = 0, tw = 1, cw = 1, month = -1, chipW = 0, grow = false;
   const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const measure = () => {
@@ -158,6 +158,9 @@ if (whChart && motion && "IntersectionObserver" in window) {
   };
   new ResizeObserver(measure).observe(whChart);
   measure();
+  // Complete and at rest until the playhead starts, so the rows are never blank as they scroll in.
+  whChart.classList.add("is-in", "is-rest");
+  line.style.transform = `translate3d(${tl.toFixed(1)}px, 0, 0)`;
 
   const render = (sweeping) => {
     const x = tl + p * tw;
@@ -190,13 +193,13 @@ if (whChart && motion && "IntersectionObserver" in window) {
   const finishSweep = () => {
     rows.forEach((r) => { r.el.classList.add("is-seen"); r.bar.style.transform = ""; });
     cover.style.transform = "";
-    whChart.classList.add("is-in");
+    whChart.classList.remove("is-sweep"); whChart.classList.add("is-in");
   };
   const tick = (now) => {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     if (mode === "sweep") {
       p = ease(clamp((now - t0) / 3000));
-      render(true);
+      render(grow);
       if (p >= 1) { finishSweep(); p = 1; v = 0; render(false); mode = "hold"; t0 = now; }
     } else if (mode === "hold") {
       if (now - t0 > 900) { settle(); return; }
@@ -212,12 +215,16 @@ if (whChart && motion && "IntersectionObserver" in window) {
   };
   const start = (nextMode) => { mode = nextMode; last = performance.now(); cancelAnimationFrame(frame); frame = requestAnimationFrame(tick); };
 
-  const runSweep = () => {
-    whChart.classList.add("is-reset"); whChart.classList.remove("is-in", "is-rest", "is-scrub");
-    rows.forEach((r) => r.el.classList.remove("is-seen", "is-live", "is-off"));
-    rows.forEach((r) => { r.bar.style.transform = "scaleX(0)"; });
-    void whChart.offsetWidth; whChart.classList.remove("is-reset");
-    p = 0; v = 0; month = -1; t0 = performance.now(); render(true); start("sweep");
+  const runSweep = (regrow) => {
+    grow = regrow;
+    whChart.classList.remove("is-rest", "is-scrub");
+    rows.forEach((r) => r.el.classList.remove("is-live", "is-off"));
+    if (grow) {
+      whChart.classList.add("is-reset", "is-sweep"); whChart.classList.remove("is-in");
+      rows.forEach((r) => { r.el.classList.remove("is-seen"); r.bar.style.transform = "scaleX(0)"; });
+      void whChart.offsetWidth; whChart.classList.remove("is-reset");
+    }
+    p = 0; v = 0; month = -1; t0 = performance.now(); render(grow); start("sweep");
   };
   const scrubTo = (clientX) => {
     if (mode === "sweep") { finishSweep(); mode = "idle"; }
@@ -248,9 +255,9 @@ if (whChart && motion && "IntersectionObserver" in window) {
   new IntersectionObserver(([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    runSweep();
+    if (mode === "idle") runSweep(false);
   }, { threshold: 0.3 }).observe(whChart);
-  if (replay) { replay.hidden = false; replay.addEventListener("click", runSweep); }
+  if (replay) { replay.hidden = false; replay.addEventListener("click", () => runSweep(true)); }
 } else whChart?.classList.add("is-in");
 
 const filterButtons = document.querySelectorAll("[data-filter]");
@@ -505,6 +512,11 @@ function loadChapterFonts(chapters, timeline) {
     near.unobserve(entry.target);
   }), { rootMargin: "150% 0px" });
   chapters.forEach((chapter) => near.observe(chapter));
+  // A fast flick outruns that margin, so the rest follow as soon as the page has loaded: before scrolling, not during it.
+  if (!navigator.connection?.saveData) {
+    const rest = () => chapters.forEach((chapter) => load(chapter.id.replace("xp-", "")));
+    if (document.readyState === "complete") rest(); else window.addEventListener("load", rest, { once: true });
+  }
   // The timeline's monograms for Headway and Carlos use those chapters' lettering.
   if (timeline) {
     const seen = new IntersectionObserver(([entry]) => {
