@@ -17,9 +17,9 @@ COPY=json.loads((ROOT/'content/site.json').read_text())
 EXPERIENCE=json.loads((ROOT/'content/experience.json').read_text())
 XP_BY_COMPANY={x['company']:x for x in EXPERIENCE}
 e=html.escape
-VERSION='20261212-bd1'  # cache-bust token: bump it (with assets/js) when styles or scripts change
-PAGER_VERSION='20261215-scroll3'
-XP_CSS='20261222-theme2'  # experience.css and themed.css: bump when either changes
+VERSION='20261222-arrive3'  # cache-bust token: bump it (with assets/js) when styles or scripts change
+PAGER_VERSION='20261222-arrive3'
+XP_CSS='20261222-arrive3'  # experience.css and themed.css: bump when either changes
 # Fonts are served from our own domain (assets/fonts, made by scripts/fetch_fonts.py): no third-party connection before first paint.
 FONT_PRELOAD=['geist-300-700-normal','geist-mono-400-normal']
 # Runs before first paint: html.motion enables the hidden "before" states of
@@ -70,7 +70,7 @@ def swap_headway_photo(s):
   board=frag(results_board().replace('aria-hidden="true"',f'role="img" aria-label="Headway results: {e(label)}"',1))
   img.replace_with(board)
  if s.select_one('.g-flap') and not s.select_one('link[href^="/assets/css/board.css"]'):
-  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261212-bd1">'))
+  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261222-arrive3">'))
 
 # Photos are served as resized WebP copies (assets/images/_opt) so the browser downloads only
 # the size it will actually show; the original JPEG/PNG stays for links and social previews.
