@@ -418,7 +418,7 @@ html.motion .g-lead { animation: g-lead 3s ease-in-out infinite; }
 @keyframes g-lead { 50% { transform: scale(1.12); } }
 
 /* Hero graphic entrance */
-html.motion .xp-graphic { animation: g-enter 1.1s var(--ease-out) .25s both; }
+html.motion .xp-graphic { animation: g-enter .45s var(--ease-out) both; }
 @keyframes g-enter { from { opacity: 0; transform: translateY(24px); } }
 html.motion .xp-layout-overlay .xp-graphic { animation-name: g-fade; }
 @keyframes g-fade { from { opacity: 0; } }

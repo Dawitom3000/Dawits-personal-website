@@ -1,5 +1,5 @@
-import { initGraphics, spring, follow as springStep } from "./graphics.js?v=20261222-arrive3";
-import { initPager } from "./pager.js?v=20261222-arrive3";
+import { initGraphics, spring, follow as springStep } from "./graphics.js?v=20261223-open3";
+import { initPager } from "./pager.js?v=20261223-open3";
 
 document.documentElement.classList.add("js");
 
@@ -359,37 +359,6 @@ if (motion && document.querySelector(".case-study, .case-header")) {
   paint();
 }
 
-// Decorative "View" label that trails the pointer over project imagery.
-// Purely visual: every card already shows a visible "View case study" action.
-if (motion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  const pill = document.createElement("div");
-  pill.className = "cursor-pill";
-  pill.setAttribute("aria-hidden", "true");
-  pill.textContent = "View";
-  document.body.append(pill);
-  let x = 0, y = 0, px = 0, py = 0, running = false;
-  const follow = () => {
-    px += (x - px) * 0.2;
-    py += (y - py) * 0.2;
-    pill.style.translate = `${px}px ${py}px`;
-    if (Math.abs(x - px) > 0.3 || Math.abs(y - py) > 0.3) requestAnimationFrame(follow);
-    else running = false;
-  };
-  document.querySelectorAll(".project-card .project-media").forEach((media) => {
-    media.addEventListener("pointerenter", (event) => {
-      x = px = event.clientX; y = py = event.clientY;
-      pill.style.translate = `${px}px ${py}px`;
-      pill.classList.add("is-active");
-    });
-    media.addEventListener("pointerleave", () => pill.classList.remove("is-active"));
-  });
-  window.addEventListener("pointermove", (event) => {
-    x = event.clientX; y = event.clientY;
-    if (!running && pill.classList.contains("is-active")) { running = true; requestAnimationFrame(follow); }
-  }, { passive: true });
-  window.addEventListener("scroll", () => pill.classList.remove("is-active"), { passive: true });
-}
-
 // Full-size screenshots: the link opens the image without JavaScript; with it, a dialog.
 const zoomTriggers = document.querySelectorAll(".zoom-trigger");
 if (zoomTriggers.length && "HTMLDialogElement" in window) {
@@ -527,6 +496,13 @@ function loadChapterFonts(chapters, timeline) {
     seen.observe(timeline);
   }
 }
+
+// Opening a card: its graphic, and only its, carries over to the role page.
+document.querySelectorAll('.xp-chapter a[href*="experience/"]').forEach((link) => link.addEventListener("click", () => {
+  document.querySelectorAll("[data-morph]").forEach((graphic) => {
+    graphic.style.viewTransitionName = link.closest(".xp-chapter").contains(graphic) ? graphic.dataset.morph : "";
+  });
+}));
 
 // Links to role cards land exactly where the card settles (cards are sticky, so anchors alone overshoot).
 function cardTop(card) {

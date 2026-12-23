@@ -85,7 +85,7 @@ js=(ROOT/'assets/js/main.js').read_text()
 for rule in re.findall(r'([^{}]+)\{[^{}]*opacity:\s*0[;\s}]',css):
     for selector in rule.split(','):
         selector=selector.strip()
-        if selector.startswith('@') or 'cursor-pill' in selector or 'zoom-hint' in selector or 'thread-dot' in selector or 'is-out' in selector or selector in ['from','0%']:continue  # decorative, aria-hidden hover labels
+        if selector.startswith('@') or 'zoom-hint' in selector or 'thread-dot' in selector or 'is-out' in selector or selector in ['from','0%']:continue  # decorative, aria-hidden hover labels
         if not selector.startswith('html.motion'):errors.append(f'style.css hides content outside html.motion: {selector}')
 if '@media (prefers-reduced-motion: reduce)' not in css:errors.append('style.css lacks a reduced-motion block')
 if 'window.__motion = true' not in js:errors.append('main.js must confirm motion so the head fallback keeps content visible')

@@ -17,9 +17,9 @@ COPY=json.loads((ROOT/'content/site.json').read_text())
 EXPERIENCE=json.loads((ROOT/'content/experience.json').read_text())
 XP_BY_COMPANY={x['company']:x for x in EXPERIENCE}
 e=html.escape
-VERSION='20261222-arrive3'  # cache-bust token: bump it (with assets/js) when styles or scripts change
-PAGER_VERSION='20261222-arrive3'
-XP_CSS='20261222-arrive3'  # experience.css and themed.css: bump when either changes
+VERSION='20261223-open3'  # cache-bust token: bump it (with assets/js) when styles or scripts change
+PAGER_VERSION='20261223-open3'
+XP_CSS='20261223-open3'  # experience.css and themed.css: bump when either changes
 # Fonts are served from our own domain (assets/fonts, made by scripts/fetch_fonts.py): no third-party connection before first paint.
 FONT_PRELOAD=['geist-300-700-normal','geist-mono-400-normal']
 # Runs before first paint: html.motion enables the hidden "before" states of
@@ -70,7 +70,7 @@ def swap_headway_photo(s):
   board=frag(results_board().replace('aria-hidden="true"',f'role="img" aria-label="Headway results: {e(label)}"',1))
   img.replace_with(board)
  if s.select_one('.g-flap') and not s.select_one('link[href^="/assets/css/board.css"]'):
-  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261222-arrive3">'))
+  s.head.append(frag('<link rel="stylesheet" href="/assets/css/board.css?v=20261223-open3">'))
 
 # Photos are served as resized WebP copies (assets/images/_opt) so the browser downloads only
 # the size it will actually show; the original JPEG/PNG stays for links and social previews.
@@ -471,6 +471,9 @@ def xp_chapters():
   if present:facts.append(('Status','Current role'))
   facts_html=''.join(f'<li><span>{k}</span>{e(v)}</li>' for k,v in facts)
   backdrop=backdrop_html(x)
+  # main.js names this graphic when its card is opened, so only that one travels to the role page. Full-width graphics
+  # (overlay pages) sit behind the text and must not: a named element is drawn above the whole page while it moves.
+  morph='' if x['layout']=='overlay' else f' data-morph="xp-g-{x["slug"]}"'
   out+=(f'<article class="xp xp-chapter xp-{x["slug"]}" id="xp-{x["slug"]}" style="{xp_style(x)};--z:{i+1}" aria-labelledby="xp-{x["slug"]}-title">'
         f'{backdrop}'
         f'<div class="xp-hero xp-layout-{"stack" if x["slug"]=="carlos-thornten" else x["layout"]}"><div class="shell xp-hero-grid">'
@@ -480,7 +483,7 @@ def xp_chapters():
         f'<p class="xp-summary">{e(job["bullets"][0])}</p>'
         f'<ul class="xp-facts">{facts_html}</ul>'
         f'<div class="xp-actions"><a class="xp-open" href="/experience/{x["slug"]}/"><span>Open the full role<span class="sr-only">: {e(job["title"])}, {e(short)}</span></span><i aria-hidden="true">{NEXT}</i></a></div></div>'
-        f'<div class="xp-graphic" aria-hidden="true" style="view-transition-name:xp-g-{x["slug"]}">{render(x,job)}</div></div></div><span class="xp-veil" aria-hidden="true"></span></article>'
+        f'<div class="xp-graphic" aria-hidden="true"{morph}>{render(x,job)}</div></div></div><span class="xp-veil" aria-hidden="true"></span></article>'
         f'<div class="xp-hold" aria-hidden="true"></div>')
  rail=''.join(f'<a href="#xp-{x["slug"]}"><span>{e(x.get("short",x["company"]))}</span></a>' for x,_ in jobs)
  fonts='&amp;family='.join(x['font']['query'] for x,_ in jobs)
@@ -512,11 +515,12 @@ def experience():
   meta=[('Organisation',x['company']),('Period',job['dates']),('Location',job['location'] or '—'),('Status','Current role' if present else 'Completed')]
   meta_html=''.join(f'<div><dt>{k}</dt><dd>{e(v)}</dd></div>' for k,v in meta if v and v!='—')
   note=f'<p class="xp-graphic-note">{e(x["graphic_note"])}</p>' if x['graphic_note'] else ''
+  morph='' if x['layout']=='overlay' else f' style="view-transition-name:xp-g-{x["slug"]}"'
   hero=(f'<section class="xp-hero xp-layout-{x["layout"]}"><div class="shell xp-hero-grid">'
         f'<div class="xp-hero-copy"><a class="xp-back" href="/about/#experience">Experience /</a>'
         f'<h1 class="xp-title">{e(job["title"])}</h1><p class="xp-org">{e(short)} · {e(job["dates"])}</p>'
         f'<dl class="xp-meta">{meta_html}</dl></div>'
-        f'<div class="xp-graphic" aria-hidden="true" style="view-transition-name:xp-g-{x["slug"]}">{render(x,job)}</div>{note}</div></section>')
+        f'<div class="xp-graphic" aria-hidden="true"{morph}>{render(x,job)}</div>{note}</div></section>')
   did=''.join('<p>'+e(b)+'</p>' for b in job['bullets'])
   body=(f'<section class="xp-section"><div class="shell xp-split reveal"><p class="xp-label">{e(x["labels"][0])}</p>'
         f'<div class="xp-copy">{did}</div></div></section>')
